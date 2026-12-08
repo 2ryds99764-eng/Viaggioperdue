@@ -1751,8 +1751,10 @@ function costruisciGuida() {
     if (simbolo) items = items.filter(function (r) { return (r.note || "").indexOf(simbolo) !== -1; });
     if (q) items = items.filter(function (r) { return testoCombacia(r, q); });
     disegna(items);
-    disegnaAlberghiZona(items[0] ? items[0].prov : prov, items[0] ? items[0].regione : reg);
+    zonaCorrente = [items[0] ? items[0].prov : prov, items[0] ? items[0].regione : reg];
+    disegnaAlberghiZona(zonaCorrente[0], zonaCorrente[1]);
   }
+  let zonaCorrente = ["", ""];
 
   const inputNome = document.getElementById("cerca-nome");
   const selReg = document.getElementById("cerca-regione");
@@ -1824,6 +1826,13 @@ function costruisciGuida() {
     }, 0);
   }
   costruisciPie(T42.sito);
+
+  /* secondo tempo: hotel.js serve solo al riquadro «Alberghi nella stessa
+     zona», in fondo all'elenco; arriva dopo il primo disegno e il riquadro
+     si ridisegna con i filtri del momento */
+  avviaSecondoTempo(window.HOTEL ? [] : ["hotel.js"], null, function () {
+    disegnaAlberghiZona(zonaCorrente[0], zonaCorrente[1]);
+  });
 }
 
 /* ----------- AVVIO ----------- */
@@ -1967,8 +1976,10 @@ function costruisciHotel() {
     });
     if (q) items = items.filter(function (r) { return testoCombacia(r, q); });
     disegna(items);
-    disegnaRistorantiZona(items[0] ? items[0].prov : prov, items[0] ? items[0].citta : "", simbolo, items[0] ? items[0].regione : reg);
+    zonaCorrente = [items[0] ? items[0].prov : prov, items[0] ? items[0].citta : "", simbolo, items[0] ? items[0].regione : reg];
+    disegnaRistorantiZona(zonaCorrente[0], zonaCorrente[1], zonaCorrente[2], zonaCorrente[3]);
   }
+  let zonaCorrente = ["", "", "", ""];
   const inputNome = document.getElementById("cerca-nome-h");
   const selReg = document.getElementById("cerca-regione-h");
   const selProv = document.getElementById("cerca-provincia-h");
@@ -2034,6 +2045,13 @@ function costruisciHotel() {
     }, 0);
   }
   costruisciPie(T42.sito);
+
+  /* secondo tempo: guida.js serve solo al riquadro «Ristoranti nella stessa
+     zona», in fondo all'elenco; arriva dopo il primo disegno e il riquadro
+     si ridisegna con i filtri del momento */
+  avviaSecondoTempo(window.GUIDA ? [] : ["guida.js"], null, function () {
+    disegnaRistorantiZona(zonaCorrente[0], zonaCorrente[1], zonaCorrente[2], zonaCorrente[3]);
+  });
 }
 
 /* ----------- CONCIERGE (assistente flottante, presente su tutte le pagine) ----------- */
