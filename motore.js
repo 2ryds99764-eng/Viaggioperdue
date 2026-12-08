@@ -856,6 +856,137 @@ function costruisciEscapeElenco() {
 }
 
 /* ----------- COSTRUZIONE DELLA PAGINA ESCAPE (dettaglio) ----------- */
+/* ----------- CARICAMENTO DI SCRIPT AL VOLO (condiviso) -----------
+   Una promessa per file: uno stesso file non si carica due volte, anche se lo
+   chiedono insieme il secondo tempo di itinerario/escape e il concierge.
+   Un file già presente nella pagina con <script src> conta come caricato.
+   Se il caricamento fallisce la promessa è rifiutata (chi chiama la gestisce),
+   il tag viene tolto e il file esce dalla cache: una richiesta successiva riprova. */
+const _promesseScript = Object.create(null);
+function caricaScript(src) {
+  if (_promesseScript[src]) return _promesseScript[src];
+  if (document.querySelector('script[src="' + src + '"]')) return Promise.resolve();
+  const promessa = new Promise(function (resolve, reject) {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { resolve(); };
+    s.onerror = function () {
+      delete _promesseScript[src];
+      s.remove();
+      reject(new Error("Impossibile caricare " + src));
+    };
+    document.body.appendChild(s);
+  });
+  _promesseScript[src] = promessa;
+  return promessa;
+}
+
+/* ----------- SECONDO TEMPO (itinerario, escape) -----------
+   guida.js e hotel.js servono solo a sezioni sotto la prima schermata: la
+   pagina si disegna senza, poi i file arrivano e le sezioni si arricchiscono.
+   Il caricamento parte dopo che la copertina (l'LCP) è stata disegnata, o al
+   più tardi al load della finestra o 1,5 s dopo il DOMContentLoaded. */
+function dopoLaCopertina(img, fatto) {
+  let partito = false;
+  function via() {
+    if (partito) return;
+    partito = true;
+    fatto();
+  }
+  function dopoIlDisegno() {
+    requestAnimationFrame(function () { setTimeout(via, 0); });
+  }
+  setTimeout(via, 1500);
+  if (document.readyState === "complete") via();
+  else window.addEventListener("load", via, { once: true });
+  if (!img || img.complete) dopoIlDisegno();
+  else {
+    img.addEventListener("load", dopoIlDisegno, { once: true });
+    img.addEventListener("error", dopoIlDisegno, { once: true });
+  }
+}
+
+/* la sezione dell'#indirizzo dopo l'arricchimento: se l'indirizzo è appena
+   arrivato con l'#hash (apertura della pagina o voce del menu) e chi legge non
+   ha ancora scorso da sé, la pagina torna sulla sezione (anche se il salto
+   animato era ancora in corso); altrimenti, se la sezione è in vista, resta
+   dov'era sullo schermo */
+let hashAppenaRaggiunto = location.hash.length > 1;
+function sezioneHash() {
+  if (location.hash.length < 2) return null;
+  try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return null; }
+}
+function ancoraHash() {
+  const el = sezioneHash();
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  const inVista = r.bottom > 0 && r.top < window.innerHeight;
+  if (!hashAppenaRaggiunto && !inVista) return null;
+  return { el: el, top: r.top, salta: hashAppenaRaggiunto };
+}
+function riportaAllHash(ancora) {
+  if (!ancora || !ancora.el.isConnected) return;
+  if (ancora.salta) {
+    ancora.el.scrollIntoView({ block: "start", behavior: "instant" });
+    return;
+  }
+  const scarto = ancora.el.getBoundingClientRect().top - ancora.top;
+  if (Math.abs(scarto) >= 1) window.scrollTo({ top: window.scrollY + scarto, behavior: "instant" });
+}
+
+function avviaSecondoTempo(file, img, arricchisci) {
+  window.addEventListener("hashchange", function () { hashAppenaRaggiunto = true; });
+  ["wheel", "touchmove", "keydown"].forEach(function (tipo) {
+    window.addEventListener(tipo, function () { hashAppenaRaggiunto = false; }, { passive: true });
+  });
+  dopoLaCopertina(img, function () {
+    Promise.all(file.map(function (f) {
+      return caricaScript(f).then(function () { return true; }, function (err) {
+        console.warn("[Secondo tempo]", err.message);
+        return false;
+      });
+    })).then(function (esiti) {
+      const ancora = ancoraHash();
+      if (esiti.some(Boolean)) arricchisci();
+      if (esiti.every(Boolean)) document.body.classList.add("completa");
+      riportaAllHash(ancora);
+      if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
+        try { window.ScrollTrigger.refresh(); } catch (e) { console.warn("[Secondo tempo]", e); }
+      }
+    });
+  });
+}
+
+/* riga di chip dei ristoranti citati, cercati per nome in guida (null: nessuna riga) */
+function htmlRigaRistoranti(nomi, guida) {
+  if (!(nomi && nomi.length && guida)) return "";
+  const trovati = nomi.map(function (nomeCerca) {
+    return guida.find(function (r) { return r.nome === nomeCerca; });
+  }).filter(Boolean);
+  if (!trovati.length) return "";
+  return '<div class="itin-chip-riga">' + trovati.map(function (r) {
+    return '<a class="chip-ristorante" href="' + urlMappa(r.mappa, r.lat, r.lng) + '" target="_blank" rel="noopener">📍 ' + esc(r.nome) + ' · ' + esc(r.luogo) + '</a>' +
+      (r.web ? ' <a class="itin-link-storia" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito web →</a>' : '') +
+      (r.storia ? ' <a class="itin-link-storia" href="storia.html?s=' + encodeURIComponent(r.storia) + '">Leggi la scheda →</a>' : '');
+  }).join("") + '</div>';
+}
+
+/* sostituisce, nel tratto [inizio, fine) dei figli di un contenitore, le righe
+   di chip scritte con la forma base (htmlPrima) con quelle complete (htmlDopo).
+   inizio è il primo elemento da cui le righe possono cominciare (o null: in fondo). */
+function sostituisciRighe(contenitore, inizio, htmlPrima, htmlDopo) {
+  if (htmlPrima === htmlDopo) return;
+  const righePrima = (htmlPrima.match(/<div class="itin-chip-riga">/g) || []).length;
+  let punto = inizio;
+  for (let n = 0; n < righePrima && punto; n++) {
+    const succ = punto.nextElementSibling;
+    punto.remove();
+    punto = succ;
+  }
+  if (punto) punto.insertAdjacentHTML("beforebegin", htmlDopo);
+  else contenitore.insertAdjacentHTML("beforeend", htmlDopo);
+}
+
 const ESCAPE_MESI_ABBR = ["GEN","FEB","MAR","APR","MAG","GIU","LUG","AGO","SET","OTT","NOV","DIC"];
 const ESCAPE_ETICHETTA_STATO = { aperto: "APERTA OGGI", chiuso: "CHIUSA OGGI", gozzo: "GOZZO IN MARE OGGI" };
 const ESCAPE_NUMERI_IT = ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci"];
@@ -959,6 +1090,9 @@ function costruisciEscape() {
   }
 
   /* ---- le giornate ---- */
+  /* i ristoranti citati vengono da guida.js, che arriva nel secondo tempo:
+     qui si disegnano con ciò che c'è già (di norma nulla) */
+  const guidaIniziale = window.GUIDA || null;
   const giornateEl = document.getElementById("escape-giornate");
   if (giornateEl && es.giornate && es.giornate.length) {
     const notti = Math.max(es.giornate.length - 1, 1);
@@ -970,18 +1104,7 @@ function costruisciEscape() {
         if (g.note && g.note.length) {
           html += g.note.map(function (n) { return '<p class="rp"><em>' + escV(n) + '</em></p>'; }).join("");
         }
-        if (g.ristoranti && g.ristoranti.length && window.GUIDA) {
-          const trovati = g.ristoranti.map(function (nomeCerca) {
-            return window.GUIDA.find(function (r) { return r.nome === nomeCerca; });
-          }).filter(Boolean);
-          if (trovati.length) {
-            html += '<div class="itin-chip-riga">' + trovati.map(function (r) {
-              return '<a class="chip-ristorante" href="' + urlMappa(r.mappa, r.lat, r.lng) + '" target="_blank" rel="noopener">📍 ' + esc(r.nome) + ' · ' + esc(r.luogo) + '</a>' +
-                (r.web ? ' <a class="itin-link-storia" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito web →</a>' : '') +
-                (r.storia ? ' <a class="itin-link-storia" href="storia.html?s=' + encodeURIComponent(r.storia) + '">Leggi la scheda →</a>' : '');
-            }).join("") + '</div>';
-          }
-        }
+        html += htmlRigaRistoranti(g.ristoranti, guidaIniziale);
         if (g.bivio && g.bivio.length) {
           html += '<div class="escape-bivio-gruppo">' + g.bivio.map(function (bv) {
             return '<div class="escape-bivio">' +
@@ -1025,6 +1148,23 @@ function costruisciEscape() {
   }
 
   costruisciPie(T42.sito);
+
+  /* ---- secondo tempo: i ristoranti delle giornate ---- */
+  const serveGuida = !!(giornateEl && es.giornate && es.giornate.some(function (g) { return g.ristoranti && g.ristoranti.length; }));
+  avviaSecondoTempo(serveGuida && !guidaIniziale ? ["guida.js"] : [], cop ? cop.querySelector("img") : null, function () {
+    if (!serveGuida || !window.GUIDA) return;
+    /* ogni giornata comincia con il suo h3; la riga dei ristoranti sta dopo
+       paragrafi e note, prima dell'eventuale bivio */
+    const titoli = giornateEl.querySelectorAll(":scope > h3.escape-sottotitolo");
+    es.giornate.forEach(function (g, k) {
+      const titolo = titoli[k];
+      if (!titolo) return;
+      const prossimo = titoli[k + 1] || null;
+      let inizio = titolo.nextElementSibling;
+      while (inizio && inizio !== prossimo && !inizio.matches(".itin-chip-riga, .escape-bivio-gruppo")) inizio = inizio.nextElementSibling;
+      sostituisciRighe(giornateEl, inizio, htmlRigaRistoranti(g.ristoranti, guidaIniziale), htmlRigaRistoranti(g.ristoranti, window.GUIDA));
+    });
+  });
 }
 
 /* ----------- COSTRUZIONE DELLA PAGINA ITINERARIO ----------- */
@@ -1140,6 +1280,10 @@ function costruisciItinerario() {
   }
 
   /* ---- i giorni, in sequenza ---- */
+  /* ristoranti e alberghi citati vengono da guida.js e hotel.js, che arrivano
+     nel secondo tempo: qui si disegna con ciò che c'è già (di norma nulla) */
+  const guidaIniziale = window.GUIDA || null;
+  const hotelIniziale = window.HOTEL || null;
   const giorniEl = document.getElementById("itinerario-giorni");
   if (giorniEl) {
     giorniEl.innerHTML = '<h2 class="storia-h2">I giorni</h2>' + (it.giorni || []).map(function (g) {
@@ -1150,33 +1294,7 @@ function costruisciItinerario() {
       if (g.note && g.note.length) {
         html += g.note.map(function (n) { return '<p class="itin-nota">' + escV(n) + '</p>'; }).join("");
       }
-      /* collega i ristoranti citati, cercandoli per nome in GUIDA */
-      if (g.ristoranti && g.ristoranti.length && window.GUIDA) {
-        const trovati = g.ristoranti.map(function (nomeCerca) {
-          return window.GUIDA.find(function (r) { return r.nome === nomeCerca; });
-        }).filter(Boolean);
-        if (trovati.length) {
-          html += '<div class="itin-chip-riga">' + trovati.map(function (r) {
-            return '<a class="chip-ristorante" href="' + urlMappa(r.mappa, r.lat, r.lng) + '" target="_blank" rel="noopener">📍 ' + esc(r.nome) + ' · ' + esc(r.luogo) + '</a>' +
-              (r.web ? ' <a class="itin-link-storia" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito web →</a>' : '') +
-              (r.storia ? ' <a class="itin-link-storia" href="storia.html?s=' + encodeURIComponent(r.storia) + '">Leggi la scheda →</a>' : '');
-          }).join("") + '</div>';
-        }
-      }
-      /* luoghi citati: gli alberghi si cercano per nome in HOTEL, gli altri luoghi portano con sé la query di mappa */
-      if (g.luoghi && g.luoghi.length) {
-        const chipLuoghi = g.luoghi.map(function (l) {
-          if (typeof l === "string") {
-            const h = (window.HOTEL || []).find(function (x) { return x.nome === l; });
-            return h ? '<a class="chip-ristorante" href="' + esc(urlMappa(h.mappa, h.lat, h.lng)) + '" target="_blank" rel="noopener">📍 ' + esc(h.nome) + ' · ' + esc(h.luogo) + '</a>' : "";
-          }
-          if (l && l.nome && l.mappa) {
-            return '<a class="chip-ristorante" href="' + esc(urlMappa((typeof l.lat === "number" && typeof l.lng === "number") ? l.nome : l.mappa, l.lat, l.lng)) + '" target="_blank" rel="noopener">📍 ' + esc(l.nome) + (l.luogo ? ' · ' + esc(l.luogo) : '') + '</a>';
-          }
-          return "";
-        }).filter(Boolean);
-        if (chipLuoghi.length) html += '<div class="itin-chip-riga">' + chipLuoghi.join("") + '</div>';
-      }
+      html += htmlChipDatiGiorno(g, guidaIniziale, hotelIniziale);
       if (g.produttori && g.produttori.length) {
         html += '<div class="itin-chip-riga">' + g.produttori.map(function (p) {
           return '<a class="chip-ristorante" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.nome) + '</a>';
@@ -1209,39 +1327,16 @@ function costruisciItinerario() {
     dormire.innerHTML = '<h2 class="storia-h2">Il taccuino · dove dormire</h2>' +
       it.taccuino.dormire.map(function (zona) {
         return '<div class="itin-zona-titolo">' + esc(zona.zona) + ' — ' + esc(zona.notti) + '</div>' +
-          (zona.strutture || []).map(function (s) {
-            const hotelDati = window.HOTEL ? window.HOTEL.find(function (h) { return h.nome === s.nome; }) : null;
-            const linkWeb = (hotelDati && hotelDati.web) ? '<div class="itin-tac-link"><a class="itin-link-storia" href="' + esc(hotelDati.web) + '" target="_blank" rel="noopener">Sito web →</a></div>' : '';
-            return '<div class="itin-tac-voce">' +
-              '<div class="itin-tac-nome">' + esc(s.nome) + '</div>' +
-              (s.contatto ? '<div class="itin-tac-contatto">' + esc(s.contatto) + '</div>' : '') +
-              '<div class="itin-tac-testo">' + esc(s.testo) + '</div>' +
-              linkWeb +
-            '</div>';
-          }).join("");
+          (zona.strutture || []).map(function (s) { return htmlVoceDormire(s, hotelIniziale); }).join("");
       }).join("");
   }
 
   /* ---- taccuino: dove sedersi a tavola (per nome, da GUIDA) ---- */
   const tavola = document.getElementById("itinerario-tavola");
   if (tavola && it.taccuino && it.taccuino.tavola) {
-    const voci = (it.taccuino.tavola.voci || []).map(function (v) {
-      const r = window.GUIDA ? window.GUIDA.find(function (x) { return x.nome === v.nome; }) : null;
-      return { nome: v.nome, storia: v.storia || null, dati: r };
-    });
     tavola.innerHTML = '<h2 class="storia-h2">Dove sedersi a tavola</h2>' +
       (it.taccuino.tavola.intro ? '<p class="rp">' + escV(it.taccuino.tavola.intro) + '</p>' : '') +
-      voci.map(function (v) {
-        const contatto = v.dati ? (v.dati.luogo + (v.dati.telefono ? ' · tel. ' + v.dati.telefono : '')) : '';
-        const linkStoria = v.storia ? '<a class="itin-link-storia" href="storia.html?s=' + encodeURIComponent(v.storia) + '">La storia completa →</a>' : '';
-        const linkWeb = (v.dati && v.dati.web) ? '<a class="itin-link-storia" href="' + esc(v.dati.web) + '" target="_blank" rel="noopener">Sito web →</a>' : '';
-        return '<div class="itin-tac-voce">' +
-          '<div class="itin-tac-nome">' + esc(v.nome) + '</div>' +
-          (contatto ? '<div class="itin-tac-contatto">' + esc(contatto) + '</div>' : '') +
-          (v.dati && v.dati.note ? '<div class="itin-tac-testo">' + esc(v.dati.note) + '</div>' : '') +
-          ((linkStoria || linkWeb) ? '<div class="itin-tac-link">' + linkStoria + ' ' + linkWeb + '</div>' : '') +
-        '</div>';
-      }).join("");
+      (it.taccuino.tavola.voci || []).map(function (v) { return htmlVoceTavola(v, guidaIniziale); }).join("");
   }
 
   /* ---- approfondimenti tematici ---- */
@@ -1290,6 +1385,92 @@ function costruisciItinerario() {
   }
 
   costruisciPie(T42.sito);
+
+  /* ---- secondo tempo: ristoranti e alberghi citati ---- */
+  const giorni = it.giorni || [];
+  const vociDormire = (dormire && it.taccuino && it.taccuino.dormire)
+    ? [].concat.apply([], it.taccuino.dormire.map(function (zona) { return zona.strutture || []; })) : [];
+  const vociTavola = (tavola && it.taccuino && it.taccuino.tavola) ? (it.taccuino.tavola.voci || []) : [];
+  const serveGuida = vociTavola.length > 0 || (!!giorniEl && giorni.some(function (g) { return g.ristoranti && g.ristoranti.length; }));
+  const serveHotel = vociDormire.length > 0 || (!!giorniEl && giorni.some(function (g) {
+    return (g.luoghi || []).some(function (l) { return typeof l === "string"; });
+  }));
+  const file = [];
+  if (serveGuida && !guidaIniziale) file.push("guida.js");
+  if (serveHotel && !hotelIniziale) file.push("hotel.js");
+  avviaSecondoTempo(file, cop ? cop.querySelector("img") : null, function () {
+    const guida = window.GUIDA || null;
+    const hotel = window.HOTEL || null;
+    /* nei giorni le righe di chip seguono paragrafi e note: cominciano dal
+       primo .itin-chip-riga o .itin-tragitti (o in fondo al giorno) */
+    if (giorniEl) {
+      const giorniDom = giorniEl.querySelectorAll(":scope > .itin-giorno");
+      giorni.forEach(function (g, k) {
+        const el = giorniDom[k];
+        if (!el) return;
+        sostituisciRighe(el, el.querySelector(":scope > .itin-chip-riga, :scope > .itin-tragitti"),
+          htmlChipDatiGiorno(g, guidaIniziale, hotelIniziale), htmlChipDatiGiorno(g, guida, hotel));
+      });
+    }
+    /* nel taccuino ogni voce si riscrive intera (non contiene paragrafi animati) */
+    function riscriviVoci(contenitore, voci, html, datiPrima, datiDopo) {
+      const vociDom = contenitore.querySelectorAll(":scope > .itin-tac-voce");
+      voci.forEach(function (v, k) {
+        const prima = html(v, datiPrima), dopo = html(v, datiDopo);
+        if (vociDom[k] && prima !== dopo) vociDom[k].outerHTML = dopo;
+      });
+    }
+    if (vociDormire.length) riscriviVoci(dormire, vociDormire, htmlVoceDormire, hotelIniziale, hotel);
+    if (vociTavola.length) riscriviVoci(tavola, vociTavola, htmlVoceTavola, guidaIniziale, guida);
+  });
+}
+
+/* chip di un giorno che dipendono da GUIDA/HOTEL: ristoranti citati (per nome
+   in guida) e luoghi citati (gli alberghi per nome in hotel, gli altri luoghi
+   portano con sé la query di mappa). Con guida/hotel null: forma base. */
+function htmlChipDatiGiorno(g, guida, hotel) {
+  let html = htmlRigaRistoranti(g.ristoranti, guida);
+  if (g.luoghi && g.luoghi.length) {
+    const chipLuoghi = g.luoghi.map(function (l) {
+      if (typeof l === "string") {
+        const h = (hotel || []).find(function (x) { return x.nome === l; });
+        return h ? '<a class="chip-ristorante" href="' + esc(urlMappa(h.mappa, h.lat, h.lng)) + '" target="_blank" rel="noopener">📍 ' + esc(h.nome) + ' · ' + esc(h.luogo) + '</a>' : "";
+      }
+      if (l && l.nome && l.mappa) {
+        return '<a class="chip-ristorante" href="' + esc(urlMappa((typeof l.lat === "number" && typeof l.lng === "number") ? l.nome : l.mappa, l.lat, l.lng)) + '" target="_blank" rel="noopener">📍 ' + esc(l.nome) + (l.luogo ? ' · ' + esc(l.luogo) : '') + '</a>';
+      }
+      return "";
+    }).filter(Boolean);
+    if (chipLuoghi.length) html += '<div class="itin-chip-riga">' + chipLuoghi.join("") + '</div>';
+  }
+  return html;
+}
+
+/* voce del taccuino «dove dormire»: il link al sito viene da hotel */
+function htmlVoceDormire(s, hotel) {
+  const hotelDati = hotel ? hotel.find(function (h) { return h.nome === s.nome; }) : null;
+  const linkWeb = (hotelDati && hotelDati.web) ? '<div class="itin-tac-link"><a class="itin-link-storia" href="' + esc(hotelDati.web) + '" target="_blank" rel="noopener">Sito web →</a></div>' : '';
+  return '<div class="itin-tac-voce">' +
+    '<div class="itin-tac-nome">' + esc(s.nome) + '</div>' +
+    (s.contatto ? '<div class="itin-tac-contatto">' + esc(s.contatto) + '</div>' : '') +
+    '<div class="itin-tac-testo">' + esc(s.testo) + '</div>' +
+    linkWeb +
+  '</div>';
+}
+
+/* voce del taccuino «dove sedersi a tavola»: luogo, telefono, note e sito vengono da guida */
+function htmlVoceTavola(voce, guida) {
+  const r = guida ? guida.find(function (x) { return x.nome === voce.nome; }) : null;
+  const v = { nome: voce.nome, storia: voce.storia || null, dati: r };
+  const contatto = v.dati ? (v.dati.luogo + (v.dati.telefono ? ' · tel. ' + v.dati.telefono : '')) : '';
+  const linkStoria = v.storia ? '<a class="itin-link-storia" href="storia.html?s=' + encodeURIComponent(v.storia) + '">La storia completa →</a>' : '';
+  const linkWeb = (v.dati && v.dati.web) ? '<a class="itin-link-storia" href="' + esc(v.dati.web) + '" target="_blank" rel="noopener">Sito web →</a>' : '';
+  return '<div class="itin-tac-voce">' +
+    '<div class="itin-tac-nome">' + esc(v.nome) + '</div>' +
+    (contatto ? '<div class="itin-tac-contatto">' + esc(contatto) + '</div>' : '') +
+    (v.dati && v.dati.note ? '<div class="itin-tac-testo">' + esc(v.dati.note) + '</div>' : '') +
+    ((linkStoria || linkWeb) ? '<div class="itin-tac-link">' + linkStoria + ' ' + linkWeb + '</div>' : '') +
+  '</div>';
 }
 
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -1940,25 +2121,13 @@ function costruisciConcierge() {
   let stato = { tipo: null, regione: null, simbolo: null, step: 1 };
 
   /* carica guida.js / hotel.js al volo se la pagina non li ha già inclusi
-     (index.html e la maggior parte delle pagine non li caricano) */
+     (index.html e la maggior parte delle pagine non li caricano); caricaScript
+     è condiviso: se il secondo tempo di itinerario/escape li sta già caricando,
+     il concierge aspetta la stessa richiesta */
   let promessaGuida = null;
   let promessaHotel = null;
   let promessaItinerari = null;
   let promessaEscape = null;
-
-  function caricaScript(src) {
-    return new Promise(function (resolve, reject) {
-      if (document.querySelector('script[src="' + src + '"]')) {
-        resolve();
-        return;
-      }
-      const s = document.createElement("script");
-      s.src = src;
-      s.onload = function () { resolve(); };
-      s.onerror = function () { reject(new Error("Impossibile caricare " + src)); };
-      document.body.appendChild(s);
-    });
-  }
 
   function assicuraDati(tipo) {
     if (tipo === "ristorante") {
