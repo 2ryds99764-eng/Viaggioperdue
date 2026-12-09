@@ -34,6 +34,27 @@ function cldSrcset(url, larghezze) {
 }
 /* CLD-FINE */
 
+/* RITAGLIO-INIZIO: copertina delle storie ritagliata lato server per i telefoni
+   in verticale (genera-copertine copia questo blocco nel preload di storia.html).
+   Stessa larghezza (quindi stessa densità) dell'immagine di oggi, poi, solo se
+   l'immagine è più larga di 1,2:1, si tiene la parte centrale ad altezza piena.
+   La condizione dipende solo da larghezza e orientamento, che le barre del
+   browser non cambiano: nessun cambio di sorgente (e secondo download) quando
+   la barra si ritira. Il riquadro (100vw - 56px per max(46vh, 280px)) resta entro
+   1,2 sui telefoni (fino a 1,21 a 412×640, 1,34 solo sotto 609 px d'altezza a
+   430 px di larghezza): lì object-fit: cover mostra la stessa porzione di oggi. */
+const RITAGLIO_MEDIA = "(max-width: 430px) and (orientation: portrait)";
+function cldRitaglio(url, w) {
+  const u = cld(url, w), da = "c_limit,w_" + w + ",q_auto,f_auto/";
+  if (typeof u !== "string" || u.indexOf(da) === -1) return null;
+  return u.replace(da, "c_limit,w_" + w + "/if_ar_gt_1.2/c_fill,g_center,ar_1.2/if_end/q_auto,f_auto/");
+}
+function cldRitaglioSrcset(url, larghezze) {
+  const parti = larghezze.map(function (w) { const r = cldRitaglio(url, w); return r ? r + " " + w + "w" : null; });
+  return parti.indexOf(null) === -1 ? parti.join(", ") : null;
+}
+/* RITAGLIO-FINE */
+
 /* piccola utilità: mette in sicurezza i testi */
 function esc(t) {
   return String(t == null ? "" : t)
@@ -730,12 +751,17 @@ function costruisciStoria() {
     if (galleriaCop.length) {
       cop.innerHTML = galleriaCop.map(function (url, i) {
         const prioritaOCaricamento = i === 0 ? ' fetchpriority="high"' : ' loading="lazy"';
-        return '<img' + (i === 0 ? ' class="attiva"' : '') +
+        const img = '<img' + (i === 0 ? ' class="attiva"' : '') +
           ' src="' + esc(cld(url, 800)) + '"' +
           ' srcset="' + esc(cldSrcset(url, [480, 800, 1200, 1600])) + '"' +
           ' sizes="(max-width: 760px) 100vw, 704px" decoding="async"' +
           prioritaOCaricamento +
           ' alt="' + esc(altNumerato(i, galleriaCop.length)) + '">';
+        /* telefoni in verticale: stessa scelta di larghezza, immagine ritagliata lato server */
+        const ritaglio = cldRitaglioSrcset(url, [480, 800, 1200, 1600]);
+        return ritaglio
+          ? '<picture><source media="' + RITAGLIO_MEDIA + '" srcset="' + esc(ritaglio) + '" sizes="(max-width: 760px) 100vw, 704px">' + img + '</picture>'
+          : img;
       }).join('');
       if (galleriaCop.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const immaginiCop = cop.querySelectorAll("img");

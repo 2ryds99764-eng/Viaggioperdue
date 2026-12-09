@@ -39,6 +39,17 @@ export function estraiBloccoCld(fileMotore = FILE_MOTORE) {
   return testo.slice(finePrimaRiga, fine).trimEnd();
 }
 
+// estrae il blocco RITAGLIO da motore.js (copertina ritagliata per i telefoni
+// in verticale, solo storia.html): solo il codice, senza le righe di marcatura
+export function estraiBloccoRitaglio(fileMotore = FILE_MOTORE) {
+  const testo = fs.readFileSync(fileMotore, "utf8");
+  const inizio = testo.indexOf("/* RITAGLIO-INIZIO");
+  const fine = testo.indexOf("/* RITAGLIO-FINE */");
+  if (inizio === -1 || fine === -1) throw new Error("Blocco RITAGLIO-INIZIO/RITAGLIO-FINE non trovato in motore.js");
+  const fineCommento = testo.indexOf("*/", inizio) + 2;
+  return testo.slice(testo.indexOf("\n", fineCommento) + 1, fine).trimEnd();
+}
+
 /* carica T42 (con storie, itinerari ed escape) in un contesto vm condiviso,
    come fanno gli altri script: dati.js crea T42, itinerari.js ed escape.js
    mutano T42.itinerari/T42.escape sullo stesso oggetto */
@@ -102,6 +113,52 @@ export function costruisciBloccoCopertina(mappa, param, bloccoCld) {
     .split("\n")
     .map(function (r) { return "    " + r; })
     .join("\n");
+
+  /* storia.html: due preload con media complementari, come il <picture> di
+     costruisciStoria (ritaglio per i telefoni in verticale, immagine intera
+     altrove), così il browser scarica una sola copertina */
+  if (param === "s") {
+    const ritaglioIndentato = estraiBloccoRitaglio()
+      .split("\n")
+      .map(function (r) { return "    " + r; })
+      .join("\n");
+    return (
+      MARCATORE_INIZIO + "\n" +
+      "  <script>\n" +
+      "  (function () {\n" +
+      '    "use strict";\n' +
+      cldIndentato + "\n" +
+      ritaglioIndentato + "\n" +
+      "    var M = {\n" + vociMappa + "\n    };\n" +
+      "    function precarica(href, srcset, media) {\n" +
+      '      var l = document.createElement("link");\n' +
+      '      l.rel = "preload";\n' +
+      '      l.as = "image";\n' +
+      "      l.href = href;\n" +
+      '      l.setAttribute("imagesrcset", srcset);\n' +
+      '      l.setAttribute("imagesizes", "(max-width: 760px) 100vw, 704px");\n' +
+      '      if (media) l.setAttribute("media", media);\n' +
+      '      l.setAttribute("fetchpriority", "high");\n' +
+      "      document.head.appendChild(l);\n" +
+      "    }\n" +
+      "    try {\n" +
+      '      var chiave = new URLSearchParams(location.search).get(' + JSON.stringify(param) + ');\n' +
+      "      var u = chiave ? M[chiave] : null;\n" +
+      "      if (u) {\n" +
+      "        var r = cldRitaglioSrcset(u, [480, 800, 1200, 1600]);\n" +
+      "        if (r) {\n" +
+      "          precarica(cldRitaglio(u, 800), r, RITAGLIO_MEDIA);\n" +
+      '          precarica(cld(u, 800), cldSrcset(u, [480, 800, 1200, 1600]), "not all and " + RITAGLIO_MEDIA);\n' +
+      "        } else {\n" +
+      "          precarica(cld(u, 800), cldSrcset(u, [480, 800, 1200, 1600]), null);\n" +
+      "        }\n" +
+      "      }\n" +
+      "    } catch (e) {}\n" +
+      "  })();\n" +
+      "  </script>\n" +
+      "  " + MARCATORE_FINE
+    );
+  }
 
   return (
     MARCATORE_INIZIO + "\n" +

@@ -34,6 +34,16 @@
     function cldSrcset(url, larghezze) {
       return larghezze.map(function (w) { return cld(url, w) + " " + w + "w"; }).join(", ");
     }
+    const RITAGLIO_MEDIA = "(max-width: 430px) and (orientation: portrait)";
+    function cldRitaglio(url, w) {
+      const u = cld(url, w), da = "c_limit,w_" + w + ",q_auto,f_auto/";
+      if (typeof u !== "string" || u.indexOf(da) === -1) return null;
+      return u.replace(da, "c_limit,w_" + w + "/if_ar_gt_1.2/c_fill,g_center,ar_1.2/if_end/q_auto,f_auto/");
+    }
+    function cldRitaglioSrcset(url, larghezze) {
+      const parti = larghezze.map(function (w) { const r = cldRitaglio(url, w); return r ? r + " " + w + "w" : null; });
+      return parti.indexOf(null) === -1 ? parti.join(", ") : null;
+    }
     var M = {
       "bernina": "https://res.cloudinary.com/dspgc41gt/image/upload/Bernina_Express_xzhwsr",
       "burgenstock": "https://res.cloudinary.com/dspgc41gt/image/upload/Buergenstock-Hotel_Palace-01ASD_pcd0oi",
@@ -62,18 +72,28 @@
       "viadamez": "https://res.cloudinary.com/dspgc41gt/image/upload/7_vwr7wc",
       "vista": "https://res.cloudinary.com/dspgc41gt/image/upload/RIVA_Restaurant_Sett_24.jpg_ifpzgv"
     };
+    function precarica(href, srcset, media) {
+      var l = document.createElement("link");
+      l.rel = "preload";
+      l.as = "image";
+      l.href = href;
+      l.setAttribute("imagesrcset", srcset);
+      l.setAttribute("imagesizes", "(max-width: 760px) 100vw, 704px");
+      if (media) l.setAttribute("media", media);
+      l.setAttribute("fetchpriority", "high");
+      document.head.appendChild(l);
+    }
     try {
       var chiave = new URLSearchParams(location.search).get("s");
       var u = chiave ? M[chiave] : null;
       if (u) {
-        var l = document.createElement("link");
-        l.rel = "preload";
-        l.as = "image";
-        l.href = cld(u, 800);
-        l.setAttribute("imagesrcset", cldSrcset(u, [480, 800, 1200, 1600]));
-        l.setAttribute("imagesizes", "(max-width: 760px) 100vw, 704px");
-        l.setAttribute("fetchpriority", "high");
-        document.head.appendChild(l);
+        var r = cldRitaglioSrcset(u, [480, 800, 1200, 1600]);
+        if (r) {
+          precarica(cldRitaglio(u, 800), r, RITAGLIO_MEDIA);
+          precarica(cld(u, 800), cldSrcset(u, [480, 800, 1200, 1600]), "not all and " + RITAGLIO_MEDIA);
+        } else {
+          precarica(cld(u, 800), cldSrcset(u, [480, 800, 1200, 1600]), null);
+        }
       }
     } catch (e) {}
   })();

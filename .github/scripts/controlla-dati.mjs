@@ -7,6 +7,7 @@ import { costruisciBloccoHero, estraiBloccoAttuale } from "./genera-hero.mjs";
 import {
   PAGINE as PAGINE_COPERTINA,
   estraiBloccoCld,
+  estraiBloccoRitaglio,
   mappaCopertine,
   costruisciBloccoCopertina,
   estraiBlocco as estraiBloccoCopertina,
@@ -559,12 +560,19 @@ controllaFormaEmail(GUIDA, "GUIDA");
       errore("copertine", "motore.js ha cambiato larghezze o sizes della copertina: aggiorna genera-copertine.mjs e il preload");
     }
   });
+  /* storia: il <picture> usa lo stesso ritaglio, le stesse larghezze e la stessa media del preload */
+  {
+    const corpo = corpoFunzione("costruisciStoria") || "";
+    if (!/cldRitaglioSrcset\([^,]+,\s*\[480,\s*800,\s*1200,\s*1600\]\)/.test(corpo) || !corpo.includes("RITAGLIO_MEDIA")) {
+      errore("copertine", "motore.js: costruisciStoria non usa più cldRitaglioSrcset(..., [480, 800, 1200, 1600]) e RITAGLIO_MEDIA come il preload");
+    }
+  }
 
   // (c) esecuzione della logica inline (per ogni chiave) in un vm con un finto
   // location.search e un finto document, confrontata con cld()/cldSrcset()
   // calcolati dal generatore sullo stesso indirizzo
   const sandboxCld = {};
-  new vm.Script(bloccoCld, { filename: "blocco-cld" }).runInNewContext(sandboxCld);
+  new vm.Script(bloccoCld + "\n" + estraiBloccoRitaglio() + "\n;this.RITAGLIO_MEDIA = RITAGLIO_MEDIA;", { filename: "blocco-cld" }).runInNewContext(sandboxCld);
 
   function corpoScriptInline(blocco) {
     const i = blocco.indexOf("<script>");
@@ -583,7 +591,7 @@ controllaFormaEmail(GUIDA, "GUIDA");
       const attesoHref = sandboxCld.cld(u, 800);
       const attesoSrcset = sandboxCld.cldSrcset(u, [480, 800, 1200, 1600]);
 
-      let link = null;
+      const links = [];
       const sandboxPagina = {
         URLSearchParams,
         location: { search: "?" + param + "=" + encodeURIComponent(chiave) },
@@ -593,7 +601,7 @@ controllaFormaEmail(GUIDA, "GUIDA");
             el.setAttribute = function (nome, valore) { el.attributi[nome] = valore; };
             return el;
           },
-          head: { appendChild: function (l) { link = l; } },
+          head: { appendChild: function (l) { links.push(l); } },
         },
       };
       try {
@@ -602,10 +610,22 @@ controllaFormaEmail(GUIDA, "GUIDA");
         errore("copertine", tipo + "/" + chiave + ": la logica inline lancia un'eccezione (" + e.message + ")");
         return;
       }
-      if (!link) {
-        errore("copertine", tipo + "/" + chiave + ": il preload non viene creato");
+      /* storia: con il ritaglio due preload a media complementari, altrimenti uno */
+      const ritaglio = tipo === "storia" ? sandboxCld.cldRitaglioSrcset(u, [480, 800, 1200, 1600]) : null;
+      if (links.length !== (ritaglio ? 2 : 1)) {
+        errore("copertine", tipo + "/" + chiave + ": preload creati " + links.length + ", attesi " + (ritaglio ? 2 : 1));
         return;
       }
+      if (ritaglio) {
+        const tel = links[0], media = sandboxCld.RITAGLIO_MEDIA;
+        if (tel.attributi.media !== media || tel.attributi.imagesrcset !== ritaglio || tel.href !== sandboxCld.cldRitaglio(u, 800)) {
+          errore("copertine", tipo + "/" + chiave + ": preload per i telefoni in verticale diverso dal <picture> (media, imagesrcset o href)");
+        }
+        if (links[1].attributi.media !== "not all and " + media) {
+          errore("copertine", tipo + "/" + chiave + ": il secondo preload non ha la media complementare");
+        }
+      }
+      const link = links[links.length - 1];
       if (link.href !== attesoHref) {
         errore("copertine", tipo + "/" + chiave + ": href del preload (" + link.href + ") diverso da cld(u,800) (" + attesoHref + ")");
       }
