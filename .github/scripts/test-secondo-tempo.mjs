@@ -221,10 +221,103 @@ function cimaSezione(pagina, id) {
       await nu.pagina.waitForTimeout(2500);
       const cima = await cimaSezione(nu.pagina, "itinerario-dormire");
       verifica("creta#itinerario-dormire (dati in ritardo " + ritardo + " ms): sezione in vista dopo «completa» (cima " + cima + " px, baseline " + cimaRif + ")",
-        cima >= -5 && cima < 120 && Math.abs(cima - cimaRif) <= 4, "cima " + cima + ", baseline " + cimaRif);
+        Math.abs(cima) <= 20, "cima " + cima + ", baseline " + cimaRif);
       verifica("creta#itinerario-dormire (ritardo " + ritardo + "): zero errori", nu.errori.length === 0, nu.errori.join(" / "));
       await nu.contesto.close();
     }
+  }
+
+  /* 4b) salto con #hash per ogni ritardo di «completa»: la sezione resta in
+     cima (±5 px) subito, a 500 ms e a 2 s; il caso grave era il ritardo che fa
+     arrivare «completa» mentre lo scorrimento animato verso l'#hash è in corso */
+  for (const [percorso, id] of [["itinerario.html?i=creta", "itinerario-dormire"], ["itinerario.html?i=creta", "itinerario-tavola"], ["escape.html?e=alghero", "escape-giornate"]]) {
+    for (const ritardo of [0, 500, 1000, 1500, 2500, 4000]) {
+      const nu = await nuovaPagina(browser, { ritardo });
+      await nu.pagina.goto(NUOVO + "/" + percorso + "#" + id, { waitUntil: "domcontentloaded" });
+      await nu.pagina.waitForFunction(() => document.body.classList.contains("completa"), null, { timeout: 40000, polling: 50 });
+      const t0 = await nu.pagina.evaluate(() => performance.now());
+      const cime = [await cimaSezione(nu.pagina, id)];
+      for (const dopo of [500, 2000]) {
+        await nu.pagina.waitForFunction((t) => performance.now() >= t, t0 + dopo, { polling: 20 });
+        cime.push(await cimaSezione(nu.pagina, id));
+      }
+      verifica(percorso + "#" + id + " (dati in ritardo " + ritardo + " ms): in cima a «completa», +500 ms, +2 s (" + cime.join(", ") + " px)",
+        cime.every((c) => Math.abs(c) <= 5), cime.join(", "));
+      verifica(percorso + "#" + id + " (ritardo " + ritardo + "): zero errori", nu.errori.length === 0, nu.errori.join(" / "));
+      await nu.contesto.close();
+    }
+  }
+
+  /* 4c) chi legge scorre prima di «completa»: la pagina non viene riportata all'#hash */
+  for (const [percorso, id] of [["itinerario.html?i=creta", "itinerario-dormire"], ["escape.html?e=alghero", "escape-giornate"]]) {
+    const nu = await nuovaPagina(browser, { ritardo: 8000 });
+    await nu.pagina.goto(NUOVO + "/" + percorso + "#" + id, { waitUntil: "domcontentloaded" });
+    await nu.pagina.waitForFunction(() => document.body.classList.contains("pronto"));
+    await nu.pagina.waitForTimeout(1800); // il salto animato verso l'#hash è finito
+    await nu.pagina.mouse.move(200, 400);
+    await nu.pagina.mouse.wheel(0, -1500);
+    await nu.pagina.waitForTimeout(1500);
+    const primaCompleta = await nu.pagina.evaluate(() => document.body.classList.contains("completa"));
+    const cimaPrima = await cimaSezione(nu.pagina, id);
+    await nu.pagina.waitForFunction(() => document.body.classList.contains("completa"), null, { timeout: 40000 });
+    await nu.pagina.waitForTimeout(2000);
+    const cimaDopo = await cimaSezione(nu.pagina, id);
+    verifica(percorso + "#" + id + ": scorso dall'utente prima di «completa» (cima " + cimaPrima + " px), dopo «completa» non riportato all'#hash (cima " + cimaDopo + " px)",
+      !primaCompleta && cimaPrima > 300 && cimaDopo > 300, "completa=" + primaCompleta + ", prima " + cimaPrima + ", dopo " + cimaDopo);
+    verifica(percorso + "#" + id + ": scorso dall'utente, zero errori", nu.errori.length === 0, nu.errori.join(" / "));
+    await nu.contesto.close();
+  }
+
+  /* 4d) interazione durante i 3 s di correzione (dati in ritardo di 500 ms):
+     rotellina, PageDown o tocco con scorrimento entro 300 ms da «completa» →
+     dopo 2 s la pagina NON è riportata all'#hash; clic su una voce del menu →
+     la pagina va alla nuova sezione e ci resta (±5 px) */
+  for (const [percorso, id] of [["itinerario.html?i=creta", "itinerario-dormire"], ["escape.html?e=alghero", "escape-giornate"]]) {
+    for (const gesto of ["rotellina", "PageDown", "tocco"]) {
+      const nu = await nuovaPagina(browser, { ritardo: 500 });
+      const cdp = gesto === "tocco" ? await nu.contesto.newCDPSession(nu.pagina) : null;
+      /* istante del primo gesto, registrato dalla pagina (dopo l'armamento a «completa») */
+      await nu.pagina.addInitScript(() => {
+        window.__primoGesto = null; window.__armato = false;
+        ["wheel", "keydown", "touchstart"].forEach((t) => addEventListener(t, () => { if (window.__armato && window.__primoGesto == null) window.__primoGesto = performance.now(); }, { capture: true, passive: true }));
+      });
+      await nu.pagina.goto(NUOVO + "/" + percorso + "#" + id, { waitUntil: "domcontentloaded" });
+      await nu.pagina.waitForFunction(() => document.body.classList.contains("completa"), null, { timeout: 40000, polling: 20 });
+      const t0 = await nu.pagina.evaluate(() => { window.__armato = true; return performance.now(); });
+      if (gesto === "rotellina") { await nu.pagina.mouse.move(200, 400); await nu.pagina.mouse.wheel(0, 900); }
+      else if (gesto === "PageDown") await nu.pagina.keyboard.press("PageDown");
+      else await cdp.send("Input.synthesizeScrollGesture", { x: 200, y: 600, yDistance: -900, gestureSourceType: "touch", speed: 3000 });
+      await nu.pagina.waitForTimeout(2000);
+      /* letto dopo l'attesa: mouse.wheel di Playwright torna prima che l'evento arrivi alla pagina */
+      const entro = Math.round(await nu.pagina.evaluate((t) => (window.__primoGesto == null ? NaN : window.__primoGesto - t), t0));
+      const cima = await cimaSezione(nu.pagina, id);
+      verifica(percorso + "#" + id + ": " + gesto + " " + entro + " ms dopo «completa», dopo 2 s non riportato all'#hash (cima " + cima + " px)",
+        entro <= 300 && Math.abs(cima) > 100, "gesto a " + entro + " ms, cima " + cima);
+      verifica(percorso + "#" + id + ": " + gesto + ", zero errori", nu.errori.length === 0, nu.errori.join(" / "));
+      await nu.contesto.close();
+    }
+  }
+  {
+    /* il menu è in cima alla pagina, fuori schermo: il tocco sulla voce si
+       simula sul link (pointerdown + click), senza scorrere prima */
+    const nu = await nuovaPagina(browser, { ritardo: 500 });
+    await nu.pagina.goto(NUOVO + "/itinerario.html?i=creta#itinerario-dormire", { waitUntil: "domcontentloaded" });
+    await nu.pagina.waitForFunction(() => document.body.classList.contains("completa"), null, { timeout: 40000, polling: 20 });
+    await nu.pagina.waitForTimeout(300);
+    await nu.pagina.evaluate(() => {
+      const a = document.querySelector('nav.itin-jump a[href="#itinerario-giorni"]');
+      a.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      a.click();
+    });
+    const cime = [];
+    for (const dopo of [2500, 4000]) {
+      await nu.pagina.waitForTimeout(dopo - (cime.length ? 2500 : 0));
+      cime.push(await cimaSezione(nu.pagina, "itinerario-giorni"));
+    }
+    verifica("creta#itinerario-dormire: clic su «I giorni» durante la correzione → la pagina va a #itinerario-giorni e ci resta (" + cime.join(", ") + " px)",
+      cime.every((c) => Math.abs(c) <= 5), cime.join(", "));
+    verifica("creta: clic sul menu durante la correzione, zero errori", nu.errori.length === 0, nu.errori.join(" / "));
+    await nu.contesto.close();
   }
 
   /* 5) voci di nav.itin-jump cliccate prima e dopo «completa» */

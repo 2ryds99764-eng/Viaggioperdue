@@ -924,10 +924,27 @@ function ancoraHash() {
   if (!hashAppenaRaggiunto && !inVista) return null;
   return { el: el, top: r.top, salta: hashAppenaRaggiunto };
 }
+/* tiene la sezione in cima per un tempo limitato (3 s): un solo salto non
+   basta, perché lo scorrimento animato del browser verso l'#hash (html {
+   scroll-behavior: smooth }) può essere ancora in corso e altezze sopra la
+   sezione possono cambiare dopo; si ferma appena chi legge scorre o tocca */
+function tieniSullHash(el) {
+  const fine = performance.now() + 3000;
+  function passo() {
+    /* si ferma anche se l'#hash ora indica un'altra sezione (voce del menu) */
+    if (!hashAppenaRaggiunto || !el.isConnected || sezioneHash() !== el || performance.now() > fine) return;
+    const margine = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const scarto = el.getBoundingClientRect().top - margine;
+    const inFondo = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 1;
+    if (Math.abs(scarto) > 1 && !(scarto > 0 && inFondo)) el.scrollIntoView({ block: "start", behavior: "instant" });
+    requestAnimationFrame(passo);
+  }
+  passo();
+}
 function riportaAllHash(ancora) {
   if (!ancora || !ancora.el.isConnected) return;
   if (ancora.salta) {
-    ancora.el.scrollIntoView({ block: "start", behavior: "instant" });
+    tieniSullHash(ancora.el);
     return;
   }
   const scarto = ancora.el.getBoundingClientRect().top - ancora.top;
@@ -936,7 +953,9 @@ function riportaAllHash(ancora) {
 
 function avviaSecondoTempo(file, img, arricchisci) {
   window.addEventListener("hashchange", function () { hashAppenaRaggiunto = true; });
-  ["wheel", "touchmove", "keydown"].forEach(function (tipo) {
+  /* scorrere o toccare la pagina: niente più ritorno all'#hash (un clic su una
+     voce del menu passa di qui e poi da hashchange, che lo riattiva) */
+  ["wheel", "touchstart", "touchmove", "keydown", "pointerdown"].forEach(function (tipo) {
     window.addEventListener(tipo, function () { hashAppenaRaggiunto = false; }, { passive: true });
   });
   dopoLaCopertina(img, function () {
