@@ -60,11 +60,23 @@ export function leggiDati() {
 
 /* stessa regola di costruisciStoria/costruisciItinerario/costruisciEscape in
    motore.js: storia = copertinaGalleria[0] se non vuota, altrimenti copertina;
-   itinerario ed escape = copertina; nessuna voce se non c'è copertina */
+   itinerario ed escape = copertina; nessuna voce se non c'è copertina.
+   Le storie la cui scheda è «presto online» non hanno voce: motore.js per
+   loro mostra solo il messaggio e non disegna la copertina. */
+export function storiePrestoOnline(T42) {
+  const presto = new Set();
+  (T42.categorie || []).forEach(function (c) {
+    ((T42.schede || {})[c.id] || []).forEach(function (v) { if (v.storia && v.prestoOnline) presto.add(v.storia); });
+  });
+  return presto;
+}
+
 export function mappaCopertine(T42) {
   const mappe = { storia: {}, itinerario: {}, escape: {} };
+  const presto = storiePrestoOnline(T42);
 
   Object.keys(T42.storie || {}).sort().forEach(function (k) {
+    if (presto.has(k)) return;
     const s = T42.storie[k];
     const u = (s.copertinaGalleria && s.copertinaGalleria.length) ? s.copertinaGalleria[0] : (s.copertina || null);
     if (u) mappe.storia[k] = u;
@@ -174,10 +186,19 @@ function main() {
   });
 
   if (CONTROLLA) {
-    if (!tuttoOk) {
-      console.log("Lancia: node .github/scripts/genera-copertine.mjs");
-      process.exit(1);
-    }
+    /* copertine locali (non Cloudinary) delle storie pubblicate: il file deve
+       esistere, altrimenti il preload in testa alla pagina dà un 404 */
+    let fileMancanti = false;
+    Object.keys(mappe.storia).forEach(function (k) {
+      const u = mappe.storia[k];
+      if (/^https?:\/\//.test(u)) return;
+      if (!fs.existsSync(path.join(RADICE, u))) {
+        console.log("ERRORE: la copertina della storia " + k + " (" + u + ") non esiste su disco: aggiungi il file o correggi dati.js.");
+        fileMancanti = true;
+      }
+    });
+    if (!tuttoOk) console.log("Lancia: node .github/scripts/genera-copertine.mjs");
+    if (!tuttoOk || fileMancanti) process.exit(1);
     process.exit(0);
   }
 }
