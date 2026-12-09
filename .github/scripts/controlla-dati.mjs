@@ -703,6 +703,29 @@ controllaFormaEmail(GUIDA, "GUIDA");
 }
 
 // ---------------------------------------------------------------------------
+// 14) Storie: campi necessari alla meta description e agli alt delle foto
+//     (descrizioneStoria in motore.js usa titolo, sommario o sottotitolo,
+//     luogo della scheda collegata e il primo paragrafo)
+// ---------------------------------------------------------------------------
+
+{
+  const schedaDiStoria = {};
+  (T42.categorie || []).forEach(function (c) {
+    ((T42.schede || {})[c.id] || []).forEach(function (v) { if (v.storia) schedaDiStoria[v.storia] = v; });
+  });
+  Object.keys(T42.storie || {}).forEach(function (chiave) {
+    const s = T42.storie[chiave];
+    const sc = schedaDiStoria[chiave];
+    const etichetta = "storia " + chiave;
+    if (!((sc && sc.titolo) || s.titolo)) errore(etichetta, "manca il titolo (né nella scheda collegata né nella storia): niente description né alt");
+    if (!((sc && sc.sommario) || s.sottotitolo)) errore(etichetta, "mancano sia il sommario della scheda sia il sottotitolo: la meta description non si può comporre");
+    if (!sc) avviso(etichetta, "nessuna scheda collegata (campo storia): description e alt senza luogo");
+    else if (!sc.luogo) avviso(etichetta, "scheda senza luogo: description e alt senza luogo");
+    if (!(s.paragrafi || []).some(function (p) { return p.indexOf("§") !== 0; })) avviso(etichetta, "nessun paragrafo di testo: la description non può essere allungata con il primo paragrafo");
+  });
+}
+
+// ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------
 

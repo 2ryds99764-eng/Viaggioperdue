@@ -607,6 +607,68 @@ function costruisciMappa() {
 }
 
 /* ----------- COSTRUZIONE DELLA PAGINA STORIA (luogo) ----------- */
+
+/* meta description di una storia, solo dai dati: nome e luogo della scheda,
+   sommario (o sottotitolo), ed eventualmente frasi intere del primo paragrafo
+   per arrivare a 120-160 caratteri; niente trattini lunghi, niente ripetizioni */
+function descrizioneStoria(s, scheda) {
+  const MIN = 120, MAX = 160;
+  function pulisci(t) { return String(t || "").replace(/\s*[—–]\s*/g, ", ").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim(); }
+  function chiudi(t) { return t && !/[.!?…]$/.test(t) ? t + "." : t; }
+  const nome = pulisci((scheda && scheda.titolo) || s.titolo);
+  /* del luogo si tengono solo le parti che non ripetono il nome */
+  const luogo = pulisci(scheda && scheda.luogo).split(", ").filter(function (x) {
+    return x && nome.toLowerCase().indexOf(x.toLowerCase()) === -1;
+  }).join(", ");
+  let sommario = chiudi(pulisci((scheda && scheda.sommario) || s.sottotitolo));
+  /* sommario troppo lungo: si tiene la prima frase intera, fino ai due punti */
+  if (sommario.length > MAX && /[:;]/.test(sommario)) sommario = chiudi(sommario.split(/\s*[:;]\s*/)[0]);
+  const sottotitolo = chiudi(pulisci(s.sottotitolo));
+  /* frasi intere del primo paragrafo, senza spezzare sulle abbreviazioni (St. Moritz) */
+  const testo = pulisci((s.paragrafi || []).filter(function (p) { return p.indexOf("§") !== 0; })[0]);
+  const frasi = (testo.match(/[^.!?]+(?:[.!?]+|$)/g) || []).reduce(function (acc, f) {
+    if (acc.length && /\b[A-Z][a-z]{0,3}\.$/.test(acc[acc.length - 1].trim())) acc[acc.length - 1] += f; else acc.push(f);
+    return acc;
+  }, []).map(function (f) { return f.trim(); }).filter(function (f) { return /[.!?]$/.test(f); });
+  /* nessuna parte aggiunta deve ripetere tre parole di fila di un'altra */
+  function terne(t) {
+    const p = t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean), r = [];
+    for (let i = 0; i + 2 < p.length; i++) r.push(p[i] + " " + p[i + 1] + " " + p[i + 2]);
+    return r;
+  }
+  function sovrapposte(a, b) { const ta = terne(a); return terne(b).some(function (t) { return ta.indexOf(t) !== -1; }); }
+  const teste = [nome + (luogo ? ", " + luogo : "") + ". ", sottotitolo && sottotitolo !== sommario ? sottotitolo + " " : null, nome + ". ", ""];
+  let migliore = "";
+  for (const testa of teste) {
+    if (testa === null || (testa && sovrapposte(testa, sommario))) continue;
+    let d = testa + sommario;
+    for (const f of frasi) {
+      if (d.length >= MIN) break;
+      if (sovrapposte(d, f)) continue;
+      if ((d + " " + f).length <= MAX) d = d + " " + f; else break;
+    }
+    if (d.length >= MIN && d.length <= MAX) return d;
+    if (d.length <= MAX && d.length > migliore.length) migliore = d;
+  }
+  if (migliore) return migliore;
+  return sommario.slice(0, MAX - 1).replace(/\s+\S*$/, "").replace(/[,;:]$/, "") + "…";
+}
+
+/* scrive la meta description (e og:/twitter:description, se la pagina le ha) */
+function impostaDescrizione(testo) {
+  if (!testo) return;
+  let m = document.querySelector('meta[name="description"]');
+  if (!m) {
+    m = document.createElement("meta");
+    m.setAttribute("name", "description");
+    document.head.appendChild(m);
+  }
+  m.setAttribute("content", testo);
+  document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]').forEach(function (x) {
+    x.setAttribute("content", testo);
+  });
+}
+
 function costruisciStoria() {
   const params = new URLSearchParams(window.location.search);
   const chiave = params.get("s") || "";
@@ -628,6 +690,13 @@ function costruisciStoria() {
   }
 
   /* se prestoOnline, mostra solo il messaggio */
+  impostaDescrizione(descrizioneStoria(s, scheda));
+
+  /* testo alternativo delle foto: nome e luogo della scheda (le foto non hanno didascalie) */
+  const nomeFoto = (scheda && scheda.titolo) || s.titolo;
+  const altFoto = nomeFoto + (scheda && scheda.luogo ? ", " + scheda.luogo : "");
+  function altNumerato(i, n) { return n > 1 ? altFoto + ", foto " + (i + 1) + " di " + n : altFoto; }
+
   if (scheda && scheda.prestoOnline) {
     document.title = scheda.titolo + " · " + T42.sito.nome;
     const corpo = document.getElementById("storia-corpo");
@@ -666,7 +735,7 @@ function costruisciStoria() {
           ' srcset="' + esc(cldSrcset(url, [480, 800, 1200, 1600])) + '"' +
           ' sizes="(max-width: 760px) 100vw, 704px" decoding="async"' +
           prioritaOCaricamento +
-          ' alt="' + esc(s.titolo) + '">';
+          ' alt="' + esc(altNumerato(i, galleriaCop.length)) + '">';
       }).join('');
       if (galleriaCop.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const immaginiCop = cop.querySelectorAll("img");
@@ -725,8 +794,8 @@ function costruisciStoria() {
   if (gal && scheda && scheda.galleria && scheda.galleria.length) {
     gal.innerHTML =
       '<h2 class="storia-h2">Le immagini</h2><div class="storia-griglia">' +
-      scheda.galleria.map(function (src) {
-        return '<figure><img src="' + esc(cld(src, 480)) + '" loading="lazy" decoding="async"></figure>';
+      scheda.galleria.map(function (src, i) {
+        return '<figure><img src="' + esc(cld(src, 480)) + '" loading="lazy" decoding="async" alt="' + esc(altNumerato(i, scheda.galleria.length)) + '"></figure>';
       }).join("") + '</div>';
   }
 
