@@ -1,12 +1,20 @@
 // Misura FCP/LCP/CLS e tempi di rete su un telefono, replicando le condizioni
 // di PageSpeed Insights (Moto G Power, 4G lenta, CPU rallentata 4x).
 // Node, ES module. Usa Playwright (channel "chrome" se il chromium incluso non c'è).
-// Uso: node misura-mobile.mjs <indirizzo> [etichetta]
+// Uso: node misura-mobile.mjs <indirizzo> [etichetta] [--senza-jxl] [--prove N]
+//   --senza-jxl: toglie image/jxl dall'intestazione Accept delle richieste
+//                immagine (come un Chrome senza JPEG XL)
+//   --prove N:   numero di misure (predefinito 3)
 
 import { chromium } from "playwright";
 
-const INDIRIZZO = process.argv[2];
-const ETICHETTA = process.argv[3] || "misura";
+const ARGOMENTI = process.argv.slice(2);
+const SENZA_JXL = ARGOMENTI.includes("--senza-jxl");
+const iProve = ARGOMENTI.indexOf("--prove");
+const PROVE = iProve !== -1 ? Math.max(1, Number(ARGOMENTI[iProve + 1]) || 3) : 3;
+const POSIZIONALI = ARGOMENTI.filter((a, i) => !a.startsWith("--") && !(iProve !== -1 && i === iProve + 1));
+const INDIRIZZO = POSIZIONALI[0];
+const ETICHETTA = POSIZIONALI[1] || "misura";
 
 if (!INDIRIZZO) {
   console.error("Uso: node misura-mobile.mjs <indirizzo> [etichetta]");
@@ -52,6 +60,23 @@ async function misuraUnaVolta(browser, indirizzo) {
   });
   const pagina = await contesto.newPage();
 
+  /* --senza-jxl: stessa richiesta, ma senza image/jxl nell'Accept delle immagini */
+  let acceptImmagini = "";
+  if (SENZA_JXL) {
+    await pagina.route("**/*", async (route) => {
+      const req = route.request();
+      if (req.resourceType() !== "image") return route.continue();
+      const h = await req.allHeaders();
+      const accept = (h["accept"] || "").split(",").map((x) => x.trim()).filter((x) => !/^image\/jxl/.test(x)).join(",");
+      if (!acceptImmagini) acceptImmagini = accept;
+      return route.continue({ headers: { ...h, accept } });
+    });
+  } else {
+    pagina.on("request", async (req) => {
+      if (req.resourceType() === "image" && !acceptImmagini) { try { acceptImmagini = (await req.allHeaders())["accept"] || ""; } catch (e) {} }
+    });
+  }
+
   const cdp = await contesto.newCDPSession(pagina);
   await cdp.send("Network.enable");
   await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
@@ -65,8 +90,12 @@ async function misuraUnaVolta(browser, indirizzo) {
   await cdp.send("Performance.enable");
 
   let byteTotali = 0;
+  const urlRichiesta = {}, risposte = {};
+  cdp.on("Network.responseReceived", (ev) => { urlRichiesta[ev.requestId] = ev.response.url; risposte[ev.response.url] = { tipo: ev.response.mimeType }; });
   cdp.on("Network.loadingFinished", (ev) => {
     byteTotali += ev.encodedDataLength || 0;
+    const u = urlRichiesta[ev.requestId];
+    if (u && risposte[u]) risposte[u].byte = ev.encodedDataLength || 0;
   });
 
   await pagina.addInitScript(() => {
@@ -165,6 +194,9 @@ async function misuraUnaVolta(browser, indirizzo) {
     lcp: m.lcp != null ? Math.round(m.lcp) : null,
     lcpElement: m.lcpElement,
     lcpUrl: m.lcpUrl,
+    lcpTipo: (risposte[m.lcpUrl] || {}).tipo || "",
+    lcpByte: (risposte[m.lcpUrl] || {}).byte || null,
+    acceptImmagini,
     cls: m.cls,
     heroLogoAt: m.heroLogoAt != null ? Math.round(m.heroLogoAt) : null,
     heroImgAt: m.heroImgAt != null ? Math.round(m.heroImgAt) : null,
@@ -181,6 +213,8 @@ function stampaRisultato(etichettaMisura, r) {
   console.log(`--- ${etichettaMisura} ---`);
   console.log(`FCP: ${r.fcp} ms`);
   console.log(`LCP: ${r.lcp} ms  |  elemento: ${r.lcpElement || "-"}  |  url: ${r.lcpUrl || "-"}`);
+  if (r.lcpByte != null) console.log(`Risorsa LCP: ${r.lcpTipo || "?"}, ${(r.lcpByte / 1024).toFixed(1)} KiB`);
+  console.log(`Accept delle immagini: ${r.acceptImmagini || "-"}`);
   console.log(`CLS: ${r.cls.toFixed(4)}`);
   console.log(`img.hero-logo compare a: ${r.heroLogoAt} ms`);
   console.log(`primo .hero-img compare a: ${r.heroImgAt} ms`);
@@ -202,22 +236,23 @@ function stampaRisultato(etichettaMisura, r) {
 
 (async function main() {
   console.log(`Indirizzo: ${INDIRIZZO}  |  Etichetta: ${ETICHETTA}`);
-  console.log("Profilo: 412x823, dpr 1.75, isMobile, latenza 150ms, 209715 B/s giù, 96000 B/s su, CPU x4");
+  console.log("Profilo: 412x823, dpr 1.75, isMobile, latenza 150ms, 209715 B/s giù, 96000 B/s su, CPU x4" + (SENZA_JXL ? ", Accept immagini senza image/jxl" : "") + `, ${PROVE} prove`);
   const browser = await avviaBrowser();
 
   const risultati = [];
-  for (let i = 1; i <= 3; i++) {
+  for (let i = 1; i <= PROVE; i++) {
     const r = await misuraUnaVolta(browser, INDIRIZZO);
     risultati.push(r);
-    stampaRisultato(`Misura ${i}/3`, r);
+    stampaRisultato(`Misura ${i}/${PROVE}`, r);
   }
 
   await browser.close();
 
   console.log("");
-  console.log("=== Mediane su 3 misure ===");
+  console.log(`=== Mediane su ${PROVE} misure ===`);
   console.log(`FCP: ${mediana(risultati.map((r) => r.fcp))} ms`);
   console.log(`LCP: ${mediana(risultati.map((r) => r.lcp))} ms`);
+  console.log(`Risorsa LCP: ${[...new Set(risultati.map((r) => r.lcpTipo))].join(", ") || "-"}, ${(mediana(risultati.map((r) => r.lcpByte)) / 1024).toFixed(1)} KiB`);
   console.log(`CLS: ${mediana(risultati.map((r) => r.cls))}`);
   console.log(`img.hero-logo compare a: ${mediana(risultati.map((r) => r.heroLogoAt))} ms`);
   console.log(`primo .hero-img compare a: ${mediana(risultati.map((r) => r.heroImgAt))} ms`);
