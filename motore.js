@@ -749,26 +749,52 @@ function costruisciStoria() {
   if (cop) {
     const galleriaCop = (s.copertinaGalleria && s.copertinaGalleria.length) ? s.copertinaGalleria : (s.copertina ? [s.copertina] : []);
     if (galleriaCop.length) {
+      /* le foto 2-N della galleria di copertina nascono senza src/srcset (li tengono
+         data-src e data-srcset): si scaricano dopo il load della finestra e solo se la
+         rotazione parte, così non tolgono banda alla prima, che è l'LCP */
       cop.innerHTML = galleriaCop.map(function (url, i) {
-        const prioritaOCaricamento = i === 0 ? ' fetchpriority="high"' : ' loading="lazy"';
+        const differita = i > 0;
+        const attr = function (nome, valore) { return ' ' + (differita ? 'data-' : '') + nome + '="' + esc(valore) + '"'; };
         const img = '<img' + (i === 0 ? ' class="attiva"' : '') +
-          ' src="' + esc(cld(url, 800)) + '"' +
-          ' srcset="' + esc(cldSrcset(url, [480, 800, 1200, 1600])) + '"' +
+          attr("src", cld(url, 800)) +
+          attr("srcset", cldSrcset(url, [480, 800, 1200, 1600])) +
           ' sizes="(max-width: 760px) 100vw, 704px" decoding="async"' +
-          prioritaOCaricamento +
+          (i === 0 ? ' fetchpriority="high"' : '') +
           ' alt="' + esc(altNumerato(i, galleriaCop.length)) + '">';
         /* telefoni in verticale: stessa scelta di larghezza, immagine ritagliata lato server */
         const ritaglio = cldRitaglioSrcset(url, [480, 800, 1200, 1600]);
         return ritaglio
-          ? '<picture><source media="' + RITAGLIO_MEDIA + '" srcset="' + esc(ritaglio) + '" sizes="(max-width: 760px) 100vw, 704px">' + img + '</picture>'
+          ? '<picture><source media="' + RITAGLIO_MEDIA + '"' + attr("srcset", ritaglio) + ' sizes="(max-width: 760px) 100vw, 704px">' + img + '</picture>'
           : img;
       }).join('');
       if (galleriaCop.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const immaginiCop = cop.querySelectorAll("img");
+        /* stato di ogni foto: "pronta" solo quando è caricata e decodificata (la
+           dissolvenza non mostra mai un'immagine a metà), "errore" se non arriva */
+        const stato = Array.prototype.map.call(immaginiCop, function (img, i) { return i === 0 ? "pronta" : "attesa"; });
+        function avviaCaricamento() {
+          Array.prototype.forEach.call(immaginiCop, function (img, i) {
+            if (i === 0) return;
+            const fonte = img.parentElement.tagName === "PICTURE" ? img.parentElement.querySelector("source") : null;
+            if (fonte && fonte.dataset.srcset) { fonte.srcset = fonte.dataset.srcset; fonte.removeAttribute("data-srcset"); }
+            if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute("data-srcset"); }
+            if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+            img.decode().then(function () {
+              stato[i] = img.complete && img.naturalWidth > 0 ? "pronta" : "errore";
+            }, function () { stato[i] = "errore"; });
+          });
+        }
+        if (document.readyState === "complete") avviaCaricamento();
+        else window.addEventListener("load", avviaCaricamento, { once: true });
         let indiceCop = 0;
         setInterval(function () {
+          /* la foto successiva in ordine, saltando quelle che non sono arrivate */
+          let prossimo = (indiceCop + 1) % immaginiCop.length;
+          while (prossimo !== indiceCop && stato[prossimo] === "errore") prossimo = (prossimo + 1) % immaginiCop.length;
+          /* ancora in caricamento: si salta il giro, resta la foto di ora */
+          if (prossimo === indiceCop || stato[prossimo] !== "pronta") return;
           immaginiCop[indiceCop].classList.remove("attiva");
-          indiceCop = (indiceCop + 1) % immaginiCop.length;
+          indiceCop = prossimo;
           immaginiCop[indiceCop].classList.add("attiva");
         }, 5000);
       }

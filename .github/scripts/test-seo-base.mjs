@@ -59,6 +59,14 @@ const INFORMATIVE = "#storia-copertina img, #storia-galleria img";
       descrizioni: Array.from(document.querySelectorAll('meta[name="description"]')).map((m) => m.getAttribute("content") || ""),
       senzaAlt: Array.from(document.querySelectorAll("img")).filter((im) => !im.hasAttribute("alt")).map((im) => (im.closest("[id]") || {}).id + ":" + (im.getAttribute("src") || "").slice(-40)),
       informativeVuote: Array.from(document.querySelectorAll(sel)).filter((im) => !(im.getAttribute("alt") || "").trim()).length,
+      /* le foto 2-N della copertina possono nascere senza src/srcset: i dati devono
+         esserci comunque, negli attributi veri o in data-src/data-srcset (anche il <source>) */
+      copertineIncomplete: Array.from(document.querySelectorAll("#storia-copertina img")).filter((im) => {
+        const pieno = (a) => !!(im.getAttribute(a) || "").trim();
+        const fonte = im.parentElement.tagName === "PICTURE" ? im.parentElement.querySelector("source") : null;
+        const fontePiena = !fonte || !!((fonte.getAttribute("srcset") || fonte.getAttribute("data-srcset") || "").trim());
+        return !((pieno("src") && pieno("srcset")) || (pieno("data-src") && pieno("data-srcset"))) || !fontePiena;
+      }).map((im) => im.getAttribute("alt")),
       immagini: document.querySelectorAll("img").length,
       informative: document.querySelectorAll(sel).length,
     }), INFORMATIVE);
@@ -68,6 +76,7 @@ const INFORMATIVE = "#storia-copertina img, #storia-galleria img";
     verifica(k + ": description senza trattini lunghi", !/[—–]/.test(d), d);
     verifica(k + ": tutte le " + r.immagini + " img hanno l'attributo alt", r.senzaAlt.length === 0, r.senzaAlt.join(", "));
     verifica(k + ": nessuna delle " + r.informative + " immagini informative con alt vuoto", r.informativeVuote === 0, r.informativeVuote + " vuote");
+    verifica(k + ": ogni foto di copertina ha src e srcset (o data-src e data-srcset)", r.copertineIncomplete.length === 0, r.copertineIncomplete.join(" / "));
     const errori404 = errori.filter((t) => /status of 404/.test(t));
     const altriErrori = errori.filter((t) => !/status of 404/.test(t));
     const spiegati = errori404.length > 0 && errori404.length <= mancanti.length;
