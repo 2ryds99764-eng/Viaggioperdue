@@ -832,7 +832,9 @@ function costruisciStoria() {
       primaFatta = true;
       return '<p class="rp' + (primo ? ' rp-prima' : '') + '">' + escV(p) + '</p>';
     }).join("");
-    if (s.itinerarioCollegato && T42.itinerari && T42.itinerari[s.itinerarioCollegato]) {
+    /* il link si costruisce dalla sola chiave in dati.js: storia.html non carica
+       itinerari.js; che l'itinerario esista lo verifica controlla-dati */
+    if (s.itinerarioCollegato) {
       html += '<p class="itin-rimando"><a href="itinerario.html?i=' + encodeURIComponent(s.itinerarioCollegato) + '">Leggi l\'itinerario completo, giorno per giorno →</a></p>';
     }
     if (s.itinerariIndice) {

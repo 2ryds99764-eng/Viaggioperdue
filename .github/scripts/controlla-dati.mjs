@@ -742,6 +742,9 @@ controllaFormaEmail(GUIDA, "GUIDA");
     if (!sc) avviso(etichetta, "nessuna scheda collegata (campo storia): description e alt senza luogo");
     else if (!sc.luogo) avviso(etichetta, "scheda senza luogo: description e alt senza luogo");
     if (!(s.paragrafi || []).some(function (p) { return p.indexOf("§") !== 0; })) avviso(etichetta, "nessun paragrafo di testo: la description non può essere allungata con il primo paragrafo");
+    /* storia.html non carica itinerari.js: il link «Leggi l'itinerario completo» si
+       costruisce dalla sola chiave, quindi l'itinerario deve esistere */
+    if (s.itinerarioCollegato && !ITINERARI[s.itinerarioCollegato]) errore(etichetta, "itinerarioCollegato \"" + s.itinerarioCollegato + "\" non esiste in itinerari.js: il link nella storia porterebbe a «Itinerario non trovato»");
   });
 }
 
