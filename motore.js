@@ -1773,7 +1773,7 @@ function costruisciGuida() {
   if (barra) {
     barra.innerHTML =
       '<div class="cerca-campo cerca-campo--largo">' +
-        '<input type="search" id="cerca-nome" placeholder="Cerca un ristorante per nome…" aria-label="Cerca tra i ristoranti per nome, città o regione" autocomplete="off"' +
+        '<input type="search" id="cerca-nome" placeholder="Cerca un ristorante per nome…" aria-label="Cerca un ristorante per nome, città o regione" autocomplete="off"' +
         ' inputmode="search" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
       '</div>' +
       '<div class="cerca-campo">' +
@@ -2008,7 +2008,7 @@ function costruisciHotel() {
   const barra = document.getElementById("guida-ricerca");
   if (barra) {
     barra.innerHTML =
-      '<div class="cerca-campo cerca-campo--largo"><input type="search" id="cerca-nome-h" placeholder="Cerca un albergo per nome…" aria-label="Cerca tra gli alberghi per nome, città o regione" autocomplete="off"' +
+      '<div class="cerca-campo cerca-campo--largo"><input type="search" id="cerca-nome-h" placeholder="Cerca un albergo per nome…" aria-label="Cerca un albergo per nome, città o regione" autocomplete="off"' +
       ' inputmode="search" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>' +
       '<div class="cerca-campo"><select id="cerca-regione-h" aria-label="Regione"><option value="">Tutte le regioni</option>' +
       regioni.map(function (r) { return '<option value="' + esc(r) + '">' + esc(r) + '</option>'; }).join("") +
