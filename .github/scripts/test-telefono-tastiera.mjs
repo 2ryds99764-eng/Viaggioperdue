@@ -71,6 +71,9 @@ async function accettaCookie(pagina) {
     await pagina.waitForTimeout(1000);
     const fontSize390 = await pagina.evaluate((id) => getComputedStyle(document.getElementById(id)).fontSize, pagina_.id);
     verifica("1) " + pagina_.url + " a 390px: font-size = 16px", fontSize390 === "16px", "trovato: " + fontSize390);
+    /* nome accessibile del campo: aria-label presente e diverso dal placeholder */
+    const etichette = await pagina.evaluate((id) => { const el = document.getElementById(id); return { aria: el.getAttribute("aria-label") || "", segnaposto: el.getAttribute("placeholder") || "" }; }, pagina_.id);
+    verifica("1) " + pagina_.url + ": il campo di ricerca ha un aria-label che non ripete il placeholder", etichette.aria.trim().length > 0 && etichette.aria !== etichette.segnaposto, JSON.stringify(etichette));
     await contesto.close();
 
     const { contesto: c2, pagina: p2 } = await nuovoContesto(browser, { width: 1280, height: 900 });
