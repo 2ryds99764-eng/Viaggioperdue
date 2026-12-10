@@ -1,0 +1,31 @@
+#!/bin/sh
+# Riattivarlo su un'altra macchina (una volta, dalla cartella del repository):
+#   git config core.hooksPath .githooks   (e, se serve, chmod +x .githooks/pre-commit)
+#
+# Prima di ogni commit: controlla-dati (gli ERRORI bloccano, gli AVVISI no) e
+# genera-copertine --controlla (blocca se il preload delle copertine non coincide
+# con i dati). Per saltarlo in un caso eccezionale: git commit --no-verify
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: node non trovato, impossibile controllare i dati. Commit bloccato." >&2
+  exit 1
+fi
+
+esito=0
+
+if ! uscita=$(node .github/scripts/controlla-dati.mjs 2>&1); then
+  echo "pre-commit: controlla-dati ha trovato ERRORI, commit bloccato." >&2
+  echo "$uscita" | sed -n '/--- ERRORI ---/,/--- AVVISI ---/p' | grep -v -- '--- AVVISI ---' >&2
+  echo "$uscita" | grep 'Totale ERRORI' >&2
+  esito=1
+fi
+
+if ! uscita=$(node .github/scripts/genera-copertine.mjs --controlla 2>&1); then
+  echo "pre-commit: genera-copertine --controlla non è allineato, commit bloccato." >&2
+  echo "$uscita" | grep -i 'ERRORE\|Lancia' >&2
+  esito=1
+fi
+
+exit $esito
