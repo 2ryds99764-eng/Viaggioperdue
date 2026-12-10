@@ -7261,7 +7261,7 @@ var GUIDA=[
     "citta": "Bangkok",
     "provincia": "TH",
     "prov": "TH",
-    "regione": "Thailandia",
+    "regione": "Tailandia",
     "luogo": "Bangkok (TH)",
     "tel": "+66 2 107 2777",
     "telefono": "+66 2 107 2777",
@@ -7275,7 +7275,7 @@ var GUIDA=[
     "citta": "Bangkok",
     "provincia": "TH",
     "prov": "TH",
-    "regione": "Thailandia",
+    "regione": "Tailandia",
     "luogo": "Bangkok (TH)",
     "tel": "+66 98 696 9074",
     "telefono": "+66 98 696 9074",
@@ -7289,7 +7289,7 @@ var GUIDA=[
     "citta": "Bangkok",
     "provincia": "TH",
     "prov": "TH",
-    "regione": "Thailandia",
+    "regione": "Tailandia",
     "luogo": "Bangkok (TH)",
     "tel": "+66 2 624 9555",
     "telefono": "+66 2 624 9555",
@@ -7303,7 +7303,7 @@ var GUIDA=[
     "citta": "Bangkok",
     "provincia": "TH",
     "prov": "TH",
-    "regione": "Thailandia",
+    "regione": "Tailandia",
     "luogo": "Bangkok (TH)",
     "tel": "+66 2 659 9000",
     "telefono": "+66 2 659 9000",
@@ -7645,7 +7645,7 @@ var GUIDA_REGPROV={
   "Svezia": [
     "SE"
   ],
-  "Thailandia": [
+  "Tailandia": [
     "TH"
   ]
 };
