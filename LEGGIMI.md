@@ -9,7 +9,8 @@
 - **mappa.html** — la mappa con tutte le località puntate (Leaflet + OpenStreetMap)
 - **stile.css** — la grafica (colori, font, impaginazione)
 - **motore.js** — la logica che costruisce le pagine
-- **dati.js** — ★ I CONTENUTI: l'unico file che devi modificare ★
+- **dati.js** — ★ I CONTENUTI: schede, categorie, racconto e testi del sito ★
+- **storie.js** — ★ le storie lunghe dei luoghi (pagina storia.html) ★
 - **assets/** — la cartella con le fotografie e il logo
     - `logo-t42.png` — il logo a colori (intestazione)
     - `logo-t42-bianco.png` — il logo bianco (piè di pagina scuro)
@@ -118,10 +119,12 @@ può avere:
 
 ## Aggiungere la storia lunga di un luogo
 
-Le storie stanno nel blocco `storie:` in `dati.js`. Ogni storia ha una chiave
-(es. `campanini`) richiamata dal campo `storia` della scheda. Struttura:
+Le storie stanno nel file `storie.js` (non più in `dati.js`): le carica solo
+la pagina storia, così le altre pagine restano più leggere. Ogni storia ha una
+chiave (es. `campanini`) richiamata dal campo `storia` della scheda in `dati.js`.
+Struttura:
 
-    storie: {
+    T42.storie = {
       campanini: {
         occhiello: "Trattoria Campanini · Busseto",
         titolo: "Una storia di campagna, di tavola e di famiglia",
@@ -133,7 +136,7 @@ Le storie stanno nel blocco `storie:` in `dati.js`. Ogni storia ha una chiave
           "Altro paragrafo...",          un sottotitolo nella pagina
         ]
       }
-    }
+    };
 
 La galleria in fondo alla pagina storia viene presa dal campo `galleria`
 della scheda collegata.
@@ -156,3 +159,20 @@ ricerca per nome, sotto "zona non indicata".
 
 Se un domani vorrai rigenerare tutto da una rubrica aggiornata, conserva il file
 .vcf: la conversione rifà `guida.js` in automatico.
+
+---
+
+## Il controllo automatico prima di ogni commit
+
+Prima di ogni `git commit` parte da solo `.githooks/pre-commit`, che lancia
+`controlla-dati` (coerenza di dati.js, storie.js, itinerari.js, guida.js e
+hotel.js) e `genera-copertine --controlla` (il precaricamento delle copertine
+allineato ai dati). Se trova un ERRORE il commit si ferma e dice cosa correggere;
+gli AVVISI non lo fermano.
+
+- **Riattivarlo** su un altro computer (una volta, dalla cartella del sito):
+  `git config core.hooksPath .githooks`
+- **Saltarlo** in un caso eccezionale: `git commit --no-verify`. Conviene solo
+  per commit che non toccano i dati (per esempio un testo di istruzioni) quando
+  il controllo è bloccato da un problema già noto; mai per pubblicare dati che
+  danno ERRORE.
