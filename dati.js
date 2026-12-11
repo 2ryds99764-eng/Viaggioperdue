@@ -258,10 +258,10 @@ const T42 = {
         lat: 44.9710, lng: 10.1340,   /* coordinate approssimative — correggi con precisione */
         storia: "campanini",          /* ← collega la pagina storia.html?s=campanini */
         galleria: [
-          "assets/campanini-culatello.jpg",
-          "assets/campanini-bilancia.jpg",
-          "assets/campanini-closerie.jpg",
-          "assets/campanini-vouette.jpg"
+          "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_4390_gqidie",
+          "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_4382_dfqlyr",
+          "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_4391_hztewm",
+          "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_0428_tywxl6"
         ]
       },
       {
