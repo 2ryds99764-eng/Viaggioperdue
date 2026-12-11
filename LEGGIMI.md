@@ -168,7 +168,9 @@ Prima di ogni `git commit` parte da solo `.githooks/pre-commit`, che lancia
 `controlla-dati` (coerenza di dati.js, storie.js, itinerari.js, guida.js e
 hotel.js) e `genera-copertine --controlla` (il precaricamento delle copertine
 allineato ai dati). Se trova un ERRORE il commit si ferma e dice cosa correggere;
-gli AVVISI non lo fermano.
+gli AVVISI non lo fermano. Tra i controlli: un file locale (per esempio
+`assets/...`) indicato da una scheda o storia pubblicata deve esistere davvero,
+altrimenti è un ERRORE; per le «presto online» c'è solo una riga di avviso.
 
 - **Riattivarlo** su un altro computer (una volta, dalla cartella del sito):
   `git config core.hooksPath .githooks`
@@ -176,3 +178,22 @@ gli AVVISI non lo fermano.
   per commit che non toccano i dati (per esempio un testo di istruzioni) quando
   il controllo è bloccato da un problema già noto; mai per pubblicare dati che
   danno ERRORE.
+
+---
+
+## Il giro di controllo del sito pubblicato (prima di pubblicare)
+
+`node .github/scripts/test-risposte-errore.mjs` apre una per una tutte le
+pagine del sito pubblicato (home, guida, hotel, itinerari, escape, mappa, ogni
+categoria, ogni storia, ogni itinerario e ogni escape), le scorre fino in fondo
+e segnala ogni risposta con errore (404 e simili) e ogni errore della console,
+con la pagina e l'indirizzo. Esce con errore se trova problemi del sito; quelli
+di servizi esterni (Cloudflare, iubenda...) li elenca a parte. Non parte da
+solo: si lancia a mano prima di pubblicare, o dopo, per controllare il sito
+online. Dura circa 75 secondi. Con `--base http://localhost:<porta>` lo si
+prova su una copia locale.
+
+Limiti: usa un solo profilo (telefono 412×823, senza JPEG XL); non interagisce
+con la pagina (filtri, ricerca, concierge non vengono provati); una risposta
+corretta non garantisce che l'immagine sia quella giusta o sia valida; la durata
+di 75 secondi è misurata solo con la rete di questo computer.
