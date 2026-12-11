@@ -124,7 +124,7 @@ console.log(`Asserzioni a-g: ${ok} superate, ${falliti} fallite.`);
 // Verifica su tutti gli indirizzi Cloudinary distinti nei dati
 // ---------------------------------------------------------------------------
 
-const FILE_DATI = ["dati.js", "itinerari.js", "hotel.js", "guida.js", "escape.js", "index.html"];
+const FILE_DATI = ["dati.js", "storie.js", "itinerari.js", "hotel.js", "guida.js", "escape.js", "index.html"];
 const insiemeUrl = new Set();
 const reUrl = /https:\/\/res\.cloudinary\.com\/[^"'\\]*/g;
 

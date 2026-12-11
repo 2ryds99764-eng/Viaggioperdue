@@ -1396,7 +1396,9 @@ function costruisciItinerario() {
     html += (it.apertura || []).map(function (p, i) {
       return '<p class="rp' + (i === 0 ? ' rp-prima' : '') + '">' + escV(p) + '</p>';
     }).join("");
-    if (it.raccontoCollegato && T42.storie && T42.storie[it.raccontoCollegato]) {
+    /* le storie stanno in storie.js, che itinerario.html non carica: che il
+       racconto esista lo verifica controlla-dati */
+    if (it.raccontoCollegato) {
       html += '<p class="itin-rimando"><a href="storia.html?s=' + encodeURIComponent(it.raccontoCollegato) + '">Leggi anche il racconto di viaggio →</a></p>';
     }
     corpo.innerHTML = html;

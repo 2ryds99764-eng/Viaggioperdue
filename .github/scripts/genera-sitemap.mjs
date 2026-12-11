@@ -24,6 +24,7 @@ function eseguiFile(file, espressioneFinale) {
 
 const T42 = eseguiFile("dati.js", "T42");
 sandbox.T42 = T42;
+eseguiFile("storie.js", "T42"); // storie.js aggiunge T42.storie
 eseguiFile("itinerari.js", "T42"); // muta T42.itinerari in place
 eseguiFile("escape.js", "T42"); // muta T42.escape in place
 

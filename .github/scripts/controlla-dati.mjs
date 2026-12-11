@@ -79,6 +79,7 @@ function eseguiFile(file, espressioneFinale) {
 
 const T42 = eseguiFile("dati.js", "T42");
 sandbox.T42 = T42;
+eseguiFile("storie.js", "T42"); // storie.js aggiunge T42.storie
 
 const datiHotel = eseguiFile("hotel.js", "({HOTEL, HOTEL_PROVCITTA})");
 sandbox.HOTEL = datiHotel.HOTEL;
@@ -745,6 +746,12 @@ controllaFormaEmail(GUIDA, "GUIDA");
     /* storia.html non carica itinerari.js: il link «Leggi l'itinerario completo» si
        costruisce dalla sola chiave, quindi l'itinerario deve esistere */
     if (s.itinerarioCollegato && !ITINERARI[s.itinerarioCollegato]) errore(etichetta, "itinerarioCollegato \"" + s.itinerarioCollegato + "\" non esiste in itinerari.js: il link nella storia porterebbe a «Itinerario non trovato»");
+  });
+  /* itinerario.html non carica storie.js: il link «Leggi anche il racconto di
+     viaggio» si costruisce dalla sola chiave, quindi la storia deve esistere */
+  Object.keys(ITINERARI).forEach(function (chiave) {
+    const rc = ITINERARI[chiave].raccontoCollegato;
+    if (rc && !(T42.storie || {})[rc]) errore("itinerario:" + chiave, "raccontoCollegato \"" + rc + "\" non esiste in storie.js: il link porterebbe a «Storia non trovata»");
   });
 }
 

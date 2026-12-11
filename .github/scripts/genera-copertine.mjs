@@ -64,6 +64,7 @@ export function leggiDati() {
   }
   const T42 = eseguiFile(FILE_DATI, "T42");
   sandbox.T42 = T42;
+  eseguiFile(path.join(RADICE, "storie.js"), "T42"); // storie.js aggiunge T42.storie
   eseguiFile(FILE_ITINERARI, "T42");
   eseguiFile(FILE_ESCAPE, "T42");
   return T42;
