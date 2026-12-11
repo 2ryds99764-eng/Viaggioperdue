@@ -3,6 +3,7 @@
 
 import fs from "node:fs";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 import { costruisciBloccoHero, estraiBloccoAttuale } from "./genera-hero.mjs";
 import {
   PAGINE as PAGINE_COPERTINA,
@@ -80,6 +81,8 @@ function eseguiFile(file, espressioneFinale) {
 
 const T42 = eseguiFile("dati.js", "T42");
 sandbox.T42 = T42;
+// per il controllo 17: dopo il solo dati.js, T42.storie non deve esistere
+const STORIE_IN_DATI = Object.prototype.hasOwnProperty.call(T42, "storie");
 eseguiFile("storie.js", "T42"); // storie.js aggiunge T42.storie
 
 const datiHotel = eseguiFile("hotel.js", "({HOTEL, HOTEL_PROVCITTA})");
@@ -797,6 +800,47 @@ controllaFormaEmail(GUIDA, "GUIDA");
     const unici = [...new Set(mancantiPresto)];
     avviso("file locali", unici.length + " file mancanti solo in schede/storie «presto online» (da aggiungere prima di pubblicarle): " + unici.map(function (f) { return f.replace(/^assets\//, ""); }).join(", "));
   }
+}
+
+// ---------------------------------------------------------------------------
+// 16) guida.js e hotel.js non devono perdere più di 5 schede rispetto a HEAD
+//     (protegge da una sostituzione del file intero con una copia vecchia o
+//     da una rigenerazione dagli Excel d'archivio). Un calo voluto si
+//     autorizza con T42_CONSENTI_CALO=1.
+// ---------------------------------------------------------------------------
+
+{
+  const MAX_CALO = 5;
+  const consentito = process.env.T42_CONSENTI_CALO === "1";
+  function schedeInHead(file, nomeVar) {
+    let codice;
+    try {
+      codice = execFileSync("git", ["show", "HEAD:" + file], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 });
+    } catch (e) {
+      return null; // fuori da git, o file non ancora in HEAD
+    }
+    const sb = {}; sb.window = sb;
+    try { return new vm.Script(codice + "\n;\n(" + nomeVar + ");", { filename: "HEAD:" + file }).runInContext(vm.createContext(sb)); } catch (e) { return null; }
+  }
+  [["guida.js", "GUIDA", GUIDA], ["hotel.js", "HOTEL", HOTEL]].forEach(function ([file, nomeVar, ora]) {
+    const prima = schedeInHead(file, nomeVar);
+    if (!Array.isArray(prima)) { avviso("calo schede", file + ": impossibile leggere la versione in HEAD, controllo saltato"); return; }
+    const calo = prima.length - ora.length;
+    if (calo <= MAX_CALO) return;
+    const nomiOra = new Set(ora.map(function (v) { return v.nome; }));
+    const perse = prima.filter(function (v) { return !nomiOra.has(v.nome); }).map(function (v) { return v.nome; });
+    const msg = file + ": " + ora.length + " schede contro " + prima.length + " in HEAD (" + calo + " in meno, massimo " + MAX_CALO + "). Mancano: " + perse.slice(0, 10).join("; ") + (perse.length > 10 ? " … (" + perse.length + " in tutto)" : "");
+    if (consentito) avviso("calo schede", msg + " — consentito da T42_CONSENTI_CALO=1");
+    else errore("calo schede", msg + ". Se il calo è voluto: T42_CONSENTI_CALO=1 git commit ...");
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 17) Le storie vivono in storie.js: dati.js non deve definire T42.storie
+// ---------------------------------------------------------------------------
+
+if (STORIE_IN_DATI) {
+  errore("storie in dati.js", "dati.js definisce T42.storie: le storie vanno solo in storie.js (caricato da storia.html). Forse dati.js è stato sostituito da una copia vecchia?");
 }
 
 // ---------------------------------------------------------------------------

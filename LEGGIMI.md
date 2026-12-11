@@ -146,8 +146,8 @@ della scheda collegata.
 ## La Guida ai ristoranti (pagina di ricerca)
 
 La pagina `guida.html` mostra l'archivio dei ristoranti con una ricerca per
-**nome** e un filtro per **regione**. I dati stanno nel file `guida.js`, generato
-dalla tua rubrica (file .vcf). Ogni voce ha questa forma:
+**nome** e un filtro per **regione**. I dati stanno nel file `guida.js`; gli
+alberghi (pagina `hotel.html`) in `hotel.js`. Ogni voce ha questa forma:
 
     {"nome":"...", "luogo":"Città (PR)", "regione":"Toscana",
      "prov":"FI", "tel":"+39...", "web":"https://...", "mappa":"...testo per Apple Maps..."}
@@ -157,8 +157,20 @@ in `guida.js`. La regione serve per il menu a tendina: scrivila per intero
 (es. "Lombardia"). Se la lasci vuota, il ristorante compare comunque nella
 ricerca per nome, sotto "zona non indicata".
 
-Se un domani vorrai rigenerare tutto da una rubrica aggiornata, conserva il file
-.vcf: la conversione rifà `guida.js` in automatico.
+### Da dove vengono i dati: il repository è la fonte
+
+La fonte dei contenuti è questo repository. `guida.js`, `hotel.js`, `dati.js`,
+`storie.js`, `itinerari.js` ed `escape.js` si modificano direttamente, con
+modifiche puntuali (una scheda, un campo). Non si sostituisce mai un file intero
+con una copia presa da fuori (un'altra cartella, un allegato, un file generato
+altrove): si perderebbero le correzioni fatte nel frattempo.
+
+Gli Excel (`Ristoranti_Viaggioperdue_master.xlsx`, `Hotel_Viaggioperdue.xlsx`),
+se esistono, sono solo materiale d'archivio, fermi all'estate 2026. Una
+rigenerazione da essi cancellerebbe centinaia di schede: a dicembre 2026
+`guida.js` ha 531 ristoranti contro le 364 righe dell'Excel, `hotel.js` 297
+alberghi contro 121. Non esiste più nessuna conversione automatica dalla rubrica
+(.vcf) o dagli Excel.
 
 ---
 
@@ -171,6 +183,13 @@ allineato ai dati). Se trova un ERRORE il commit si ferma e dice cosa correggere
 gli AVVISI non lo fermano. Tra i controlli: un file locale (per esempio
 `assets/...`) indicato da una scheda o storia pubblicata deve esistere davvero,
 altrimenti è un ERRORE; per le «presto online» c'è solo una riga di avviso.
+Altre due guardie contro le sostituzioni di file intero: è un ERRORE se
+`guida.js` o `hotel.js` hanno più di 5 schede in meno rispetto all'ultimo commit,
+e se `dati.js` contiene di nuovo le storie (`T42.storie`, che vivono solo in
+`storie.js`). Se il calo di schede è voluto (per esempio tante chiusure insieme)
+si autorizza così: `T42_CONSENTI_CALO=1 git commit ...`.
+Attenzione: le guardie funzionano solo sul Mac dove l'hook è attivo; una modifica
+fatta dall'interfaccia web di GitHub le salta.
 
 - **Riattivarlo** su un altro computer (una volta, dalla cartella del sito):
   `git config core.hooksPath .githooks`
