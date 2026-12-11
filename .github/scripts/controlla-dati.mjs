@@ -9,6 +9,7 @@ import {
   estraiBloccoCld,
   estraiBloccoRitaglio,
   mappaCopertine,
+  storiePrestoOnline,
   costruisciBloccoCopertina,
   estraiBlocco as estraiBloccoCopertina,
 } from "./genera-copertine.mjs";
@@ -753,6 +754,49 @@ controllaFormaEmail(GUIDA, "GUIDA");
     const rc = ITINERARI[chiave].raccontoCollegato;
     if (rc && !(T42.storie || {})[rc]) errore("itinerario:" + chiave, "raccontoCollegato \"" + rc + "\" non esiste in storie.js: il link porterebbe a «Storia non trovata»");
   });
+}
+
+// ---------------------------------------------------------------------------
+// 15) File locali (non http) indicati nei dati: devono esistere su disco
+//     ERRORE se mancano in una scheda o storia pubblicata; per le «presto
+//     online» (stessa nozione di genera-copertine) una sola riga di riepilogo
+// ---------------------------------------------------------------------------
+
+{
+  const presto = storiePrestoOnline(T42);
+  const mancantiPresto = [];
+  function verificaFile(valore, dove, inAttesa) {
+    if (typeof valore !== "string" || valore.trim() === "" || /^(https?:)?\/\//.test(valore) || /^data:/.test(valore)) return;
+    if (fs.existsSync(valore.replace(/^\.?\//, ""))) return;
+    if (inAttesa) mancantiPresto.push(valore);
+    else errore("file locali", dove + ": il file " + valore + " non esiste (il sito darebbe 404)");
+  }
+  function verificaElenco(elenco, dove, inAttesa) { (elenco || []).forEach(function (v) { verificaFile(v, dove, inAttesa); }); }
+
+  (T42.categorie || []).forEach(function (c) {
+    verificaFile(c.tessera, "categoria " + c.id + " (tessera)", false);
+    ((T42.schede || {})[c.id] || []).forEach(function (v) {
+      const dove = "scheda «" + v.titolo + "» (" + c.id + ")";
+      verificaFile(v.immagine, dove + " immagine", !!v.prestoOnline);
+      verificaElenco(v.galleria, dove + " galleria", !!v.prestoOnline);
+    });
+  });
+  Object.keys(T42.storie || {}).forEach(function (k) {
+    const s = T42.storie[k];
+    verificaFile(s.copertina, "storia " + k + " copertina", presto.has(k));
+    verificaElenco(s.copertinaGalleria, "storia " + k + " copertinaGalleria", presto.has(k));
+  });
+  Object.keys(ITINERARI).forEach(function (k) { verificaFile(ITINERARI[k].copertina, "itinerario " + k + " copertina", false); });
+  Object.keys(T42.escape || {}).forEach(function (k) { verificaFile(T42.escape[k].copertina, "escape " + k + " copertina", false); });
+  const sito = T42.sito || {};
+  ["logo", "logoBianco", "hero"].forEach(function (campo) { verificaFile(sito[campo], "sito " + campo, false); });
+  verificaElenco(sito.heroGalleria, "sito heroGalleria", false);
+  (sito.sezioni || []).forEach(function (b, i) { verificaFile(b.immagine, "sito sezioni[" + i + "] immagine", false); });
+
+  if (mancantiPresto.length) {
+    const unici = [...new Set(mancantiPresto)];
+    avviso("file locali", unici.length + " file mancanti solo in schede/storie «presto online» (da aggiungere prima di pubblicarle): " + unici.map(function (f) { return f.replace(/^assets\//, ""); }).join(", "));
+  }
 }
 
 // ---------------------------------------------------------------------------
