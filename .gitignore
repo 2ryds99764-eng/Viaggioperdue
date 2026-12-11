@@ -2,3 +2,9 @@ Hotel_Viaggioperdue.xlsx
 Ristoranti_Viaggioperdue_master.xlsx
 .DS_Store
 node_modules/
+
+# archivio fuori dal sito (vedi ~/Documents/archivio-viaggioperdue)
+*.xlsx
+*.zip
+*.heic
+dati_backup.txt
