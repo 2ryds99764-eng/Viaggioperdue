@@ -165,12 +165,15 @@ modifiche puntuali (una scheda, un campo). Non si sostituisce mai un file intero
 con una copia presa da fuori (un'altra cartella, un allegato, un file generato
 altrove): si perderebbero le correzioni fatte nel frattempo.
 
-Gli Excel (`Ristoranti_Viaggioperdue_master.xlsx`, `Hotel_Viaggioperdue.xlsx`),
-se esistono, sono solo materiale d'archivio, fermi all'estate 2026. Una
+Gli Excel d'archivio sono in ~/Documents/archivio-viaggioperdue, fuori dal
+repository: sono solo materiale d'archivio, fermi all'estate 2026. Una
 rigenerazione da essi cancellerebbe centinaia di schede: a dicembre 2026
 `guida.js` ha 531 ristoranti contro le 364 righe dell'Excel, `hotel.js` 297
 alberghi contro 121. Non esiste più nessuna conversione automatica dalla rubrica
 (.vcf) o dagli Excel.
+
+Questo file LEGGIMI.md è pubblicato sul sito: non va scritto qui nulla che non
+debba essere leggibile da chiunque (nomi di persone, numeri, credenziali).
 
 ---
 
