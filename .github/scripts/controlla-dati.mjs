@@ -886,6 +886,51 @@ if (STORIE_IN_DATI) {
 }
 
 // ---------------------------------------------------------------------------
+// 19) Nessun trattino lungo nei file .html della radice: testo, attributi e
+//     stringhe degli script inline; si saltano i commenti HTML, JS e CSS.
+//     Forme cercate: il carattere, &mdash; &#8212; &#x2014; e \u2014.
+// ---------------------------------------------------------------------------
+
+{
+  const RE_LUNGO = /\u2014|&mdash;|&#0*8212;|&#x0*2014;|\\u2014/gi;
+  /* sostituisce con spazi i commenti di un pezzo di codice JS o CSS, lasciando
+     intatte le stringhe (così "https://" non diventa un commento) e le posizioni */
+  function senzaCommentiCodice(codice, js) {
+    let out = "", i = 0;
+    while (i < codice.length) {
+      const c = codice[i], d = codice[i + 1];
+      if (js && (c === "'" || c === '"' || c === "`")) {
+        let j = i + 1;
+        while (j < codice.length && codice[j] !== c) { if (codice[j] === "\\") j++; j++; }
+        out += codice.slice(i, j + 1); i = j + 1; continue;
+      }
+      if (c === "/" && d === "*") { const f = codice.indexOf("*/", i + 2); const fine = f === -1 ? codice.length : f + 2; out += codice.slice(i, fine).replace(/[^\n]/g, " "); i = fine; continue; }
+      if (js && c === "/" && d === "/") { const f = codice.indexOf("\n", i); const fine = f === -1 ? codice.length : f; out += " ".repeat(fine - i); i = fine; continue; }
+      out += c; i++;
+    }
+    return out;
+  }
+  const trovatiHtml = [];
+  fs.readdirSync(".").filter(function (f) { return f.endsWith(".html"); }).sort().forEach(function (file) {
+    const originale = fs.readFileSync(file, "utf8");
+    /* commenti HTML via, poi i commenti dentro <script> e <style>; le posizioni restano uguali */
+    let testo = originale.replace(/<!--[\s\S]*?-->/g, function (m) { return m.replace(/[^\n]/g, " "); });
+    testo = testo.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, function (m, a, corpo, z) { return a + senzaCommentiCodice(corpo, true) + z; });
+    testo = testo.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, function (m, a, corpo, z) { return a + senzaCommentiCodice(corpo, false) + z; });
+    let m;
+    RE_LUNGO.lastIndex = 0;
+    while ((m = RE_LUNGO.exec(testo))) {
+      const riga = testo.slice(0, m.index).split("\n").length;
+      const attorno = originale.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).replace(/\s+/g, " ");
+      trovatiHtml.push(file + ":" + riga + " «…" + attorno + "…»");
+    }
+  });
+  if (trovatiHtml.length) {
+    errore("trattino lungo", trovatiHtml.length + " trattini lunghi nei file .html (testo, attributi o stringhe degli script): usare il trattino semplice «-». Primi: " + trovatiHtml.slice(0, 10).join("; ") + (trovatiHtml.length > 10 ? " …" : ""));
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------
 
