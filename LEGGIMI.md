@@ -193,6 +193,8 @@ e se `dati.js` contiene di nuovo le storie (`T42.storie`, che vivono solo in
 si autorizza così: `T42_CONSENTI_CALO=1 git commit ...`.
 Attenzione: le guardie funzionano solo sul Mac dove l'hook è attivo; una modifica
 fatta dall'interfaccia web di GitHub le salta.
+Nel sito non si usano trattini lunghi (—): si scrive il trattino semplice «-»;
+un trattino lungo in un dato blocca il commit.
 
 - **Riattivarlo** su un altro computer (una volta, dalla cartella del sito):
   `git config core.hooksPath .githooks`

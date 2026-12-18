@@ -844,6 +844,48 @@ if (STORIE_IN_DATI) {
 }
 
 // ---------------------------------------------------------------------------
+// 18) Nessun trattino lungo (U+2014) nei valori di stringa dei dati: nel sito si
+//     usa il trattino semplice. Si guardano i valori caricati (non i commenti).
+// ---------------------------------------------------------------------------
+
+{
+  const LUNGO = "\u2014";
+  const sorgenti = {};
+  function sorgente(file) { return (sorgenti[file] ||= fs.readFileSync(file, "utf8").split("\n")); }
+  /* riga del file in cui compare il valore: si cerca un pezzo attorno al trattino */
+  function riga(file, valore) {
+    const i = valore.indexOf(LUNGO);
+    const pezzi = [valore.slice(Math.max(0, i - 15), i + 15), valore.slice(i, i + 12), LUNGO];
+    const righe = sorgente(file);
+    for (const pezzo of pezzi) {
+      const k = righe.findIndex(function (r) { return r.includes(pezzo) && !/^\s*(\/\/|\/\*|\*)/.test(r); });
+      if (k !== -1) return k + 1;
+    }
+    return "?";
+  }
+  const trovati = [];
+  function visita(v, file, nome) {
+    if (typeof v === "string") { if (v.includes(LUNGO)) trovati.push({ file, nome, valore: v }); return; }
+    if (Array.isArray(v)) { v.forEach(function (x, i) { visita(x, file, nome); }); return; }
+    if (v && typeof v === "object") {
+      const etichetta = v.nome || v.titolo;
+      Object.keys(v).forEach(function (k) { visita(v[k], file, etichetta ? etichetta + "." + k : nome + "." + k); });
+    }
+  }
+  Object.keys(T42).forEach(function (k) {
+    const file = k === "storie" ? "storie.js" : k === "itinerari" ? "itinerari.js" : k === "escape" ? "escape.js" : "dati.js";
+    if (k === "storie" || k === "itinerari" || k === "escape") Object.keys(T42[k] || {}).forEach(function (c) { visita(T42[k][c], file, k + "." + c); });
+    else visita(T42[k], file, k);
+  });
+  visita(GUIDA, "guida.js", "GUIDA"); visita(sandbox.GUIDA_REGPROV, "guida.js", "GUIDA_REGPROV");
+  visita(HOTEL, "hotel.js", "HOTEL"); visita(sandbox.HOTEL_PROVCITTA, "hotel.js", "HOTEL_PROVCITTA");
+  if (trovati.length) {
+    const elenco = trovati.slice(0, 10).map(function (t) { return t.file + ":" + riga(t.file, t.valore) + " (" + t.nome + ")"; });
+    errore("trattino lungo", trovati.length + " valori contengono il trattino lungo «" + LUNGO + "»: usare il trattino semplice «-». Primi: " + elenco.join("; ") + (trovati.length > 10 ? " …" : ""));
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------
 
