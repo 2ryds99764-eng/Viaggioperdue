@@ -21,7 +21,7 @@ T42.storie = {
       copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5261_cbhpsq",
       itinerarioCollegato: "costiera-amalfitana",
       paragrafi: [
-        "Ad Amalfi il mare non è un panorama: è un socio silenzioso di ogni mestiere che si affaccia sul golfo, e alla Caravella lo si sente entrare dalla porta insieme agli ospiti, come se anche lui ogni sera cercasse un tavolo. Ad accoglierlo - e ad accogliere chi lo segue - c'è Antonio Dipino, figlio degli storici proprietari, che ha ereditato dai genitori non solo un ristorante ma un modo di stare a tavola con gli altri: affabile, presente, capace di trasformare ogni cliente in un ospite e ogni cena in un piccolo racconto. Basta un attimo di conversazione con lui, e la storia della cucina campana degli ultimi settant'anni riprende vita in aneddoti che sembrano appartenere più alla memoria di famiglia che a un libro di storia gastronomica.",
+        "Ad Amalfi il mare è un socio silenzioso di ogni mestiere che si affaccia sul golfo, e alla Caravella lo si sente entrare dalla porta insieme agli ospiti, come se anche lui ogni sera cercasse un tavolo. Ad accoglierlo, e ad accogliere chi lo segue, c'è Antonio Dipino, figlio degli storici proprietari, che ha ereditato dai genitori un ristorante e un modo di stare a tavola con gli altri: affabile e presente, capace di trasformare ogni cliente in un ospite e ogni cena in un piccolo racconto. Basta un attimo di conversazione con lui, e la storia della cucina campana degli ultimi settant'anni riprende vita in aneddoti che sembrano appartenere più alla memoria di famiglia che a un libro di storia gastronomica.",
         "Perché di storia, alla Caravella, ne è passata davvero tanta - e la si può leggere ancora prima di sedersi. La sala è un piccolo museo che non dichiara mai se stesso come tale: ceramiche antiche disposte con un gusto che non cede mai alla vetrina, vasi in vetro veneziano che trattengono la luce della costa come fossero stati soffiati apposta per quel golfo. E poi le posate - quelle posate - disegnate negli anni Cinquanta da Giò Ponti per Sambonet, ancora oggi le stesse, ancora oggi in uso: non un pezzo da collezione dietro una teca, ma uno strumento di lavoro che ogni sera torna a sfiorare le labbra di chi mangia, come se il design e il cibo, in questa casa, non si fossero mai davvero separati.",
         "È in questa cornice che si serve uno dei piatti più antichi della cucina italiana. Gli 'Ndunderi - una sorta di gnocchi che la tradizione fa risalire addirittura ai romani - sono stati riconosciuti dall'UNESCO come la pasta fresca più antica al mondo ancora viva nelle cucine di oggi. Una ricetta che ha attraversato i secoli senza mai fermarsi, fino a incontrare, nel 2003, uno dei riconoscimenti più ambiti della gastronomia italiana: il Sole di Veronelli, assegnato da Luigi Veronelli - il gastronomo che il Novecento ricorda come il narratore per eccellenza del vino e del cibo italiani, il padre involontario di ogni programma di cucina venuto dopo di lui - a non più di cinque piatti l'anno in tutta la nazione, capaci di restare scolpiti nella storia della tavola.",
         "Quel piatto, allora, si serviva a linguine. L'anno seguente, il 2004, il grande Maestro morì, e lo chef della Caravella fece una scelta che pochi ristoranti avrebbero il coraggio di fare: smise di riproporre quella preparazione, come un lutto silenzioso portato non a parole ma nel menù. Per ventun anni quel piatto premiato è rimasto più un ricordo che una pietanza. È tornato solo di recente, e non più nella forma che vinse il premio: oggi si serve negli 'Ndunderi della tradizione più antica, come se il tempo, chiudendo il cerchio, avesse riportato la ricetta alla sua radice più vera.",
@@ -44,7 +44,7 @@ T42.storie = {
         "Ci sono luoghi in cui il tempo smette di avere fretta. La Minervetta è uno di questi. Una maison aggrappata alla scogliera di Via Capo, a Sorrento, con il golfo di Napoli disteso davanti e il Vesuvio che si staglia sull'orizzonte. Un buen retiro da cui non vorresti più andartene.",
         "Si resta tutto il giorno a guardare il mare. Non per pigrizia, ma per quella sensazione rara di essere esattamente nel posto giusto. La luce cambia ogni ora del giorno, prende colori che altrove non esistono, e ogni volta sembra uno spettacolo rivolto solo a te.",
         "Marco De Luca, il proprietario, ha realizzato in questi anni le case più belle della Penisola Sorrentina e della Costiera Amalfitana. Il suo stile è riconoscibile a prima vista - arte contemporanea, design, una cura per i dettagli che racconta un gusto profondo e personale. Lo chiamiamo Peninsula Style. Le tredici camere della Minervetta sono tutte diverse l'una dall'altra, eppure condividono una cosa sola: quella vista sul mare che non si smette di guardare.",
-        "La mattina, a colazione, ci si sente coccolati come degli enfants gâtés: il caffè, la luce, la gentilezza discreta di chi sa accogliere con garbo. E il mare è sempre lì, a tenerti compagnia, mutando colore con le ore. Si finisce per restare più a lungo del previsto. E si riparte già con la voglia di ritornare."
+        "La mattina, a colazione, ci si sente coccolati come degli enfants gâtés: il caffè, la luce, la gentilezza discreta di chi sa accogliere con garbo. E il mare è sempre lì, a tenerti compagnia, mutando colore con le ore. Si finisce per restare più a lungo del previsto."
       ]
     },
     vista: {
@@ -73,7 +73,7 @@ T42.storie = {
         "Imboccata la strada per Bargni, il mondo cambia. Colline curate, borghi silenziosi, una luce che d'estate pesa come il grano maturo. E in cima, in quella che fu la prima bottega del paese, gestita da nonno Augusto per tutti Gustin, c'è un'osteria che ha capito una cosa rara: che la qualita' non ha bisogno di spiegazioni.",
         "Virginio Baldelli e sua moglie Catia hanno trasformato quello spazio in qualcosa di difficile da trovare: un luogo dove si mangia davvero bene, senza fronzoli, con materie prime scelte ogni giorno. La crescia sfogliata di Urbino, i tartufi di Acqualagna, l'olio extravergine di Serrungarina, le carni e i formaggi della zona raccontano un territorio.",
         "D'estate ci si siede nel nuovo dehors coperto, che prolunga la stagione anche quando il cielo non collabora. La vista sulle colline marchigiane è quella che ha ispirato anche la foto hero di Viaggioperdue.",
-        "Soltanto una ventina di coperti all'interno, e pochi tavoli all'esterno. Non si prenota per abitudine: si prenota perché i posti finiscono presto."
+        "Soltanto una ventina di coperti all'interno, e pochi tavoli all'esterno. Si prenota perché i posti finiscono presto."
       ]
     },
     lapergola: {
@@ -88,8 +88,8 @@ T42.storie = {
       ],
       paragrafi: [
         "A pochi passi dai templi dorici pi\u00f9 belli del Mediterraneo, lungo Via Magna Grecia, c\u2019\u00e8 un ristorante che ricorda nel nome la storia del luogo. La Pergola esiste da oltre trent\u2019anni, e durante questi anni ha saputo ricercare nel territorio i prodotti migliori.",
-        "D\u2019estate si pranza all\u2019aperto in un gradevole dehors, con quella luce cilentana che rende tutto pi\u00f9 nitido. Il Cilento \u00e8 uno di quei luoghi dove il mare e la montagna si parlano, e la cucina di Giovanni Longo racconta esattamente questo dialogo. I gamberoni arrivano da Acciaroli, il tonno rosso \u00e8 quello di Mazara del Vallo, le ostriche sono le Gilardeau. Non si tratta semplicemente di nomi scritti per impressionare il cliente: \u00e8 il modo in cui lo chef sceglie ogni mattina quello che poi porter\u00e0 in tavola.",
-        "La passione di Giovanni Longo si riflette in quella scelta quotidiana, nel sapere dove guardare, chi chiamare, e nel saper aspettare i prodotti migliori. Una cucina che non si inventa ogni giorno, ma che si costruisce nel tempo, fedele a una terra che non smette mai di sorprendere."
+        "D\u2019estate si pranza all\u2019aperto in un gradevole dehors, con quella luce cilentana che rende tutto pi\u00f9 nitido. Il Cilento \u00e8 uno di quei luoghi dove il mare e la montagna si parlano, e la cucina di Giovanni Longo racconta esattamente questo dialogo. I gamberoni arrivano da Acciaroli, il tonno rosso \u00e8 quello di Mazara del Vallo, le ostriche sono le Gilardeau. Sono il modo in cui lo chef sceglie ogni mattina quello che poi porter\u00e0 in tavola.",
+        "La passione di Giovanni Longo si riflette in quella scelta quotidiana, nel sapere dove guardare, chi chiamare, e nel saper aspettare i prodotti migliori."
       ]
     },
     viadamez: {
@@ -110,7 +110,7 @@ T42.storie = {
         "Quello che le unisce, però, va oltre la cintura. Cristina dice che un gioiello non deve essere perfetto, deve raccontare una storia, un luogo, un ricordo. I gioielli di Cristina nascono spesso da una passeggiata tra le vie del borgo, da un dettaglio della natura, da una forma incontrata lungo i sentieri e ne portano dentro la luce e le forme della Valposchiavo.",
         "Adriana dice che il vero cuoio si riconosce con il tempo, nelle piccole irregolarità, nel modo in cui invecchia con chi lo porta, acquistando carattere e fascino. Due filosofie che parlano la stessa lingua: quella degli oggetti fatti per durare, che portano con sé la traccia delle mani che li hanno creati. In un mondo che tende a buttare e ricomprare, Viadamez crede nel contrario.",
         "ARTIgianato di Adriana restaura poltrone d’autore - la LC2 di Le Corbusier - le imbottiture tradizionali con incordatura di molle, e realizza piumini con la lana di Poschiavo, seguendo l’intera filiera dalla tosatura al prodotto finito. Cris Orafa di Cristina trasforma gioielli antichi in pezzi nuovi che portano dentro la memoria di ciò che erano. Ogni oggetto ha una storia da prima, e ne avrà una dopo.",
-        "Il treno rosso del Bernina passa da Poschiavo senza fermarsi abbastanza a lungo. Vale la pena scendere, percorrere le strade del piccolo borgo, e spingere la porta della bottega l’artefatto - trame d’eleganza e riflessi d’oro. Quello che si trova non è un negozio, è il racconto di due donne che hanno scelto di tornare, e di costruire qualcosa di bello nel posto dove tutto è cominciato."
+        "Il treno rosso del Bernina passa da Poschiavo senza fermarsi abbastanza a lungo. Vale la pena scendere, percorrere le strade del piccolo borgo, e spingere la porta della bottega di Viadamez: trame d’eleganza e riflessi d’oro. Quello che si trova è il racconto di due donne che hanno scelto di tornare, e di costruire qualcosa di bello nel posto dove tutto è cominciato."
       ]
     },
         ghianda: {
@@ -136,7 +136,7 @@ T42.storie = {
         "L'identità del marchio nasce da un dialogo curioso tra due sensibilità. Da un lato il gusto inglese, rigoroso e raffinato; dall'altro la mano italiana, che quel rigore lo riscalda, lo addolcisce, lo reinterpreta. Le scarpe Paponi nascono da questo incontro - classici britannici che parlano con accento marchigiano.",
         "Il segno distintivo della casa è una lavorazione a doppia cucitura, robusta e flessibile insieme, e suole fresate a mano fino alla pregiata cucitura norvegese dei modelli più preziosi. Ogni paio è rifinito con la patinatura a mano, ed è di fatto un pezzo unico: due scarpe non sono mai identiche. La stessa cura è nei pellami - vitello francese, camoscio inglese, cuoi dai riflessi profondi - e perfino nei nomi dei colori, che sono già poesia di bottega: Testa di Moro, Melanzana, Arancio Antico, Becco d'Oca, Terra Bruciata.",
         "Dal mocassino allo stivaletto stringato, fino alla linea sportiva ispirata al mondo del golf, il catalogo tiene insieme passato e presente: i grandi classici rivivono in forme e colori nuovi, fianco a fianco con linee inedite.",
-        "È, in fondo, ciò che l'azienda dichiara di sé fin dal principio: fatte con il cuore, in Italia. Un mestiere d'autore, dove la firma non è un logo ma il gesto della mano."
+        "È, in fondo, ciò che l'azienda dichiara di sé fin dal principio: fatte con il cuore, in Italia. Un mestiere d'autore, dove la firma è il gesto della mano."
       ]
     },
     bernina: {
@@ -151,8 +151,8 @@ T42.storie = {
       paragrafi: [
         "C’è un treno rosso che parte da St. Moritz e scende verso Tirano, in Italia, attraversando le Alpi in un modo che non si dimentica. Non è la velocità a renderlo speciale, è il contrario. Il Bernina Express è lento per scelta, costruito per ammirare, non per arrivare.",
         "Il percorso sale fino al Passo del Bernina, a duemila metri di quota, tra ghiacciai e laghi alpini che cambiano colore con la luce. Poi scende verso Poschiavo e il lago omonimo, dove gli scorci sull’acqua si aprono e si chiudono tra una curva e l’altra. A Le Prese, sulla riva del lago, vale la pena fermarsi e l’Hotel Le Prese è una di quelle soste che trasformano un viaggio in treno in un’esperienza completa.",
-        "Il viadotto di Brusio è il momento più straordinario del percorso. Una spirale di pietra che il treno percorre girando su se stesso per perdere quota, come un’opera d’ingegneria che non ha smesso di stupire dal 1908. Chi lo attraversa tende a non dire nulla, a guardare semplicemente fuori dal finestrino.",
-        "Il Bernina Express è Patrimonio dell’Umanità UNESCO dal 2008, insieme alla linea dell’Albula, è uno dei capolavori ferroviari del mondo. Ma la ragione per cui vale la pena prenderlo non è la certificazione: è quella sensazione, difficile da spiegare, di guardare ogni volta un’edizione originale di un film. Il finestrino è lo schermo, il paesaggio scorre in sequenza, il tempo ha il ritmo di una narrazione. E di quel film non esiste un’altra copia."
+        "Il viadotto di Brusio è il tratto più noto del percorso. Una spirale di pietra che il treno percorre girando su se stesso per perdere quota, come un’opera d’ingegneria che non ha smesso di stupire dal 1908. Chi lo attraversa tende a non dire nulla, a guardare semplicemente fuori dal finestrino.",
+        "Il Bernina Express è Patrimonio dell’Umanità UNESCO dal 2008, insieme alla linea dell’Albula, è uno dei capolavori ferroviari del mondo. La ragione per cui vale la pena prenderlo è quella sensazione, difficile da spiegare, di guardare ogni volta un’edizione originale di un film. Il finestrino è lo schermo, il paesaggio scorre in sequenza, il tempo ha il ritmo di una narrazione. E di quel film non esiste un’altra copia."
       ]
     },
     soglio: {
@@ -169,7 +169,7 @@ T42.storie = {
         "Ci sono luoghi che sembrano esistere fuori dal tempo. Soglio è uno di questi - un borgo aggrappato a un terrazzamento della Val Bregaglia, a oltre mille metri, affacciato su un panorama che si apre verso il fondovalle come se il mondo iniziasse lì.",
         "Le case in pietra, i vicoli stretti, i palazzi delle antiche famiglie grigionesi - tutto racconta una quiete che non è abbandono, ma scelta. Giovanni Segantini lo capì nell'estate del 1886, quando soggiornò qui e dipinse Alla messa, una delle sue opere più intense. Quel borgo lo colpì a tal punto che anni dopo, quando si stabilì a Maloja, commissionò alla ditta Torriani di Soglio la costruzione di una rotonda in legno - il suo studio e biblioteca all'aperto, perché Segantini amava dipingere sotto il cielo. Soglio era entrata nella sua vita non solo come soggetto pittorico, ma come luogo di artigiani fidati.",
         "Il borgo sorge su una balconata naturale che domina la valle e il massiccio del Masino. In basso, invisibile, scorre la Mera. Intorno, i castagni secolari che in autunno tingono il paesaggio di colori caldi e profondi. In inverno, la neve isola Soglio dal resto del mondo in modo quasi assoluto - e quella solitudine, anziché pesare, libera.",
-        "Si raggiunge in auto salendo da Promontogno, nel fondovalle, lungo una strada stretta che sale tra i boschi fino al parcheggio del borgo. È già un modo di prepararsi - il viaggio verso Soglio non è mai solo geografico."
+        "Si raggiunge in auto salendo da Promontogno, nel fondovalle, lungo una strada stretta che sale tra i boschi fino al parcheggio del borgo."
       ]
     },
     costiera: {
@@ -185,7 +185,7 @@ T42.storie = {
         "I luoghi più belli, come spesso accade, sono quelli meno noti. Praiano, sospesa e silenziosa. Conca dei Marini, con la sua piccola insenatura. Nerano, dove la Costiera comincia e il mare si fa più intimo. Lontano dalla folla di Positano e Amalfi, è qui che si trova il respiro vero di questa terra.",
         "E ci sono due modi di guardarla, la Costiera. Da terra, per lasciarsi sorprendere dal paesaggio che si apre a ogni curva. E dal mare, per scoprire anfratti nascosti e misurare dal basso l’imponenza delle montagne che precipitano nell’acqua. Sono due racconti diversi dello stesso luogo, e nessuno dei due basta da solo.",
         "C’è anche una leggenda che è nata qui. Si narra che i naviganti amalfitani, fra i primi a usare la bussola in Occidente, chiamassero tramontana il vento che scendeva dai monti - perché per loro il nord coincideva con la direzione di Tramonti, suggestivo borgo dell’entroterra. L’etimologia più accreditata rimanda al latino trans montes, “oltre i monti”, ma questa storia resta un piccolo dono che la Costiera si racconta da sola, da generazioni.",
-        "Non si torna dalla Costiera con delle fotografie. Si torna con una certa idea di lentezza, con la memoria di una fatica antica, e con la nostalgia di una luce che altrove non si trova."
+        "Si torna con la memoria di una fatica antica e con la nostalgia di una luce che altrove non si trova."
       ]
     },
     campanini: {
@@ -198,7 +198,7 @@ T42.storie = {
         "La storia inizia nel 1911, con un punto di ristoro per i pellegrini. I Campanini erano mezzadri di Giovannino Guareschi e fu in quegli anni che si intrecciarono le radici tra il lavoro dei campi e quella vocazione all’ospitalità che non li ha mai lasciati. La gestione vera prese avvio nel 1968: in cucina nonna Turivia e mamma Maria, custodi delle paste ripiene e delle tagliatelle come voleva la nonna. In sala c’era la Franca.",
         "Per oltre quarant’anni, ogni giorno, Maria Campanini percorse i trenta chilometri da Piacenza fino a Madonna dei Prati. Tutti la chiamavano la Franca, un errore dell’anagrafe che diventò un nome. Sempre sorridente, sempre disponibile, aveva rinunciato da giovane a una voce bellissima e al sogno di cantare per stare accanto alla madre e al fratello. Ci ha lasciati nel 2019, a 62 anni. E il vuoto che ha lasciato è incolmabile.",
         "Oggi la trattoria appartiene alla terza generazione: la signora Maria e il figlio Stefano. Qualcosa è cambiato, cotture a bassa temperatura, meno grassi, ma il principio resta: custodire i sapori senza standardizzare niente.",
-        "Il cuore del locale è la torta fritta col culatello. I culatelli entrano in cantina a giugno, aspettano tre anni, qualcuno fino a 42 mesi. In tavola ne arrivano sempre due stagionature diverse, perché si capisca come i sapori cambiano e si approfondiscono nel tempo. È un lavoro paziente, che assomiglia a quello della memoria."
+        "Il cuore del locale è la torta fritta col culatello. I culatelli entrano in cantina a giugno, aspettano tre anni, qualcuno fino a 42 mesi. In tavola ne arrivano sempre due stagionature diverse, perché si capisca come i sapori cambiano e si approfondiscono nel tempo."
       ]
     },
     poliform: {
@@ -247,8 +247,8 @@ T42.storie = {
         "La fermentazione malolattica si compie in barrique, e lì il vino riposa diciotto lunghi mesi, affinandosi nel silenzio del legno. Poi, ancora, attende in bottiglia - perché Stella Flora non ha fretta. Sa di essere un vino da aspettare.",
         "Quando finalmente lo si versa nel bicchiere, si capisce perché tanta pazienza. Il naso si apre su profumi di mandarino e arancia amara, attraversati da una traccia sottile di erbe aromatiche, come un soffio di macchia mediterranea. In bocca è secco, sapido, di struttura generosa, con una ricchezza aromatica che riempie e una persistenza che resta, lunga, dopo l’ultimo sorso.",
         "È un vino libero, Stella Flora. Sta bene con un pollame arrosto, con i lessi di carne, con il pesce e i formaggi - eppure non disdegna di presentarsi da solo, come aperitivo inconsueto, sfidando ogni convenzione. Lo puoi servire fresco o a temperatura ambiente: si adatta, perché ha carattere.",
-        "Dal 2002, anno della sua prima vendemmia, Stella Flora nasce in appena tremilacinquecento bottiglie l’anno. Poche. Preziose. Come le cose fatte non per il mercato, ma per amore.",
-        "Una stella e un fiore nel nome. E nel bicchiere, la prova che a volte, per fare qualcosa di straordinario, basta avere il coraggio di fare diversamente."
+        "Dal 2002, anno della sua prima vendemmia, Stella Flora nasce in appena tremilacinquecento bottiglie l’anno. Sono poche, e sono fatte per amore.",
+        "Una stella e un fiore nel nome."
       ]
     },
     ragni: {
@@ -264,7 +264,7 @@ T42.storie = {
         "I suoi vini scesero in città. Nei primi decenni del secolo, due osterie rinomate di Verona li versavano direttamente ai loro avventori - il vino del Monte dei Ragni, lo chiamavano, dal nome che gli austriaci avevano scritto sul vecchio catasto, chissà perché, forse per i ragni che tessevano le loro tele d’argento fra le marogne all’alba.",
         "Passarono le generazioni - cinque, una dopo l’altra - e ognuna aggiunse qualcosa senza tradire l’intuizione di Santo. Oggi sul fondo lavora Zeno Zignoli, e quei sei o sette ettari sono curati come un giardino: oltre cinquemila ceppi per ettaro, vitigni autoctoni, le gemme contate a una a una in fase di potatura, i grappoli esposti all’aria perché il vento li asciughi e li tenga sani.",
         "In cantina succede la stessa cosa, al contrario: meno è meglio. Pigiature soffici, pressature morbide, quasi nessuna pompa meccanica - il mosto si muove quasi per gravità, con la pazienza di chi non ha fretta. Da quelle uve nascono l’Amarone, il Recioto, il Valpolicella Superiore, e perfino un bianco affinato in anfora, come si faceva mille anni fa. Dalle olive, ancora, l’olio pregiato di sempre.",
-        "Se oggi salite quella stradina fra i due muri di sasso, troverete più o meno ciò che vide Santo Ragno: le pergole aperte al sole, le marogne, i ciliegi che a primavera tolgono il fiato. E in un bicchiere - se avrete la fortuna di fermarvi - sentirete il sapore di una collina magra che, proprio perché non regala niente, ha imparato a dare il meglio di sé."
+        "Se oggi salite quella stradina fra i due muri di sasso, troverete più o meno ciò che vide Santo Ragno: le pergole aperte al sole, le marogne, i ciliegi che a primavera tolgono il fiato. E in un bicchiere, se vi fermate, sentirete il sapore di una collina magra."
       ]
     },
     burlotto: {
@@ -295,7 +295,7 @@ T42.storie = {
         "Da un lavoro così poco forzato nasce una conseguenza bellissima: ogni bottiglia è diversa dall’altra. Per questo ognuna porta un numero, come un’opera che non si ripete.",
         "Non è una posa recente. Nel 2003, mentre in Italia il vino naturale moveva i primi passi, i Dettori erano già lì - unica cantina sarda a Critical Wine, a Verona, su invito personale di Luigi Veronelli, e al Leoncavallo di Milano. La loro biodinamica è certificata da quello stesso anno.",
         "Non seguono il mercato: fanno vini che piacciono a loro, fedeli alla cultura della propria terra. Tutta la loro filosofia sta in una riga, che è quasi una dichiarazione d’indipendenza: sono ciò che sono, e non ciò che vuoi che siano.",
-        "E poiché certe cose vanno fino in fondo, lo scrivono perfino sull’etichetta - integralmente prodotto e imbottigliato all’origine, nella zona di produzione. Il cerchio si chiude dove si era aperto: nella terra di Romangia."
+        "E poiché certe cose vanno fino in fondo, lo scrivono perfino sull’etichetta: integralmente prodotto e imbottigliato all’origine, nella zona di produzione."
       ]
     },
     zidarich: {
@@ -327,7 +327,6 @@ T42.storie = {
         "Poi c’è la seconda anima, di là dal mare: Pantelleria. Nel cru Bukkuram - termine arabo che significa “padre della vigna” - dall’uva Zibibbo coltivata sui terreni vulcanici nasce il passito omonimo, espressione luminosa dell’isola e del suo vento.",
         "Marco era un vignaiolo tenace e meridionalista convinto, persuaso fino all’ostinazione che certe radici meritino di essere difese. Oggi quel lavoro prosegue grazie ai tre figli - Renato, Sebastiano e Giuseppina - che ne custodiscono l’intransigenza e la cura, con una crescente attenzione ai vini d’annata, ai monovarietali e alla sostenibilità.",
         "Fra i primi a comprenderne il valore fu Luigi Veronelli, il gastronomo che più di ogni altro ha saputo raccontare l'Italia del vino e del cibo nel Novecento, e che lo elogiò come esempio di chi aveva lottato per la propria terra. Il 19 dicembre 2021, la città di Marsala gli ha dedicato una piazza nel centro storico: un riconoscimento pubblico, tardivo ma definitivo, per chi aveva scelto di guardare indietro quando tutti guardavano avanti.",
-        "Bere un suo vino significa allora bere un pezzo di Sicilia autentica: quella che non si è arresa, che ha riscoperto la propria ragione d’essere e l’ha messa in bottiglia, un sorso alla volta."
       ]
     },
     damijan: {
@@ -343,7 +342,7 @@ T42.storie = {
         "C’è un momento in cui si decide la vendemmia, e non lo si stabilisce dal calendario, ma camminando tra i filari: osservando i colori del vigneto, dei grappoli, dei vinaccioli, e infine assaggiandoli. Nel seme è racchiusa l’annata intera. Perché - è questa la convinzione di Damijan - il vino è lo specchio della vigna: nessuna correzione in cantina può aggiungere ciò che non è nato nel campo.",
         "§ Il tempo",
         "In cantina comanda il tempo, quel grande autore che, diceva Chaplin, trova sempre il finale perfetto. Nei primi mesi il vino viene “firmato” attraverso la macerazione sulle bucce, che ne estrae la croccantezza del frutto, la mineralità del territorio, il ritmo dell’annata. Poi vengono tre anni nel grembo di legno delle botti e un anno in bottiglia. Non si forza nulla: si custodisce ciò che la vigna ha già dato, per ritrovarlo intatto a ogni sorso.",
-        "I suoi vini portano i nomi di questa terra di confine - Kaplja, Malvasia, Nekaj, Pinot Grigio, Prelit, Ribolla Gialla - e dietro ognuno c’è una famiglia e un gruppo di persone legate dall’amicizia e da una stessa idea di bellezza. «Oggi mi sento una persona fortunata», dice Damijan, «perché ho raggiunto i sogni di quando ero bambino». Il vino, in fondo, è la poesia della terra."
+        "I suoi vini portano i nomi di questa terra di confine (Kaplja, Malvasia, Nekaj, Pinot Grigio, Prelit, Ribolla Gialla) e dietro ognuno c’è una famiglia e un gruppo di persone legate dall’amicizia e da una stessa idea di bellezza. «Oggi mi sento una persona fortunata», dice Damijan, «perché ho raggiunto i sogni di quando ero bambino»."
       ]
     },
     tecce: {
@@ -354,10 +353,10 @@ T42.storie = {
       paragrafi: [
         "I vignaioli sono una pausa dal mondo. Una vigna antica allevata a raggiera, un vitigno che racconta la sua terra, il giusto silenzio per ritrovarsi.",
         "A Paternopoli, in contrada Trinità, nel cuore della DOCG Taurasi, lavora un uomo che molti, in Irpinia e oltre, chiamano un poeta del vino. Luigi Tecce è la quarta generazione di una famiglia di viticoltori: prende le redini dell’azienda nel 1997, coltivando poco più di un ettaro, e da subito fa una scelta netta - cambiare le tecniche senza tradire l’anima.",
-        "Con lui il cambio generazionale diventa una piccola rivoluzione gentile: è il primo della famiglia a imbottigliare in proprio, rinuncia alla chimica e alle macchine, ma conserva intatta la sensibilità dei nonni. Non è nostalgia: è la convinzione che certe cose si possano fare solo con le mani e con il tempo.",
+        "Con lui il cambio generazionale diventa una piccola rivoluzione gentile: è il primo della famiglia a imbottigliare in proprio, rinuncia alla chimica e alle macchine, ma conserva intatta la sensibilità dei nonni. Lo muove la convinzione che certe cose si possano fare solo con le mani e con il tempo.",
         "Oggi le vigne si estendono per circa cinque ettari, frazionate in piccoli appezzamenti esposti a sud, tra i cinquecento e i seicento metri d’altitudine. Il nucleo storico è fatto di piante secolari, allevate per lo più nella forma tradizionale della raggiera avellinese. Diserbanti e insetticidi sono banditi; i trattamenti, quando servono davvero, si fanno solo con rame e zolfo. L’idea è semplice e severa: assecondare la natura, cercando l’equilibrio fra le piante, il suolo e il clima.",
-        "Controcorrente per natura, Luigi trasmette il proprio carattere anche nei vini, e perfino nei loro nomi, che sanno di letteratura. Il T’Aglianico “Satyricon”, il Taurasi “Poliphemo”, il “Puro Sangue”: vini di grande energia, che spiccano nel panorama irpino e ne racchiudono l’anima - quella di un Aglianico fiero, figlio di una terra alta e di una pazienza che non ammette scorciatoie.",
-        "Sono poche bottiglie, ognuna con dentro un pezzo di Irpinia e un verso non scritto. Perché certi vini, come certe poesie, non si spiegano: si ascoltano."
+        "Controcorrente per natura, Luigi trasmette il proprio carattere anche nei vini, e perfino nei loro nomi, che sanno di letteratura. Il T’Aglianico “Satyricon”, il Taurasi “Poliphemo”, il “Puro Sangue”: vini di grande energia, che portano dentro l’anima di un Aglianico fiero, figlio di una terra alta e di una pazienza che non ammette scorciatoie.",
+        "Sono poche bottiglie, ognuna con dentro un pezzo di Irpinia e un verso non scritto."
       ]
     },
     pietrelevate: {
@@ -407,7 +406,7 @@ T42.storie = {
         "C'è un posto, tra le pieghe di un antico carcere di guerra diventato pizzeria, dove il tempo si misura in gradi di fermentazione e in millimetri di gesto. È Le Grotticelle, incastonata nello storico Castello di Caggiano: mura che hanno visto prigionia e ora vedono impasti lievitare, un forno scavato nella roccia che da generazioni respira lo stesso calore.",
         "§Nato in pizzeria",
         "Il pizzaiolo è cresciuto qui, tra il papà e lo zio, quando la pizzeria era ancora minuscola, su due livelli, e il forno di pietra faceva tutto: pane la mattina, patate, risotti cotti nella brace spinta avanti, arrosti, teglie di verdure. Un solo uomo poteva lavorare in quello spazio - \"tutto millimetrico, tu passavi la palla e ti sfiorava\" - una coreografia tramandata da zio a nipote, l'unico avvicendamento possibile in un luogo che non ammetteva doppioni.",
-        "Oggi Le Grotticelle non è più solo ristorante: è soprattutto asporto, pizza tonda, padellini, focacceria. Un cambio di rotta arrivato sei anni fa, accelerato da un infortunio recente - un metacarpo rotto, un dito ricucito con la forbice del pronto soccorso, un mese di dolore e di lavoro comunque, perché la famiglia - il fratello, la cognata - non si ferma mai davvero.",
+        "Oggi Le Grotticelle non è più solo ristorante: è soprattutto asporto, pizza tonda, padellini, focacceria. Un cambio di rotta arrivato sei anni fa, accelerato da un infortunio recente: un metacarpo rotto, un dito ricucito con la forbice del pronto soccorso, un mese di dolore e di lavoro comunque, perché la famiglia (il fratello, la cognata) non si ferma mai davvero.",
         "§La materia prima, ossessione quotidiana",
         "Il menù è deliberatamente corto: dodici, tredici pizze. Il resto vive fuori carta, cambia ogni giorno, segue quello che i contadini portano. Non c'è concessione al compromesso: mozzarella, pomodoro, ogni ingrediente scelto con un rigore quasi maniacale. I salumi si comprano crudi e si stagionano in laboratorio. I formaggi arrivano da un caseificio di famiglia - quello della zia - dove le mucche podoliche pascolano in montagna, e da una grotta naturale gestita da un cugino acquisito, dove nasce un caciocavallo di grotta che pochi, davvero pochi, riescono ad assaggiare, perché i numeri sono piccoli e la vita, lassù, resta dura come negli anni Trenta.",
         "§Il segreto è nell'impasto",
@@ -416,7 +415,7 @@ T42.storie = {
         "Ogni venerdì, all'esterno, nasce un rito nuovo: la Gustazione. Aperitivo con musica, tutto cucinato dal vivo - un caciocavallo impiccato al fuoco, una pizzetta fritta al tartufo servita in diretta, una pasta antica scottata in padella con olio bollente. Il cliente paga un ingresso, sceglie da bere a parte, e si siede a un tavolo che non assomiglia a nessun altro del paese: niente dieci portate riscaldate dal giorno prima, niente prosecco di battaglia. Solo l'autenticità, anche quando costa di più, anche quando il territorio - piccolo, un po' distratto - fatica a starle dietro.",
         "§Un lavoro da dieci anni",
         "\"È un lavoraccio,\" ripete più volte, senza autocommiserazione. Bisogna stare dietro a mille cose per garantire una qualità che non sempre trova riscontro immediato. Ma è passione, prima ancora che business: la continuità come parola d'ordine, l'allenamento quotidiano a non ammosciarsi mai, anche quando in sala ci sono solo due coperti. Un progetto guardato a dieci anni di distanza, con la pazienza di chi sa che il territorio, piano piano, va costruito - non trovato già pronto.",
-        "A Le Grotticelle non si cena soltanto: si entra in una storia di famiglia scavata nella roccia, cotta a fuoco vivo, e servita - un venerdì sera qualunque - con la stessa cura di sempre."
+        "A Le Grotticelle si entra in una storia di famiglia scavata nella roccia, cotta a fuoco vivo e servita, un venerdì sera qualunque, con la stessa cura di sempre."
       ]
     },
     ficobianco: {
@@ -435,7 +434,7 @@ T42.storie = {
         "§Un paese di montagna, un microcosmo di storia",
         "I registri parrocchiali di Ottati, conservati fino a oggi, restituiscono il ritratto di una comunità di montagna che attraversa il Settecento fra battesimi, ostetriche di paese e le fatiche della terra. Il 1763 fu un anno di siccità prolungata; il 1764 portò carestia, epidemia e un terremoto che gli storici locali descrivono come devastante per l'intera valle del Tanagro, Ottati compreso. Lo stesso anno del terremoto, curiosamente, è anche l'anno della lettera di Metastasio: mentre l'Europa colta si scambiava versi e complimenti sui fichi cilentani, il paese che li produceva combatteva contro fame e scosse di terra.",
         "§Oggi",
-        "Di quella storia, a Ottati, resta il paesaggio - gli stessi Alburni, la stessa valle fertile descritta da Lucido di Stefano quattrocento anni fa - e restano, ancora oggi, diverse piante di fico bianco nei terreni intorno al paese. Che il nome derivi dal greco antico o dal paese stesso, il fico ottato racconta comunque la stessa cosa: un piccolo angolo di Cilento che per secoli ha saputo farsi notare, un fico alla volta, fino alle tavole di Vienna.",
+        "Di quella storia, a Ottati, resta il paesaggio (gli stessi Alburni, la stessa valle fertile descritta da Lucido di Stefano quattrocento anni fa) e restano, ancora oggi, diverse piante di fico bianco nei terreni intorno al paese. Che il nome derivi dal greco antico o dal paese stesso, il fico ottato racconta comunque la stessa cosa: un piccolo angolo di Cilento che per secoli ha saputo farsi notare, fino alle tavole di Vienna.",
         "Un ringraziamento particolare a Giuseppe Bamonte, che con la sua ricerca bibliografica ha reso possibile ritrovare e raccontare questa storia."
       ]
     },
@@ -452,8 +451,8 @@ T42.storie = {
         "§Quello che resta",
         "Lo stesso principio si ritrova in ogni angolo dell'isola. A Castelvetrano, non lontano da Selinunte, Filippo Drago ha recuperato grani antichi come la Tumminia e il Perciasacchi, sfidando un'industria che per decenni ha sacrificato la biodiversità al rendimento - macinati ancora a pietra naturale, con le stesse macine di famiglia. Nell'entroterra di Caltanissetta, ventitré produttori tengono in vita la lenticchia di Villalba, quasi scomparsa negli anni Sessanta quando il mercato premiava solo legumi più piccoli e veloci da cuocere, salvata negli anni Novanta grazie a una ricerca del CNR che ne scoprì l'eccezionale ricchezza di ferro. A Leonforte, nell'ennese, un'intera comunità insacchetta a mano, una per una, le pesche ancora verdi di giugno - un lavoro lentissimo che le protegge fino alla maturazione tardiva, a settembre inoltrato, quando ogni altra pesca è già sparita dal mercato. E nella Conca d'Oro alle porte di Palermo, sessantacinque piccoli agrumicoltori difendono il mandarino di Ciaculli, nato per mutazione spontanea negli anni Quaranta, che matura - controcorrente rispetto a ogni altro agrume - soltanto a febbraio e marzo, quando la primavera è già nell'aria.",
         "§Un'isola, quattro strade",
-        "Non esiste un solo modo di attraversare la Sicilia, ed è per questo che qui ne proponiamo quattro - non come tappe di un unico grande giro, ma come quattro porte diverse sulla stessa isola: la costa della Val di Noto vista dal mare, l'Etna e Taormina della Val Dèmona, e i due volti della Val di Mazara, quello urbano di Palermo e quello rurale fra saline e templi greci.",
-        "Nessuno dei quattro percorsi pretende di essere completo. La Sicilia, dopotutto, non lo è mai stata nemmeno per chi ci è nato - è un'isola che si continua a scoprire, valle dopo valle, un ingrediente alla volta."
+        "Non esiste un solo modo di attraversare la Sicilia, ed è per questo che qui ne proponiamo quattro: quattro porte diverse sulla stessa isola. La costa della Val di Noto vista dal mare, l'Etna e Taormina della Val Dèmona, e i due volti della Val di Mazara, quello urbano di Palermo e quello rurale fra saline e templi greci.",
+        "Nessuno dei quattro percorsi pretende di essere completo."
       ]
     },
     molinidelponte: {
@@ -533,7 +532,7 @@ T42.storie = {
         "C'è un albergo, sopra Davos, che i suoi ospiti chiamano ancora oggi con il nome di un romanzo. Nato nel 1900 come sanatorio di lusso per malati di tubercolosi, in stile Art Nouveau, lo Schatzalp accolse per decenni chi poteva permettersi di curarsi - e di vivere - a duemila metri d'altitudine.",
         "Thomas Mann vi salì spesso, mentre la moglie Katia era paziente in un sanatorio poco più in basso. Da quelle giornate tra terrazze per l'elioterapia, pasti interminabili e conversazioni tra malati nacque 'La Montagna Incantata' - ed è proprio lo Schatzalp il luogo che Mann sceglie di citare per nome nel romanzo.",
         "Nelle sue pagine, il giovane Hans Castorp arriva per una breve visita al cugino malato e finisce per restare sette anni, sedotto da un mondo sospeso fuori dal tempo. Il libro, pubblicato nel 1924, valse a Mann parte della fama che lo avrebbe portato al Premio Nobel.",
-        "Oggi l'architettura originale è intatta, un sentiero dedicato collega l'albergo al vecchio sanatorio dove soggiornò Katia Mann, e nel 2024 Davos ha celebrato il centenario del romanzo. Anche il Kaiser Guglielmo II vi affittò tre stanze per dieci anni - segno che la montagna, incantata o no, ha sempre saputo farsi scegliere."
+        "Oggi l'architettura originale è intatta, un sentiero dedicato collega l'albergo al vecchio sanatorio dove soggiornò Katia Mann, e nel 2024 Davos ha celebrato il centenario del romanzo. Anche il Kaiser Guglielmo II vi affittò tre stanze per dieci anni."
       ]
     },
     "trois-couronnes": {
@@ -587,7 +586,7 @@ T42.storie = {
         "Marco proviene da cucine differenti, distanti, esigenti: la Puglia nelle mani, un passaggio nel gruppo di Niko Romito al Bulgari a insegnargli la precisione. Ma quando parla di Origini la voce gli si abbassa un po', rallenta, come se il casolare gli imponesse un minimo di rispetto. Con lui c'è Annachiara Barile, isolana vera, che i ritmi dell'isola li conosce come si conosce una persona cara: senza doverci pensare. E Vittorio Marna, arrivato dal Seasons, uno che impara guardando più che chiedendo. Tra i soci del ristorante c'è anche Carmine Guido - il fondatore di Bariskia, la società di catering più importante dell'isola - fratello di Giacomo, tra i migliori cinquanta pizzaioli d'Europa.",
         "Il coniglio cuoce piano, con i ritmi di sempre. Le erbe arrivano dall'orto, come sempre. Solo che ora c'è una mano più precisa dietro: una tecnica che non toglie niente alla tradizione, la mette soltanto più a fuoco. Misceo non vuole cambiare questa storia, desidera soltanto che prosegua a camminare senza inciampare più di tanto.",
         "Lo stesso spirito lo hanno portato al Relais Borgo Corbaro, la struttura che gestiscono a due passi da qui: la medesima cura, applicata a un posto diverso, stessa attenzione a non stravolgere quello che già funzionava bene così.",
-        "La signora alla finestra finisce il piatto, si alza, saluta piano ed esce. Il casolare rimane lì, immobile, come un guardiano gentile che non ha fretta. Origini non è un ritorno al passato: è un passo avanti fatto da chi, prima di muoversi, si volta un attimo a vedere da dove proviene."
+        "La signora alla finestra finisce il piatto, si alza, saluta piano ed esce. Il casolare rimane lì, immobile, come un guardiano gentile che non ha fretta."
       ]
     }
 };

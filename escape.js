@@ -187,7 +187,7 @@ T42.escape = Object.assign({}, T42.escape, {
         titolo: "Il corallo e il congedo", giorno: "DOM",
         paragrafi: [
           "L'ultima mattina è per il Museo del Corallo, dentro Villa Costantino - una villa liberty del 1927 sul lungomare. Il corallium rubrum, pescato lungo la Riviera del Corallo, ha reso Alghero un centro internazionale di lavorazione: la Scuola del Corallo, fondata negli anni Cinquanta, è oggi una delle sole due in Italia, insieme a Torre del Greco.",
-          "Prima di ripartire, un'ultima passeggiata tra le botteghe di corallo del centro storico - poi la strada verso l'aeroporto, lo stesso scalo di Fertilia dove atterrò Saint-Exupéry nel maggio del 1944."
+          "Si riparte dopo un'ultima passeggiata tra le botteghe di corallo del centro storico, poi la strada verso l'aeroporto, lo stesso scalo di Fertilia dove atterrò Saint-Exupéry nel maggio del 1944."
         ],
         note: ["Pranzo - Al Tuguri, prima di ripartire."],
         ristoranti: ["Al Tuguri"]
@@ -258,7 +258,7 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Congedo", giorno: "DOM",
         paragrafi: [
-          "Prima di ripartire, un'ultima passeggiata tra le vie del centro storico, magari fermandosi in una delle botteghe di cristallo che ancora incidono a mano i pezzi, secondo una tecnica tramandata da generazioni di famiglie colligiane."
+          "Prima di ripartire conviene passare da una delle botteghe di cristallo del centro storico, dove i pezzi si incidono ancora a mano con una tecnica tramandata da generazioni di famiglie colligiane."
         ],
         note: [],
         ristoranti: [],
@@ -331,7 +331,7 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Congedo", giorno: "DOM",
         paragrafi: [
-          "Prima di ripartire, un'ultima passeggiata tra i portici di Cento, magari fermandosi per un dolce tipico della zona prima della strada di casa."
+          "Prima della strada di casa ci si ferma a Cento: sotto i portici si trova un dolce tipico della zona."
         ],
         note: [],
         ristoranti: [],

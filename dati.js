@@ -82,7 +82,7 @@ const T42 = {
     titolo: "Appunti di viaggio in Italia",
     occhiello: "Il racconto",
     paragrafi: [
-      "C’è un filo che lega questi luoghi, e non è soltanto la strada: è la luce, quella che cambia colore a ogni latitudine, dalle Alpi che toccano il cielo fino al mare che si fa specchio.",
+      "C’è un filo che lega questi luoghi: la luce, quella che cambia colore a ogni latitudine, dalle Alpi che toccano il cielo fino al mare che si fa specchio.",
       "Comincia in montagna, quando l’inverno è ancora padrone. Le baite di larice annerito affondano nella neve, i tetti di pietra sostengono coltri bianche, e gli steccati storti tracciano vecchi confini che nessuno ricorda più. Il sole batte forte ma non scalda; il ghiaccio luccica come zucchero. Dentro una di quelle case, sotto travi annerite da anni di fuochi, l’aria profuma di legno e di resina. Un mazzo di protee bianche in un vaso pieno di pigne, le poltrone consumate, i piatti di ceramica appesi al muro: «il freddo scaccia, la fiamma suscita» (Alceo).",
       "E poi una cucina, la concentrazione di chi impiatta. Una mano posa con cura qualcosa di scuro e lucido nel piatto bianco, il brodo dorato, la carta bruciata accanto. La montagna sa nutrire chi la rispetta.",
       "Più in basso, l’Italia si apre come un ventaglio. Urbino in alto, i suoi torrioni di mattoni che bucano il cielo di maggio, i tetti di coppi che digradano verso le colline verdi. Le Marche profumano di fieno e di pietra calda. Le terrazze al crepuscolo, dove una lampada rossa accende il blu cobalto della sera e due bicchieri verdi aspettano. Una bottiglia d’olio, due coperti, il silenzio delle colline che sprofondano nel buio. Cenare così, sospesi tra il giorno e la notte.",
@@ -111,8 +111,8 @@ const T42 = {
         sottotitolo: "L’ospitalità come paesaggio",
         paragrafi: [
           "C’è una differenza sottile, ma determinante, tra un luogo dove dormire e un luogo dove fermarsi. Il primo ti accoglie per la notte; il secondo ti cambia la giornata - e a volte qualcosa di più.",
-          "Le dimore che scegliamo non si misurano in stelle. Si misurano in quello che si vede aprendo le persiane al mattino: un giardino silenzioso, un golfo che cambia colore con la luce, un tetto di tegole che racconta secoli di storia. Si misurano nell’attenzione che qualcuno ripone in ogni dettaglio - non per stupire, ma per farvi stare bene.",
-          "Abbiamo scelto alberghi dove l’ospitalità è autentica, non formale. Rifugi dove il paesaggio entra dentro le stanze. Dimore storiche dove il tempo si è fermato nel modo giusto - non per nostalgia, ma perché certe cose non hanno bisogno di essere cambiate.",
+          "Le dimore che scegliamo non si misurano in stelle. Si misurano in quello che si vede aprendo le persiane al mattino: un giardino silenzioso, un golfo che cambia colore con la luce, un tetto di tegole che racconta secoli di storia. Si misurano nell’attenzione che qualcuno ripone in ogni dettaglio, per farvi stare bene.",
+          "Abbiamo scelto alberghi dove l’ospitalità è autentica, non formale. Rifugi dove il paesaggio entra dentro le stanze. Dimore storiche dove il tempo si è fermato nel modo giusto, perché certe cose non hanno bisogno di essere cambiate.",
           "Sono posti che si raggiungono con intenzione, spesso fuori dai percorsi più battuti. E che si lasciano, di solito, con qualche rimpianto."
         ]
       }
@@ -126,7 +126,7 @@ const T42 = {
         sottotitolo: "La cucina come destinazione",
         paragrafi: [
           "C’è un locale che merita un viaggio. Non perché sia famoso, non perché stia su una guida, ma perché racconta qualcosa che non avresti trovato altrove: un territorio, una stagione, le mani di chi ha deciso di fare le cose a modo suo.",
-          "I locali che scegliamo non si misurano in coperti. Si misurano in quello che arriva nel piatto: un ingrediente che viene da vicino, una ricetta che qualcuno ha custodito per generazioni, un sapore che rimane dopo che il pranzo è finito. Si misurano nell’attenzione che il cuoco ripone in ogni gesto, non per impressionare, ma per restituire qualcosa di autentico.",
+          "I locali che scegliamo non si misurano in coperti. Si misurano in quello che arriva nel piatto: un ingrediente che viene da vicino, una ricetta che qualcuno ha custodito per generazioni, un sapore che rimane dopo che il pranzo è finito. Si misurano nell’attenzione che il cuoco ripone in ogni gesto.",
           "Abbiamo scelto trattorie dove la cucina è ancora un atto di amore. Ristoranti dove lo chef conosce il nome di chi alleva, di chi coltiva, di chi pesca. Osterie dove sedersi a tavola significa conoscere un luogo, non solo consumare un pasto.",
           "E poi ci sono le grandi tavole, che almeno una volta nella vita andrebbero provate, perché sono la memoria di chi ha scritto la storia della grande cucina.",
           "Sono tavoli che si raggiungono con intenzione, spesso fuori dai luoghi comuni. E dai quali, di solito, si riparte con qualcosa in più."
@@ -143,7 +143,7 @@ const T42 = {
         sottotitolo: "Luoghi da scoprire, non soltanto da vedere",
         paragrafi: [
           "Esiste un luogo che merita un viaggio. Non perché stia su una mappa, non perché lo abbia consigliato qualcuno, ma perché custodisce qualcosa di difficile da spiegare: un’atmosfera, una luce, un silenzio che ha il peso delle cose vere.",
-          "I luoghi che scegliamo non si misurano in attrazioni. Si misurano in quello che riescono a restituire: un borgo che racconta secoli in silenzio, una strada che porta dove non ci si aspetta, un paesaggio che elimina le parole e le rende inutili. Si misurano nel tempo che invita a prendersi, non per consumare un’esperienza, ma per lasciarsi permeare da un luogo.",
+          "I luoghi che scegliamo non si misurano in attrazioni. Si misurano in quello che riescono a restituire: un borgo che racconta secoli in silenzio, una strada che porta dove non ci si aspetta, un paesaggio che elimina le parole e le rende inutili. Si misurano nel tempo che invita a prendersi, per lasciarsi permeare da un luogo.",
           "Abbiamo scelto luoghi dove la bellezza non è esibita. Angoli d’Italia e del mondo che esistono al di là del turismo organizzato, dove ci si sente ospiti di qualcosa di autentico, non spettatori di una scenografia.",
           "Sono posti che si raggiungono con intenzione, spesso fuori dai luoghi comuni. E che si lasciano, di solito, con la sensazione di averne capito solo una parte."
         ]
@@ -685,7 +685,7 @@ const T42 = {
         titolo: "Pietre Levate",
         luogo: "Ottati (SA) · Cilento, Monti Alburni",
         sommario: "Nel cuore del Cilento, un vino nato per amore: 528 bottiglie di Aglianico, vinificate in anfora di terracotta. Per pochi, per scelta.",
-        testo: "Ad Ottati, nella Valle del Fasanella alle pendici dei Monti Alburni - cuore del Parco Nazionale del Cilento, patrimonio Unesco - nasce il Pietre Levate: un omaggio alla generazione che ha preceduto e una testimonianza di resistenza allo spopolamento della terra. Circa mille piante di Aglianico, vinificate in anfora di terracotta, per sole 528 bottiglie numerate ogni anno. Certificazione biologica dal 2021. Un vino che, per scelta, non cerca i numeri.",
+        testo: "Ad Ottati, nella Valle del Fasanella alle pendici dei Monti Alburni (cuore del Parco Nazionale del Cilento, patrimonio Unesco), nasce il Pietre Levate: un omaggio alla generazione che ha preceduto e un segno di resistenza allo spopolamento della terra. Circa mille piante di Aglianico, vinificate in anfora di terracotta, per sole 528 bottiglie numerate ogni anno. Certificazione biologica dal 2021. Un vino che, per scelta, non cerca i numeri.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/PietreLevate_copertina_mubzk6",
         telefono: "+39 380 2835759",
         email: "info@pietrelevate.it",

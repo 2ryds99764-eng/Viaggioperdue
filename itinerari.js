@@ -1288,7 +1288,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno quinto",
         titolo: "La Kalsa, e il congedo",
         paragrafi: [
-          "L'ultimo giorno si dedica alla Kalsa, il quartiere più antico della città, di fondazione araba: il Museo Regionale di Palazzo Abatellis custodisce il Trionfo della Morte, affresco quattrocentesco di autore ignoto, e il busto di Eleonora d'Aragona di Francesco Laurana. Prima di ripartire, un'ultima passeggiata fra le vie del centro storico, magari fermandosi per un'ultima arancina da uno dei tanti banchi di strada, o per un'ultima dolcezza da Pasticceria Cappello, patria della torta Setteveli."
+          "L'ultimo giorno si dedica alla Kalsa, il quartiere più antico della città, di fondazione araba: il Museo Regionale di Palazzo Abatellis custodisce il Trionfo della Morte, affresco quattrocentesco di autore ignoto, e il busto di Eleonora d'Aragona di Francesco Laurana. Prima di ripartire, si passeggia ancora nel centro storico: un'arancina da uno dei banchi di strada, oppure un dolce da Pasticceria Cappello, patria della torta Setteveli."
         ],
         note: [
           "Congedo: l'aeroporto Falcone e Borsellino è a circa quaranta minuti.",
@@ -1328,7 +1328,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       approfondimenti: [
         {
           titolo: "L'arte arabo-normanna, Patrimonio UNESCO",
-          testo: "Nel 2015 l'UNESCO ha riconosciuto un intero itinerario - Palermo, Cefalù e Monreale - come testimonianza di un fenomeno unico al mondo: la sintesi fra elementi architettonici occidentali, islamici e bizantini, fioriti nella Sicilia normanna fra XII e XIII secolo. La Cappella Palatina, il Duomo di Monreale, e la stessa Cattedrale di Palermo ne sono gli esempi più compiuti: mosaici bizantini, soffitti a muqarnas di manifattura araba, e l'architettura normanna a tenerli insieme. Nessun altro luogo al mondo racconta con la stessa chiarezza l'incontro - non lo scontro - fra le tre culture che si sono contese il Mediterraneo medievale."
+          testo: "Nel 2015 l'UNESCO ha riconosciuto un intero itinerario (Palermo, Cefalù e Monreale) come esempio di un fenomeno unico al mondo: la sintesi fra elementi architettonici occidentali, islamici e bizantini, fioriti nella Sicilia normanna fra XII e XIII secolo. La Cappella Palatina, il Duomo di Monreale, e la stessa Cattedrale di Palermo ne sono gli esempi più compiuti: mosaici bizantini, soffitti a muqarnas di manifattura araba, e l'architettura normanna a tenerli insieme. Nessun altro luogo al mondo racconta con la stessa chiarezza l'incontro, e non lo scontro, fra le tre culture che si sono contese il Mediterraneo medievale."
         }
       ],
 
