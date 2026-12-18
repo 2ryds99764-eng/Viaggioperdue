@@ -222,5 +222,5 @@ con la pagina (filtri, ricerca, concierge non vengono provati); una risposta
 corretta non garantisce che l'immagine sia quella giusta o sia valida; la durata
 di 75 secondi è misurata solo con la rete di questo computer.
 
-`node .github/scripts/test-trattini.mjs` apre le stesse pagine (più la home con la data fissata a luglio, per il banner estivo) e cerca trattini lunghi nel testo reso, nei titoli, nelle meta, negli alt e nel JSON-LD; esce con errore e mostra pagina e frase se ne trova.
-Si lancia a mano prima di una pubblicazione (circa 65 secondi); non vede l'overlay di benvenuto della prima visita.
+`node .github/scripts/test-trattini.mjs` apre le stesse pagine (più la home con la data fissata a luglio, per il banner estivo, e la home come prima visita, con l'overlay di benvenuto) e cerca trattini lunghi nel testo reso, nei titoli, nelle meta, negli alt e nel JSON-LD; esce con errore e mostra pagina e frase se ne trova.
+Si lancia a mano prima di una pubblicazione (circa 65 secondi).

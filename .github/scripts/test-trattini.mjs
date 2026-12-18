@@ -2,7 +2,8 @@
 // stesse pagine di test-risposte-errore (ogni storia, categoria, itinerario,
 // escape, guida, hotel, itinerari, escape-elenco, mappa, home e pagine fisse),
 // più la home con la data del browser fissata a metà luglio, per vedere anche
-// il banner estivo (visibile solo da giugno a settembre).
+// il banner estivo (visibile solo da giugno a settembre), e la home come prima
+// visita (contesto nuovo, overlay di benvenuto attivo: deve comparire).
 // Profilo telefono (412×823, dpr 1,75), Accept delle immagini senza image/jxl,
 // ogni pagina scorsa fino in fondo. Controlla: testo reso (innerText), title,
 // meta description, meta og:* e twitter:*, attributi alt, aria-label e title,
@@ -27,8 +28,9 @@ const T42 = esegui("dati.js"); sandbox.T42 = T42;
 esegui("storie.js"); esegui("itinerari.js"); esegui("escape.js");
 
 const LUGLIO = "index.html (data fissata a metà luglio)";
+const PRIMA_VISITA = "index.html (prima visita, overlay di benvenuto)";
 const pagine = [
-  "index.html", LUGLIO, "guida.html", "hotel.html", "itinerari.html", "escape-elenco.html", "mappa.html",
+  "index.html", LUGLIO, PRIMA_VISITA, "guida.html", "hotel.html", "itinerari.html", "escape-elenco.html", "mappa.html",
   "racconto.html", "manifesto.html", "chisiamo.html",
   ...(T42.categorie || []).map((c) => "categoria.html?c=" + encodeURIComponent(c.id)),
   ...Object.keys(T42.storie || {}).map((k) => "storia.html?s=" + encodeURIComponent(k)),
@@ -41,9 +43,10 @@ async function avviaBrowser() {
 }
 
 async function visita(browser, voce) {
-  const percorso = voce === LUGLIO ? "index.html" : voce;
+  const percorso = voce === LUGLIO || voce === PRIMA_VISITA ? "index.html" : voce;
   const contesto = await browser.newContext({ viewport: { width: 412, height: 823 }, deviceScaleFactor: 1.75, userAgent: UA, isMobile: true, hasTouch: true });
-  await contesto.addInitScript(() => { try { localStorage.setItem("vpd-benvenuto-visto", "1"); } catch (e) {} });
+  /* l'overlay di benvenuto si salta, tranne che nella prima visita (contesto nuovo, nessun localStorage) */
+  if (voce !== PRIMA_VISITA) await contesto.addInitScript(() => { try { localStorage.setItem("vpd-benvenuto-visto", "1"); } catch (e) {} });
   const pagina = await contesto.newPage();
   if (voce === LUGLIO) await pagina.clock.setFixedTime(new Date(new Date().getFullYear(), 6, 15, 12, 0, 0));
   await pagina.route("**/*", async (route) => {
@@ -57,6 +60,7 @@ async function visita(browser, voce) {
   try {
     await pagina.goto(BASE + "/" + percorso, { waitUntil: "load", timeout: 60000 });
     await pagina.waitForFunction(() => document.body && document.body.classList.contains("pronto"), null, { timeout: 20000 }).catch(() => {});
+    const overlay = voce === PRIMA_VISITA ? await pagina.waitForSelector("#benvenuto-overlay", { state: "visible", timeout: 10000 }).then(() => true).catch(() => false) : null;
     for (let i = 0; i < 80; i++) {
       const fine = await pagina.evaluate(() => { window.scrollBy(0, Math.round(innerHeight * 0.8)); return innerHeight + scrollY >= document.documentElement.scrollHeight - 2; });
       await pagina.waitForTimeout(120);
@@ -85,6 +89,8 @@ async function visita(browser, voce) {
       const banner = document.getElementById("banner-estate");
       return { trovati, banner: banner ? getComputedStyle(banner).display !== "none" : null };
     });
+    esito.overlay = overlay;
+    if (voce === PRIMA_VISITA && !overlay) esito.errore = "l'overlay di benvenuto non è comparso alla prima visita";
   } catch (e) {
     esito = { trovati: [], errore: e.message.split("\n")[0] };
   }
@@ -115,6 +121,8 @@ async function visita(browser, voce) {
   }
   const l = risultati[LUGLIO];
   console.log(`\nBanner estivo con la data a metà luglio: ${l && l.banner ? "visibile" : "NON visibile"} (senza data fissata: ${risultati["index.html"] && risultati["index.html"].banner ? "visibile" : "nascosto"})`);
+  const pv = risultati[PRIMA_VISITA];
+  console.log(`Overlay di benvenuto alla prima visita: ${pv && pv.overlay ? "comparso e controllato" : "NON comparso"}`);
   console.log(`Trattini lunghi trovati: ${totale}${errori ? ` | pagine non caricate: ${errori}` : ""}`);
   process.exit(totale || errori ? 1 : 0);
 })();
