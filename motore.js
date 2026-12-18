@@ -513,7 +513,7 @@ function costruisciRacconto() {
       const cls = (i === 0) ? "rp rp-prima" : "rp";
       return '<p class="' + cls + '">' + escV(p) + '</p>';
     }).join("") +
-    '<div class="rp-firma">— Viaggioperdue · T42</div>';
+    '<div class="rp-firma">- Viaggioperdue · T42</div>';
   }
 
   costruisciPie(T42.sito);
@@ -544,7 +544,7 @@ function costruisciManifesto() {
       const cls = (i === 0) ? "rp rp-prima" : "rp";
       return '<p class="' + cls + '">' + escV(p) + '</p>';
     }).join("") +
-    '<div class="rp-firma">— Viaggioperdue · T42</div>';
+    '<div class="rp-firma">- Viaggioperdue · T42</div>';
   }
 
   costruisciPie(T42.sito);
@@ -634,7 +634,7 @@ function costruisciMappa() {
    per arrivare a 120-160 caratteri; niente trattini lunghi, niente ripetizioni */
 function descrizioneStoria(s, scheda) {
   const MIN = 120, MAX = 160;
-  function pulisci(t) { return String(t || "").replace(/\s*[—–]\s*/g, ", ").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim(); }
+  function pulisci(t) { return String(t || "").replace(/\s+-\s+|\s*–\s*/g, ", ").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim(); }
   function chiudi(t) { return t && !/[.!?…]$/.test(t) ? t + "." : t; }
   const nome = pulisci((scheda && scheda.titolo) || s.titolo);
   /* del luogo si tengono solo le parti che non ripetono il nome */
@@ -1470,7 +1470,7 @@ function costruisciItinerario() {
   if (dormire && it.taccuino && it.taccuino.dormire) {
     dormire.innerHTML = '<h2 class="storia-h2">Il taccuino · dove dormire</h2>' +
       it.taccuino.dormire.map(function (zona) {
-        return '<div class="itin-zona-titolo">' + esc(zona.zona) + ' — ' + esc(zona.notti) + '</div>' +
+        return '<div class="itin-zona-titolo">' + esc(zona.zona) + ' - ' + esc(zona.notti) + '</div>' +
           (zona.strutture || []).map(function (s) { return htmlVoceDormire(s, hotelIniziale); }).join("");
       }).join("");
   }
@@ -1630,7 +1630,7 @@ function normalizza(s) {
   return (s || "")
     .toLowerCase()
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[-–—'’‘`´]/g, " ")
+    .replace(/[-–'’‘`´]/g, " ")
     .replace(/[^a-z0-9 ]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -2251,7 +2251,7 @@ function costruisciConcierge() {
           '<button id="benvenuto-chiudi" class="conc-chiudi" type="button" aria-label="Chiudi">×</button>' +
           '<div class="conc-corpo">' +
             '<p class="conc-titolo">Benvenuto su Viaggioperdue</p>' +
-            '<p>Puoi sfogliare liberamente, oppure lasciarti guidare dal Concierge — bastano trenta secondi.</p>' +
+            '<p>Puoi sfogliare liberamente, oppure lasciarti guidare dal Concierge - bastano trenta secondi.</p>' +
             '<div class="conc-azioni-step">' +
               '<button class="conc-rifai" id="benvenuto-esplora" type="button">Esplora da solo</button>' +
               '<button class="conc-avanti" id="benvenuto-apri" type="button">Apri il Concierge →</button>' +

@@ -27,7 +27,7 @@ T42.escape = Object.assign({}, T42.escape, {
     ],
     base: [
       {
-        nome: "Azienda Ceraudo — Relais Dattilo",
+        nome: "Azienda Ceraudo - Relais Dattilo",
         luogo: "Contrada Maremonti 4/6, Strongoli (KR)",
         dettaglio: "4 CAMERE + 2 APPARTAMENTI",
         testo: "Sei sistemazioni in tutto, ricavate nel borgo tra ulivi, pini marittimi, limoni e melograni. Chi decide all'ultimo momento non entra: per un weekend di alta stagione servono due o tre mesi di anticipo.",
@@ -89,8 +89,8 @@ T42.escape = Object.assign({}, T42.escape, {
       ]
     },
     percheCiSiVa: [
-      "Parcines sta all'ingresso della Val Venosta, a un passo da Merano ma fuori dal suo passo turistico. Il paese vive di meleti e di rogge — i canali di irrigazione scavati lungo i pendii, che qui prendono il nome di Waalweg, sentieri dell'acqua prima ancora che percorsi escursionistici. Vista panoramica su Merano da una parte, l'eredità di un castello dall'altra: due alberghi, due modi diversi di raccontare la stessa valle.",
-      "Il Waalweg di Parcines fu costruito nel Quattrocento per volontà dei conti von Stachelburg — lo stesso nome che oggi porta uno dei due alberghi di questo Escape, erede diretto di quel casato."
+      "Parcines sta all'ingresso della Val Venosta, a un passo da Merano ma fuori dal suo passo turistico. Il paese vive di meleti e di rogge - i canali di irrigazione scavati lungo i pendii, che qui prendono il nome di Waalweg, sentieri dell'acqua prima ancora che percorsi escursionistici. Vista panoramica su Merano da una parte, l'eredità di un castello dall'altra: due alberghi, due modi diversi di raccontare la stessa valle.",
+      "Il Waalweg di Parcines fu costruito nel Quattrocento per volontà dei conti von Stachelburg - lo stesso nome che oggi porta uno dei due alberghi di questo Escape, erede diretto di quel casato."
     ],
     base: [
       {
@@ -113,17 +113,17 @@ T42.escape = Object.assign({}, T42.escape, {
     giornate: [
       {
         titolo: "Arrivo", giorno: "VEN",
-        paragrafi: ["Si arriva nel pomeriggio e si sceglie — Niedermair o Stachelburg, vista aperta sulla valle o radici in un maniero. La sera si resta nel proprio albergo: entrambi hanno cucina propria, entrambi meritano la prima sera."]
+        paragrafi: ["Si arriva nel pomeriggio e si sceglie - Niedermair o Stachelburg, vista aperta sulla valle o radici in un maniero. La sera si resta nel proprio albergo: entrambi hanno cucina propria, entrambi meritano la prima sera."]
       },
       {
         titolo: "Il sentiero della roggia e gli affreschi di Naturno", giorno: "SAB",
-        paragrafi: ["Il Waalweg si segue per un paio d'ore, tra meleti e boschi di betulle, fino alla cascata di Parcines: novantasette metri d'acqua di ghiacciaio, tra le più imponenti delle Alpi. Nel pomeriggio, Naturno — dieci minuti d'auto — custodisce nella chiesa di San Procolo uno dei più antichi cicli di affreschi di tutta l'area di lingua tedesca, pittura carolingia dell'VIII-IX secolo, oggi affiancata da un piccolo museo sotterraneo."],
-        note: ["Cena — Onkel Taa, dentro il museo K.u.K. di Bad Egart, Via Stazione 17, Tel/Parcines. Prenotazione consigliata."],
+        paragrafi: ["Il Waalweg si segue per un paio d'ore, tra meleti e boschi di betulle, fino alla cascata di Parcines: novantasette metri d'acqua di ghiacciaio, tra le più imponenti delle Alpi. Nel pomeriggio, Naturno - dieci minuti d'auto - custodisce nella chiesa di San Procolo uno dei più antichi cicli di affreschi di tutta l'area di lingua tedesca, pittura carolingia dell'VIII-IX secolo, oggi affiancata da un piccolo museo sotterraneo."],
+        note: ["Cena - Onkel Taa, dentro il museo K.u.K. di Bad Egart, Via Stazione 17, Tel/Parcines. Prenotazione consigliata."],
         ristoranti: ["Onkel Taa"]
       },
       {
         titolo: "Congedo", giorno: "DOM",
-        paragrafi: ["Prima di ripartire, chi dorme allo Stachelburg può fermarsi alla Distilleria Gaudenz, dentro le mura del castello stesso — degustazioni settimanali di vino e distillati altoatesini."]
+        paragrafi: ["Prima di ripartire, chi dorme allo Stachelburg può fermarsi alla Distilleria Gaudenz, dentro le mura del castello stesso - degustazioni settimanali di vino e distillati altoatesini."]
       }
     ],
     esperienze: [
@@ -168,35 +168,35 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Arrivo e bastioni catalani", giorno: "VEN",
         paragrafi: [
-          "Si arriva nel pomeriggio, con il tempo per un primo giro tra le vie del centro storico — via Carlo Alberto, via Roma, la Cattedrale gotico-catalana in Piazza Duomo. Verso sera, i Bastioni diventano il posto giusto per un aperitivo con vista sul golfo, mentre il sole tramonta dietro Capo Caccia.",
+          "Si arriva nel pomeriggio, con il tempo per un primo giro tra le vie del centro storico - via Carlo Alberto, via Roma, la Cattedrale gotico-catalana in Piazza Duomo. Verso sera, i Bastioni diventano il posto giusto per un aperitivo con vista sul golfo, mentre il sole tramonta dietro Capo Caccia.",
           "Alghero si lascia riconoscere nei dettagli: i cartelli delle strade in doppia lingua, il catalano ancora parlato nelle botteghe, la paella fatta con la fregola sarda al posto del riso."
         ],
-        note: ["Cena — Al Refettorio, nel centro storico."],
+        note: ["Cena - Al Refettorio, nel centro storico."],
         ristoranti: ["Al Refettorio"]
       },
       {
         titolo: "Capo Caccia, le Grotte e il Piccolo Principe", giorno: "SAB",
         paragrafi: [
-          "L'Escala del Cabirol — 654 gradini scavati nella parete del promontorio, disegnata dall'architetto e poeta sardo Antoni Simon Mossa — scende fino alle Grotte di Nettuno: quattro chilometri di sale carsiche, un lago sotterraneo, una spiaggia di sabbia bianchissima sotto il livello del mare. Chi preferisce risparmiare fiato può arrivarci anche via barca, dal porto di Alghero.",
-          "Poco distante, nella Baia di Porto Conte, la Torre Nuova del Cinquecento ospita il MASE: qui visse per due mesi, nella primavera-estate del 1944, Antoine de Saint-Exupéry — pilota di ricognizione per le forze alleate, e autore de Il Piccolo Principe. Scrisse in quella baia gran parte de La Cittadella e il suo ultimo testo, prima di trasferirsi in Corsica e scomparire nel suo ultimo volo, il 31 luglio dello stesso anno."
+          "L'Escala del Cabirol - 654 gradini scavati nella parete del promontorio, disegnata dall'architetto e poeta sardo Antoni Simon Mossa - scende fino alle Grotte di Nettuno: quattro chilometri di sale carsiche, un lago sotterraneo, una spiaggia di sabbia bianchissima sotto il livello del mare. Chi preferisce risparmiare fiato può arrivarci anche via barca, dal porto di Alghero.",
+          "Poco distante, nella Baia di Porto Conte, la Torre Nuova del Cinquecento ospita il MASE: qui visse per due mesi, nella primavera-estate del 1944, Antoine de Saint-Exupéry - pilota di ricognizione per le forze alleate, e autore de Il Piccolo Principe. Scrisse in quella baia gran parte de La Cittadella e il suo ultimo testo, prima di trasferirsi in Corsica e scomparire nel suo ultimo volo, il 31 luglio dello stesso anno."
         ],
-        note: ["Pranzo o cena — Rafel, sul Lido di Alghero."],
+        note: ["Pranzo o cena - Rafel, sul Lido di Alghero."],
         ristoranti: ["Rafel"]
       },
       {
         titolo: "Il corallo e il congedo", giorno: "DOM",
         paragrafi: [
-          "L'ultima mattina è per il Museo del Corallo, dentro Villa Costantino — una villa liberty del 1927 sul lungomare. Il corallium rubrum, pescato lungo la Riviera del Corallo, ha reso Alghero un centro internazionale di lavorazione: la Scuola del Corallo, fondata negli anni Cinquanta, è oggi una delle sole due in Italia, insieme a Torre del Greco.",
-          "Prima di ripartire, un'ultima passeggiata tra le botteghe di corallo del centro storico — poi la strada verso l'aeroporto, lo stesso scalo di Fertilia dove atterrò Saint-Exupéry nel maggio del 1944."
+          "L'ultima mattina è per il Museo del Corallo, dentro Villa Costantino - una villa liberty del 1927 sul lungomare. Il corallium rubrum, pescato lungo la Riviera del Corallo, ha reso Alghero un centro internazionale di lavorazione: la Scuola del Corallo, fondata negli anni Cinquanta, è oggi una delle sole due in Italia, insieme a Torre del Greco.",
+          "Prima di ripartire, un'ultima passeggiata tra le botteghe di corallo del centro storico - poi la strada verso l'aeroporto, lo stesso scalo di Fertilia dove atterrò Saint-Exupéry nel maggio del 1944."
         ],
-        note: ["Pranzo — Al Tuguri, prima di ripartire."],
+        note: ["Pranzo - Al Tuguri, prima di ripartire."],
         ristoranti: ["Al Tuguri"]
       }
     ],
 
     esperienze: [
       { titolo: "Ingresso Grotte di Nettuno (via terra o mare)", dettaglio: "ESCALA DEL CABIROL O BARCA DA ALGHERO", prezzo: "da confermare" },
-      { titolo: "Ingresso MASE — Museo Saint-Exupéry", dettaglio: "TORRE NUOVA, PORTO CONTE", prezzo: "da confermare" },
+      { titolo: "Ingresso MASE - Museo Saint-Exupéry", dettaglio: "TORRE NUOVA, PORTO CONTE", prezzo: "da confermare" },
       { titolo: "Ingresso Museo del Corallo", dettaglio: "VILLA COSTANTINO", prezzo: "7 € intero / 5 € ridotto" }
     ],
 
@@ -204,7 +204,7 @@ T42.escape = Object.assign({}, T42.escape, {
       { etichetta: "STAGIONE", testo: "Le Grotte di Nettuno sono accessibili solo con condizioni meteo-marine favorevoli. Il MASE ha orari variabili mese per mese: verificare prima di partire." },
       { etichetta: "APERTURA", testo: "Museo del Corallo aperto tutti i giorni, 10:30-13:00 e 17:30-20:00." },
       { etichetta: "PRENOTARE", testo: "MASE e Grotte di Nettuno: verificare tramite Alghero Experience. Museo del Corallo: tel. 079 4134690 o info@fondazionealghero.it." },
-      { etichetta: "ARRIVARE", testo: "Aeroporto di Alghero-Fertilia, il più vicino — lo stesso scalo militare dove atterrò Saint-Exupéry nel 1944." }
+      { etichetta: "ARRIVARE", testo: "Aeroporto di Alghero-Fertilia, il più vicino - lo stesso scalo militare dove atterrò Saint-Exupéry nel 1944." }
     ],
     notaVerifica: "Verificato il 2 settembre 2026. Orari, condizioni di accesso alle grotte e prezzi vanno riconfermati prima di ogni pubblicazione."
   },
@@ -214,11 +214,11 @@ T42.escape = Object.assign({}, T42.escape, {
     titolo: "Colle di Val d'Elsa",
     regione: "Toscana",
     sottotitolo: "due notti tra cristallo e due stelle Michelin",
-    intro: "Una sede storica diventata osteria informale, un ristorante due stelle trasferito su una collina di vetro, e un paese che per un secolo ha prodotto il quindici per cento del cristallo del mondo. Un solo cognome — Trovato — lega le prime due cose; un mestiere tramandato per generazioni lega la terza.",
+    intro: "Una sede storica diventata osteria informale, un ristorante due stelle trasferito su una collina di vetro, e un paese che per un secolo ha prodotto il quindici per cento del cristallo del mondo. Un solo cognome - Trovato - lega le prime due cose; un mestiere tramandato per generazioni lega la terza.",
     copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_1673_tifp4z",
 
     percheCiSiVa: [
-      "Nel 1982 i fratelli Gaetano e Giovanni Trovato aprirono Arnolfo nel centro storico di Colle di Val d'Elsa. Quarant'anni dopo, nel 2022, il ristorante — nel frattempo salito a due stelle Michelin — si è trasferito su una collina di fronte al paese, in un edificio di vetro e marmo disegnato dall'architetto Andrea Milani. La vecchia sede, quella dove tutto è cominciato, non è stata abbandonata: ospita oggi Bis, un'osteria più informale con quattro camere per chi vuole dormire nello stesso luogo dove è nata la leggenda.",
+      "Nel 1982 i fratelli Gaetano e Giovanni Trovato aprirono Arnolfo nel centro storico di Colle di Val d'Elsa. Quarant'anni dopo, nel 2022, il ristorante - nel frattempo salito a due stelle Michelin - si è trasferito su una collina di fronte al paese, in un edificio di vetro e marmo disegnato dall'architetto Andrea Milani. La vecchia sede, quella dove tutto è cominciato, non è stata abbandonata: ospita oggi Bis, un'osteria più informale con quattro camere per chi vuole dormire nello stesso luogo dove è nata la leggenda.",
       "Colle di Val d'Elsa è anche, da un secolo, la 'Boemia d'Italia': fino al 2008 concentrava il quindici per cento della produzione mondiale di cristallo e il novantacinque per cento di quella italiana. Un mestiere che si racconta al Museo del Cristallo e si tocca con mano allo spaccio della RCR, l'azienda che ha reso il nome del paese noto in tutto il mondo."
     ],
 
@@ -238,8 +238,8 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Arrivo", giorno: "VEN",
         paragrafi: [
-          "Si arriva nel pomeriggio, con il tempo per un primo giro nel centro storico medievale di Colle — le mura, il Duomo, le case-torri che si affacciano su Via del Castello. Il check-in a Bis Osteria è già parte del racconto: le stesse quattro camere che ospitavano gli avventori di Arnolfo prima del 2022, oggi riadattate con lo stesso spirito conviviale del ristorante di sotto.",
-          "La sera si cena lì, senza muoversi: la cucina di Bis viaggia tra le regioni italiane, con Toscana e Sicilia — le due radici della famiglia Trovato — sempre presenti in carta."
+          "Si arriva nel pomeriggio, con il tempo per un primo giro nel centro storico medievale di Colle - le mura, il Duomo, le case-torri che si affacciano su Via del Castello. Il check-in a Bis Osteria è già parte del racconto: le stesse quattro camere che ospitavano gli avventori di Arnolfo prima del 2022, oggi riadattate con lo stesso spirito conviviale del ristorante di sotto.",
+          "La sera si cena lì, senza muoversi: la cucina di Bis viaggia tra le regioni italiane, con Toscana e Sicilia - le due radici della famiglia Trovato - sempre presenti in carta."
         ],
         note: ["Si dorme a Bis Osteria (prima delle due notti)."],
         ristoranti: ["Bis Osteria Contemporanea"],
@@ -248,8 +248,8 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Il cristallo e la cena stellata", giorno: "SAB",
         paragrafi: [
-          "La mattina è per il Museo del Cristallo, allestito nello spazio sotterraneo dell'ex vetreria Boschi dell'Ottocento: un percorso su due livelli racconta come Colle sia diventata, nel Novecento, la 'Città del Cristallo' — fino al 2008, il quindici per cento della produzione mondiale usciva da qui. Poco fuori paese, lo spaccio della RCR Cristalleria Italiana permette di vedere da vicino i calici e i bicchieri che portano il nome di Colle in tutto il mondo, con visite guidate su prenotazione per i gruppi.",
-          "La sera è per Arnolfo: due stelle Michelin (la prima nel 1986, la seconda nel 1997), la cucina di Gaetano Trovato — Mentor Chef Award 2024 — dietro una parete di marmo giallo di Siena, con vista sul borgo medievale attraverso vetrate a tutta altezza. Non è un caso isolato: tra gli allievi passati dalla cucina di Trovato c'è anche Nino Di Costanzo, oggi chef due stelle di Danì Maison a Ischia."
+          "La mattina è per il Museo del Cristallo, allestito nello spazio sotterraneo dell'ex vetreria Boschi dell'Ottocento: un percorso su due livelli racconta come Colle sia diventata, nel Novecento, la 'Città del Cristallo' - fino al 2008, il quindici per cento della produzione mondiale usciva da qui. Poco fuori paese, lo spaccio della RCR Cristalleria Italiana permette di vedere da vicino i calici e i bicchieri che portano il nome di Colle in tutto il mondo, con visite guidate su prenotazione per i gruppi.",
+          "La sera è per Arnolfo: due stelle Michelin (la prima nel 1986, la seconda nel 1997), la cucina di Gaetano Trovato - Mentor Chef Award 2024 - dietro una parete di marmo giallo di Siena, con vista sul borgo medievale attraverso vetrate a tutta altezza. Non è un caso isolato: tra gli allievi passati dalla cucina di Trovato c'è anche Nino Di Costanzo, oggi chef due stelle di Danì Maison a Ischia."
         ],
         note: ["Ultima notte a Bis Osteria.", "Cena da Arnolfo: prenotare con largo anticipo."],
         ristoranti: ["Arnolfo"],
@@ -287,12 +287,12 @@ T42.escape = Object.assign({}, T42.escape, {
     titolo: "Entrà",
     regione: "Emilia-Romagna",
     sottotitolo: "due notti nella Bassa, tra Modena e Ferrara",
-    intro: "Una trattoria che un tempo era un intero paese in miniatura — drogheria, osteria, balera, bocce, barbiere — oggi ridotta alla sua parte più buona: la tavola. E un palazzo di campagna con le camere che portano i nomi delle città vicine, come a ricordare che da qui si può andare ovunque.",
+    intro: "Una trattoria che un tempo era un intero paese in miniatura - drogheria, osteria, balera, bocce, barbiere - oggi ridotta alla sua parte più buona: la tavola. E un palazzo di campagna con le camere che portano i nomi delle città vicine, come a ricordare che da qui si può andare ovunque.",
     copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_1520_tbokug",
 
     percheCiSiVa: [
-      "Entrà, o meglio Intrà nel dialetto locale, prende il nome dalla terra 'interrata' per bonificare queste zone acquitrinose. Nel 1956, nello stesso casolare che oggi ospita la trattoria, convivevano una drogheria, un'osteria, una balera, il gioco delle bocce e un barbiere — un piccolo centro commerciale ante litteram. Di quegli anni del miracolo economico sono rimasti solo ricordi e qualche oggetto appeso alle pareti: la trattoria, unica sopravvissuta, ha riferimenti catastali che risalgono al 1919, ed è gestita dalla famiglia Previdi dal 1969.",
-      "La base è Cento, in provincia di Ferrara ma a metà strada esatta anche da Bologna — tanto che i suoi portici e il centro storico le sono valsi il soprannome di 'piccola Bologna'. Da qui, Modena e Ferrara sono entrambe raggiungibili in circa mezz'ora, per una gita di un giorno da scegliere secondo l'umore."
+      "Entrà, o meglio Intrà nel dialetto locale, prende il nome dalla terra 'interrata' per bonificare queste zone acquitrinose. Nel 1956, nello stesso casolare che oggi ospita la trattoria, convivevano una drogheria, un'osteria, una balera, il gioco delle bocce e un barbiere - un piccolo centro commerciale ante litteram. Di quegli anni del miracolo economico sono rimasti solo ricordi e qualche oggetto appeso alle pareti: la trattoria, unica sopravvissuta, ha riferimenti catastali che risalgono al 1919, ed è gestita dalla famiglia Previdi dal 1969.",
+      "La base è Cento, in provincia di Ferrara ma a metà strada esatta anche da Bologna - tanto che i suoi portici e il centro storico le sono valsi il soprannome di 'piccola Bologna'. Da qui, Modena e Ferrara sono entrambe raggiungibili in circa mezz'ora, per una gita di un giorno da scegliere secondo l'umore."
     ],
 
     base: [
@@ -300,7 +300,7 @@ T42.escape = Object.assign({}, T42.escape, {
         nome: "Monteborre",
         luogo: "Via Monteborre 8, Cento (FE)",
         dettaglio: "7 CAMERE",
-        testo: "Camere con i nomi delle città vicine — Ferrara, Modena, Bologna, Firenze, Venezia — in un palazzo con camino del 1800, sauna e piscina.",
+        testo: "Camere con i nomi delle città vicine - Ferrara, Modena, Bologna, Firenze, Venezia - in un palazzo con camino del 1800, sauna e piscina.",
         tel: "3401401001",
         mappaIndirizzo: "Via Monteborre 8, Cento, FE",
         sitoWeb: "https://www.monteborre.it/"
@@ -311,10 +311,10 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Arrivo, Cento", giorno: "VEN",
         paragrafi: [
-          "Si arriva nel pomeriggio, con il tempo per una passeggiata nel centro storico di Cento — i portici in stile bolognese, la casa natale di Guercino, il pittore che qui nacque nel 1591 e che oggi è celebrato ogni anno con un carnevale gemellato con quello di Rio de Janeiro.",
+          "Si arriva nel pomeriggio, con il tempo per una passeggiata nel centro storico di Cento - i portici in stile bolognese, la casa natale di Guercino, il pittore che qui nacque nel 1591 e che oggi è celebrato ogni anno con un carnevale gemellato con quello di Rio de Janeiro.",
           "La sera si raggiunge Entrà, a una ventina di minuti d'auto: la trattoria che dal 1919 non ha mai chiuso i battenti, oggi guidata dalla famiglia Previdi."
         ],
-        note: ["Si dorme a Monteborre (prima delle due notti).", "Cena — Trattoria Entrà."],
+        note: ["Si dorme a Monteborre (prima delle due notti).", "Cena - Trattoria Entrà."],
         ristoranti: ["Trattoria Entrà"],
         produttori: []
       },

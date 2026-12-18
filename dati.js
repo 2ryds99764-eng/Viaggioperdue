@@ -105,14 +105,14 @@ const T42 = {
     {
       id: "locande", titolo: "Camera con vista", sottotitolo: "Dove fermarsi per la notte",
       tessera: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5181_pp5vga",
-      intro: "Aprire le persiane su un panorama inaspettato è uno dei piccoli miracoli del viaggio. Abbiamo scelto le dimore dove l’accoglienza incontra la bellezza: alberghi, rifugi e affacci sospesi, pensati per chi vuole fermarsi davvero — non solo per la notte.",
+      intro: "Aprire le persiane su un panorama inaspettato è uno dei piccoli miracoli del viaggio. Abbiamo scelto le dimore dove l’accoglienza incontra la bellezza: alberghi, rifugi e affacci sospesi, pensati per chi vuole fermarsi davvero - non solo per la notte.",
       manifesto: {
         titolo: "Quali sono le dimore che scegliamo",
         sottotitolo: "L’ospitalità come paesaggio",
         paragrafi: [
-          "C’è una differenza sottile, ma determinante, tra un luogo dove dormire e un luogo dove fermarsi. Il primo ti accoglie per la notte; il secondo ti cambia la giornata — e a volte qualcosa di più.",
-          "Le dimore che scegliamo non si misurano in stelle. Si misurano in quello che si vede aprendo le persiane al mattino: un giardino silenzioso, un golfo che cambia colore con la luce, un tetto di tegole che racconta secoli di storia. Si misurano nell’attenzione che qualcuno ripone in ogni dettaglio — non per stupire, ma per farvi stare bene.",
-          "Abbiamo scelto alberghi dove l’ospitalità è autentica, non formale. Rifugi dove il paesaggio entra dentro le stanze. Dimore storiche dove il tempo si è fermato nel modo giusto — non per nostalgia, ma perché certe cose non hanno bisogno di essere cambiate.",
+          "C’è una differenza sottile, ma determinante, tra un luogo dove dormire e un luogo dove fermarsi. Il primo ti accoglie per la notte; il secondo ti cambia la giornata - e a volte qualcosa di più.",
+          "Le dimore che scegliamo non si misurano in stelle. Si misurano in quello che si vede aprendo le persiane al mattino: un giardino silenzioso, un golfo che cambia colore con la luce, un tetto di tegole che racconta secoli di storia. Si misurano nell’attenzione che qualcuno ripone in ogni dettaglio - non per stupire, ma per farvi stare bene.",
+          "Abbiamo scelto alberghi dove l’ospitalità è autentica, non formale. Rifugi dove il paesaggio entra dentro le stanze. Dimore storiche dove il tempo si è fermato nel modo giusto - non per nostalgia, ma perché certe cose non hanno bisogno di essere cambiate.",
           "Sono posti che si raggiungono con intenzione, spesso fuori dai percorsi più battuti. E che si lasciano, di solito, con qualche rimpianto."
         ]
       }
@@ -137,7 +137,7 @@ const T42 = {
     {
       id: "luoghi", titolo: "Racconti di viaggio", sottotitolo: "Luoghi da scoprire, non solo da vedere",
       tessera: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5236_h4rgus",
-      intro: "Certi posti non si visitano: si attraversano, e ci lasciano qualcosa. Un borgo che non è sul GPS, una strada che porta dove non si aspettava, un panorama che toglie le parole. Abbiamo scelto i luoghi che hanno una storia da raccontare — e che cambiano, almeno un po', chi li percorre.",
+      intro: "Certi posti non si visitano: si attraversano, e ci lasciano qualcosa. Un borgo che non è sul GPS, una strada che porta dove non si aspettava, un panorama che toglie le parole. Abbiamo scelto i luoghi che hanno una storia da raccontare - e che cambiano, almeno un po', chi li percorre.",
       manifesto: {
         titolo: "Quali sono i luoghi che scegliamo",
         sottotitolo: "Luoghi da scoprire, non soltanto da vedere",
@@ -152,7 +152,7 @@ const T42 = {
     {
       id: "artigiani", titolo: "Mestieri d'autore", sottotitolo: "La sapienza del fare",
       tessera: "https://res.cloudinary.com/dspgc41gt/image/upload/5_ae6n4v",
-      intro: "L’importanza del dettaglio. C’è un sapere che non si trova sui motori di ricerca. Si trova in una bottega, al mercato del pesce al mattino presto, in un campo coltivato con la saggezza di un tempo. Nelle mani di chi ha imparato guardando e poi ha fatto proprio. Abbiamo scelto i mestieri dove l’identità di chi fa è inseparabile da ciò che produce — persone da incontrare, non solo prodotti da acquistare.",
+      intro: "L’importanza del dettaglio. C’è un sapere che non si trova sui motori di ricerca. Si trova in una bottega, al mercato del pesce al mattino presto, in un campo coltivato con la saggezza di un tempo. Nelle mani di chi ha imparato guardando e poi ha fatto proprio. Abbiamo scelto i mestieri dove l’identità di chi fa è inseparabile da ciò che produce - persone da incontrare, non solo prodotti da acquistare.",
       manifesto: {
         titolo: "Quali sono i mestieri che raccontiamo",
         sottotitolo: "La sapienza del fare",
@@ -167,7 +167,7 @@ const T42 = {
     {
       id: "vignaioli", titolo: "Vignaioli", sottotitolo: "Il vino come memoria di un territorio",
       tessera: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_7370_c878u6",
-      intro: "Il vino racconta ciò che la terra ricorda. Un vitigno antico, un suolo che nessun altro ha, un clima che non si ripete: ogni bottiglia è la memoria di un luogo preciso e di chi ha scelto di custodirlo. Abbiamo scelto i vignaioli che fanno vino con intenzione — controcorrente, spesso in solitudine — perché certe radici, letterali e culturali, meritano di sopravvivere.",
+      intro: "Il vino racconta ciò che la terra ricorda. Un vitigno antico, un suolo che nessun altro ha, un clima che non si ripete: ogni bottiglia è la memoria di un luogo preciso e di chi ha scelto di custodirlo. Abbiamo scelto i vignaioli che fanno vino con intenzione - controcorrente, spesso in solitudine - perché certe radici, letterali e culturali, meritano di sopravvivere.",
       manifesto: {
         titolo: "Chi sono i vignaioli che scegliamo",
         sottotitolo: "Il vino come memoria di un territorio",
@@ -235,7 +235,7 @@ const T42 = {
         titolo: "Poliform Cafè",
         luogo: "Piazza della Scala 5 · Milano",
         sommario: "Nel cuore di Milano, una cucina diretta e luminosa: l’ingrediente protagonista, il pranzo come arte della leggerezza.",
-        testo: "In Piazza della Scala, il Poliform Cafè porta in tavola la cucina di Mario Iannone — formazione napoletana, l’Accademia di Niko Romito e otto anni accanto a Michele a Rovello — e la pasticceria di Piera Gandolfo. Una cucina comprensibile e leggera, dove l’ingrediente è il vero protagonista e ogni gesto custodisce la stessa cura.",
+        testo: "In Piazza della Scala, il Poliform Cafè porta in tavola la cucina di Mario Iannone - formazione napoletana, l’Accademia di Niko Romito e otto anni accanto a Michele a Rovello - e la pasticceria di Piera Gandolfo. Una cucina comprensibile e leggera, dove l’ingrediente è il vero protagonista e ogni gesto custodisce la stessa cura.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_1620_amjout",
         telefono: "+39 331 1958361",
         email: "",
@@ -249,7 +249,7 @@ const T42 = {
         titolo: "Trattoria Campanini",
         luogo: "Madonna dei Prati · Busseto (PR)",
         sommario: "Da oltre un secolo, di fronte al santuario, la memoria corale della Bassa: torta fritta e culatello.",
-        testo: "Imboccata la strada per Madonna dei Prati cambia il mondo: campi curati, case coloniche, lunghi filari, silenzio. Di fronte al santuario dove un giovane Verdi suonava l’organo, da oltre cent’anni sta la trattoria della famiglia Campanini. I salumi sono il cuore della casa — culatelli grandi e marezzati, stagionati fino a 32 e 42 mesi — e il lunedì sera resta la tradizione della torta fritta.",
+        testo: "Imboccata la strada per Madonna dei Prati cambia il mondo: campi curati, case coloniche, lunghi filari, silenzio. Di fronte al santuario dove un giovane Verdi suonava l’organo, da oltre cent’anni sta la trattoria della famiglia Campanini. I salumi sono il cuore della casa - culatelli grandi e marezzati, stagionati fino a 32 e 42 mesi - e il lunedì sera resta la tradizione della torta fritta.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_4381_u74xvg",
         telefono: "+390524925 69",
         email: "campanini@culatelloandwine.com",
@@ -265,7 +265,7 @@ const T42 = {
         ]
       },
       {
-        titolo: "Stadera — Gastronomia Contemporanea",
+        titolo: "Stadera - Gastronomia Contemporanea",
         luogo: "Largo della Crocetta 1 · Milano",
         sommario: "Sembra una gastronomia di quartiere. È, invece, grande cucina.",
         testo: "Un’occhiata distratta potrebbe ingannare. Ma se cedete alla curiosità di soffermarvi, scoprirete un locale dove si servono piatti di grande cucina. Aldo Ritrovato e Laura hanno realizzato il sogno che a lungo custodivano in un cassetto.",
@@ -498,7 +498,7 @@ const T42 = {
       {
         titolo: "Viadamez",
         luogo: "Strada S. Giovanni 4 · Poschiavo · Valposchiavo",
-        sommario: "Due amiche, due mestieri, una via di mezzo — nel cuore della Valposchiavo.",
+        sommario: "Due amiche, due mestieri, una via di mezzo - nel cuore della Valposchiavo.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/1_vmrtqa",
         storia: "viadamez",
         galleria: ["https://res.cloudinary.com/dspgc41gt/image/upload/5_ae6n4v","https://res.cloudinary.com/dspgc41gt/image/upload/3_qdr7qw","https://res.cloudinary.com/dspgc41gt/image/upload/2_omkqpg"],
@@ -548,7 +548,7 @@ const T42 = {
         lat: 40.7333, lng: 13.9564
       },
       {
-        titolo: "Apicoltura 'E Maist — Franco Conte",
+        titolo: "Apicoltura 'E Maist - Franco Conte",
         luogo: "Via Cirillo 22 · Barano d'Ischia (NA)",
         sommario: "Miele di macchia mediterranea raccolto seguendo le fioriture del suolo vulcanico, primo posto nazionale alle Tre Gocce d'Oro 2024.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5139_f1b9og",
@@ -565,7 +565,7 @@ const T42 = {
         titolo: "Maria Pia Castelli",
         luogo: "Monte Urano (FM) · Marche",
         sommario: "Il vino delle mani sapienti: una famiglia, una terra fra le colline picene e il mare, e vini che raccontano la verità del suolo.",
-        testo: "Dove le colline del Piceno si piegano dolci verso il mare, Erasmo Castelli piantò nel 1999 non solo viti, ma un’eredità — quella che porta il nome di sua figlia, Maria Pia. Oggi Maria Pia ed Enrico custodiscono quel sogno fra tradizione e innovazione, e firmano vini riconosciuti come una delle voci più sincere del Piceno. Tra questi, Stella Flora: poche, preziose bottiglie nate per amore.",
+        testo: "Dove le colline del Piceno si piegano dolci verso il mare, Erasmo Castelli piantò nel 1999 non solo viti, ma un’eredità - quella che porta il nome di sua figlia, Maria Pia. Oggi Maria Pia ed Enrico custodiscono quel sogno fra tradizione e innovazione, e firmano vini riconosciuti come una delle voci più sincere del Piceno. Tra questi, Stella Flora: poche, preziose bottiglie nate per amore.",
         immagine: "assets/castelli-copertina.jpg",
         telefono: "+39 0734 841774",
         email: "info@mariapiacastelli.it",
@@ -596,7 +596,7 @@ const T42 = {
         titolo: "Comm. G. B. Burlotto",
         luogo: "Verduno (CN) · Langhe",
         sommario: "Le mani di Verduno: cinque generazioni nel cuore del Barolo, e una cocciutaggine che ha salvato un’uva, il Pelaverga.",
-        testo: "A Verduno, comune storico del Barolo, la famiglia Burlotto coltiva da centosettant’anni la stessa idea di vino: sobrio, fedele alla terra e ai vitigni che lo generano. Dal 1850 di Giovan Battista fino a Marina, Giuseppe e ai figli Fabio e Cristina, è la storia di cinque generazioni — e di chi, con ostinazione, ha salvato dall’oblio il Verduno Pelaverga, luminoso e leggero. Le mani sono cambiate. Lo sguardo, no.",
+        testo: "A Verduno, comune storico del Barolo, la famiglia Burlotto coltiva da centosettant’anni la stessa idea di vino: sobrio, fedele alla terra e ai vitigni che lo generano. Dal 1850 di Giovan Battista fino a Marina, Giuseppe e ai figli Fabio e Cristina, è la storia di cinque generazioni - e di chi, con ostinazione, ha salvato dall’oblio il Verduno Pelaverga, luminoso e leggero. Le mani sono cambiate. Lo sguardo, no.",
         immagine: "assets/burlotto-copertina.jpg",
         telefono: "+39 0172 470122",
         email: "burlotto@burlotto.com",
@@ -611,7 +611,7 @@ const T42 = {
         titolo: "Tenute Dettori",
         luogo: "Sennori (SS) · Romangia, Sardegna",
         sommario: "Vignaioli e artigiani del vino e della terra. Solo uva, fermentata nel cemento e lasciata decantare: ogni bottiglia è diversa, ogni bottiglia è numerata.",
-        testo: "A Sennori, in Romangia, i Dettori fanno il vino come un atto di fedeltà alla loro terra. Nelle vasche di cemento, senza piede di partenza, l’uva diventa vino senza che vi si aggiunga nient’altro — non filtrato, non chiarificato, stabilizzato per sola decantazione, affinato dai dieci ai sessanta mesi. Biodinamica certificata dal 2003, quando erano l’unica cantina sarda a Critical Wine, su invito di Luigi Veronelli. La loro idea sta in una frase: «sono ciò che sono, e non ciò che vuoi che siano».",
+        testo: "A Sennori, in Romangia, i Dettori fanno il vino come un atto di fedeltà alla loro terra. Nelle vasche di cemento, senza piede di partenza, l’uva diventa vino senza che vi si aggiunga nient’altro - non filtrato, non chiarificato, stabilizzato per sola decantazione, affinato dai dieci ai sessanta mesi. Biodinamica certificata dal 2003, quando erano l’unica cantina sarda a Critical Wine, su invito di Luigi Veronelli. La loro idea sta in una frase: «sono ciò che sono, e non ciò che vuoi che siano».",
         immagine: "assets/dettori-copertina.jpg",
         telefono: "+39 079 515511",
         email: "",
@@ -625,8 +625,8 @@ const T42 = {
       {
         titolo: "Azienda Agricola Zidarich",
         luogo: "Prepotto (TS) · Carso triestino",
-        sommario: "Pietra e radici: sul Carso, dove la terra è poca e rossa, una cantina scavata nella roccia e i vini autoctoni di una volta — Vitovska, Terrano, Malvasia.",
-        testo: "A Prepotto, nel cuore del Carso triestino, Benjamin Zidarich coltiva dal 1988 un’idea ostinata: che da quella pietra inospitale si possa ancora tirare fuori il verde. La cantina, inaugurata nel 2009, è scolpita nella roccia — venti metri di profondità, una piccola cattedrale dove il vino dorme al fresco. Nelle botti maturano i vini di una volta: la Vitovska soprattutto, e poi Malvasia, Prulke, Terrano. «Vita e lavoro, qui, sono la stessa cosa».",
+        sommario: "Pietra e radici: sul Carso, dove la terra è poca e rossa, una cantina scavata nella roccia e i vini autoctoni di una volta - Vitovska, Terrano, Malvasia.",
+        testo: "A Prepotto, nel cuore del Carso triestino, Benjamin Zidarich coltiva dal 1988 un’idea ostinata: che da quella pietra inospitale si possa ancora tirare fuori il verde. La cantina, inaugurata nel 2009, è scolpita nella roccia - venti metri di profondità, una piccola cattedrale dove il vino dorme al fresco. Nelle botti maturano i vini di una volta: la Vitovska soprattutto, e poi Malvasia, Prulke, Terrano. «Vita e lavoro, qui, sono la stessa cosa».",
         immagine: "assets/zidarich-copertina.jpg",
         telefono: "+39 040 201223",
         email: "info@zidarich.it",
@@ -641,7 +641,7 @@ const T42 = {
         titolo: "Marco De Bartoli",
         luogo: "Contrada Samperi · Marsala (TP), Sicilia",
         sommario: "Il custode del Marsala vero e del passito di Pantelleria: due isole, il Grillo e lo Zibibbo, una sola idea di vino come verità del territorio.",
-        testo: "Nel baglio di famiglia in contrada Samperi, a Marsala, Marco De Bartoli ha ridato dignità a un vino che il mercato aveva svilito, riportandolo alle sue radici: il Vecchio Samperi, non fortificato, affinato col metodo perpetuo dal Grillo di Sicilia. Di là dal mare, a Pantelleria, la seconda anima — il Bukkuram, passito di Zibibbo del cru pantesco. Oggi la sua opera continua con i figli Renato, Sebastiano e Giuseppina, fedeli alla stessa intransigenza.",
+        testo: "Nel baglio di famiglia in contrada Samperi, a Marsala, Marco De Bartoli ha ridato dignità a un vino che il mercato aveva svilito, riportandolo alle sue radici: il Vecchio Samperi, non fortificato, affinato col metodo perpetuo dal Grillo di Sicilia. Di là dal mare, a Pantelleria, la seconda anima - il Bukkuram, passito di Zibibbo del cru pantesco. Oggi la sua opera continua con i figli Renato, Sebastiano e Giuseppina, fedeli alla stessa intransigenza.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_2942_hjprfj",
         telefono: "+39 0923 962093",
         email: "info@marcodebartoli.com",
@@ -655,7 +655,7 @@ const T42 = {
         titolo: "Damijan Podversič",
         luogo: "Gorizia (GO) · Collio",
         sommario: "Sul confine, la ponca e il tempo: macerazioni lunghe e attese pazienti per vini che sono lo specchio della vigna.",
-        testo: "A Gorizia, sul confine, Damijan Podversič fa vino ascoltando la natura — i suoi colori, i profumi, i cicli. Tutto comincia dalla ponca, la terra di marna e arenaria che dona mineralità, e dai vitigni del territorio: Ribolla Gialla, Malvasia, Friulano. In cantina comanda il tempo: la macerazione che firma il vino, poi tre anni nel legno e uno in bottiglia. «Mi sento fortunato: ho raggiunto i sogni di quando ero bambino».",
+        testo: "A Gorizia, sul confine, Damijan Podversič fa vino ascoltando la natura - i suoi colori, i profumi, i cicli. Tutto comincia dalla ponca, la terra di marna e arenaria che dona mineralità, e dai vitigni del territorio: Ribolla Gialla, Malvasia, Friulano. In cantina comanda il tempo: la macerazione che firma il vino, poi tre anni nel legno e uno in bottiglia. «Mi sento fortunato: ho raggiunto i sogni di quando ero bambino».",
         immagine: "assets/damijan-copertina.jpg",
         telefono: "+39 0481 78217",
         email: "",
@@ -670,7 +670,7 @@ const T42 = {
         titolo: "Luigi Tecce",
         luogo: "Paternopoli (AV) · Irpinia",
         sommario: "Un poeta del vino in Irpinia: piante secolari a raggiera, niente chimica, e Taurasi di grande energia dai nomi letterari.",
-        testo: "A Paternopoli, nel cuore della DOCG Taurasi, Luigi Tecce — quarta generazione di viticoltori — ha preso le redini nel 1997, scegliendo la via più difficile: niente chimica né macchine, ma la sensibilità dei nonni. Cinque ettari esposti a sud, fra i 500 e i 600 metri, con un nucleo di piante secolari allevate a raggiera avellinese. Controcorrente per natura, mette la sua anima letteraria nei vini: il T’Aglianico Satyricon, i Taurasi Poliphemo e Puro Sangue.",
+        testo: "A Paternopoli, nel cuore della DOCG Taurasi, Luigi Tecce - quarta generazione di viticoltori - ha preso le redini nel 1997, scegliendo la via più difficile: niente chimica né macchine, ma la sensibilità dei nonni. Cinque ettari esposti a sud, fra i 500 e i 600 metri, con un nucleo di piante secolari allevate a raggiera avellinese. Controcorrente per natura, mette la sua anima letteraria nei vini: il T’Aglianico Satyricon, i Taurasi Poliphemo e Puro Sangue.",
         immagine: "assets/tecce-copertina.jpg",
         telefono: "+39 0827 71375",
         email: "",
@@ -685,7 +685,7 @@ const T42 = {
         titolo: "Pietre Levate",
         luogo: "Ottati (SA) · Cilento, Monti Alburni",
         sommario: "Nel cuore del Cilento, un vino nato per amore: 528 bottiglie di Aglianico, vinificate in anfora di terracotta. Per pochi, per scelta.",
-        testo: "Ad Ottati, nella Valle del Fasanella alle pendici dei Monti Alburni — cuore del Parco Nazionale del Cilento, patrimonio Unesco — nasce il Pietre Levate: un omaggio alla generazione che ha preceduto e una testimonianza di resistenza allo spopolamento della terra. Circa mille piante di Aglianico, vinificate in anfora di terracotta, per sole 528 bottiglie numerate ogni anno. Certificazione biologica dal 2021. Un vino che, per scelta, non cerca i numeri.",
+        testo: "Ad Ottati, nella Valle del Fasanella alle pendici dei Monti Alburni - cuore del Parco Nazionale del Cilento, patrimonio Unesco - nasce il Pietre Levate: un omaggio alla generazione che ha preceduto e una testimonianza di resistenza allo spopolamento della terra. Circa mille piante di Aglianico, vinificate in anfora di terracotta, per sole 528 bottiglie numerate ogni anno. Certificazione biologica dal 2021. Un vino che, per scelta, non cerca i numeri.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/PietreLevate_copertina_mubzk6",
         telefono: "+39 380 2835759",
         email: "info@pietrelevate.it",
@@ -699,7 +699,7 @@ const T42 = {
         titolo: "Federico Graziani",
         luogo: "Contrada Feudo di Mezzo, Passopisciaro · Castiglione di Sicilia (CT)",
         sommario: "Da miglior sommelier d'Italia a vignaiolo per caso: un vigneto centenario salvato da un espianto, davanti a una granita.",
-        testo: "Miglior Sommelier d'Italia nel 1998, a soli ventitré anni, Federico Graziani ha lavorato al fianco di alcuni dei più grandi chef italiani prima di innamorarsi, quasi per caso, dell'Etna. Nel 2008, in Contrada Feudo di Mezzo, salvò da un espianto imminente mezzo ettaro di viti centenarie — oggi ne coltiva sette, tutte ad alberello, per quattro etichette che portano nomi come Profumo di Vulcano e Mareneve, un ossimoro fra il fuoco del vulcano e la neve che lo ricopre d'inverno.",
+        testo: "Miglior Sommelier d'Italia nel 1998, a soli ventitré anni, Federico Graziani ha lavorato al fianco di alcuni dei più grandi chef italiani prima di innamorarsi, quasi per caso, dell'Etna. Nel 2008, in Contrada Feudo di Mezzo, salvò da un espianto imminente mezzo ettaro di viti centenarie - oggi ne coltiva sette, tutte ad alberello, per quattro etichette che portano nomi come Profumo di Vulcano e Mareneve, un ossimoro fra il fuoco del vulcano e la neve che lo ricopre d'inverno.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_2579_sxm20j",
         telefono: "",
         email: "",
@@ -732,7 +732,7 @@ const T42 = {
         titolo: "Grand Hôtel des Trois Couronnes",
         luogo: "Rue d'Italie 49 · Vevey (VD)",
         sommario: "Nel 1878 Henry James vi ambientò 'Daisy Miller', nominandolo per nome nella novella; quasi un secolo dopo, il film omonimo fu girato nello stesso hotel.",
-        testo: "Costruito nel 1842 sulle rovine di un castello trecentesco, il Trois Couronnes ha ospitato zar e compositori. Charles Gounod vi compose parte del suo Faust, nella Vevey che sarebbe poi diventata la casa di Chaplin — ma è a Henry James che l'hotel deve la sua pagina più celebre.",
+        testo: "Costruito nel 1842 sulle rovine di un castello trecentesco, il Trois Couronnes ha ospitato zar e compositori. Charles Gounod vi compose parte del suo Faust, nella Vevey che sarebbe poi diventata la casa di Chaplin - ma è a Henry James che l'hotel deve la sua pagina più celebre.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/Vevey_-_Hôtel_des_Trois_Couronnes_vu_du_Léman_-_2022-09-12_-_02_az80p7",
         telefono: "+41 21 923 32 00",
         email: "info@hoteltroiscouronnes.ch",
@@ -764,7 +764,7 @@ const T42 = {
         titolo: "Bürgenstock Resort Lake Lucerne",
         luogo: "Bürgenstock Resort · Obbürgen (NW)",
         sommario: "Nel 1964 Sean Connery e la troupe di 'Goldfinger' vissero qui per un mese: la piscina del resort divenne la scena d'apertura del film tratto dal romanzo di Ian Fleming.",
-        testo: "Aperto nel 1873 come Hotel Kurhaus, il Bürgenstock è tra i resort più antichi al mondo. Cinque film di James Bond vi furono girati nel corso dei decenni, e nella sua piccola cappella si sposò Audrey Hepburn — un covo di spia immaginaria diventato rifugio di stelle vere.",
+        testo: "Aperto nel 1873 come Hotel Kurhaus, il Bürgenstock è tra i resort più antichi al mondo. Cinque film di James Bond vi furono girati nel corso dei decenni, e nella sua piccola cappella si sposò Audrey Hepburn - un covo di spia immaginaria diventato rifugio di stelle vere.",
         immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/Buergenstock-Hotel_Palace-01ASD_pcd0oi",
         telefono: "+41 41 612 60 00",
         email: "information@burgenstockresort.com",

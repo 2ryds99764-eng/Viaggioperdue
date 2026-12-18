@@ -5700,7 +5700,7 @@ var GUIDA=[
     "mappa": "Località Capo Falcone, Stintino, SS"
   },
   {
-    "nome": "Origini — Da Peppina di Renato",
+    "nome": "Origini - Da Peppina di Renato",
     "indirizzo": "Via Montecorvo 114",
     "citta": "Forio",
     "provincia": "NA",
@@ -6874,7 +6874,7 @@ var GUIDA=[
     "tel": "+41 21 634 05 05",
     "telefono": "+41 21 634 05 05",
     "web": "https://www.restaurantcrissier.com/",
-    "note": "Fondato nel 1955, quattro chef consecutivi con tre Stelle Michelin — Frédy Girardet, Philippe Rochat, Benoît Violier, oggi Franck Giovannini — un museo interno ne ripercorre la storia 💎 👑",
+    "note": "Fondato nel 1955, quattro chef consecutivi con tre Stelle Michelin - Frédy Girardet, Philippe Rochat, Benoît Violier, oggi Franck Giovannini - un museo interno ne ripercorre la storia 💎 👑",
     "mappa": "Rue d'Yverdon 1, Crissier, VD"
   },
   {
@@ -7382,7 +7382,7 @@ var GUIDA=[
     "mappa": "8 Quai du Louvre, Paris, F"
   },
   {
-    "nome": "Trattoria al Cacciatore — La Subida",
+    "nome": "Trattoria al Cacciatore - La Subida",
     "indirizzo": "Via Subida 52",
     "citta": "Cormons",
     "provincia": "GO",
@@ -7396,7 +7396,7 @@ var GUIDA=[
     "mappa": "Via Subida 52, Cormons, GO"
   },
   {
-    "nome": "Osteria La Preda — La Subida",
+    "nome": "Osteria La Preda - La Subida",
     "indirizzo": "Via Subida 52",
     "citta": "Cormons",
     "provincia": "GO",
