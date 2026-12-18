@@ -3,7 +3,8 @@
 // escape, guida, hotel, itinerari, escape-elenco, mappa, home e pagine fisse),
 // più la home con la data del browser fissata a metà luglio, per vedere anche
 // il banner estivo (visibile solo da giugno a settembre), e la home come prima
-// visita (contesto nuovo, overlay di benvenuto attivo: deve comparire).
+// visita (contesto nuovo, «Rifiuta tutto» sul banner dei cookie, poi l'overlay di
+// benvenuto deve comparire).
 // Profilo telefono (412×823, dpr 1,75), Accept delle immagini senza image/jxl,
 // ogni pagina scorsa fino in fondo. Controlla: testo reso (innerText), title,
 // meta description, meta og:* e twitter:*, attributi alt, aria-label e title,
@@ -60,7 +61,14 @@ async function visita(browser, voce) {
   try {
     await pagina.goto(BASE + "/" + percorso, { waitUntil: "load", timeout: 60000 });
     await pagina.waitForFunction(() => document.body && document.body.classList.contains("pronto"), null, { timeout: 20000 }).catch(() => {});
-    const overlay = voce === PRIMA_VISITA ? await pagina.waitForSelector("#benvenuto-overlay", { state: "visible", timeout: 10000 }).then(() => true).catch(() => false) : null;
+    /* prima visita: l'overlay compare solo dopo la scelta sul banner dei cookie;
+       si sceglie «Rifiuta tutto» (se il banner c'è) e si aspetta l'overlay */
+    let overlay = null;
+    if (voce === PRIMA_VISITA) {
+      const banner = await pagina.waitForSelector("#iubenda-cs-banner.iubenda-cs-visible", { timeout: 15000 }).then(() => true).catch(() => false);
+      if (banner) await pagina.click("#iubenda-cs-banner .iubenda-cs-reject-btn").catch(() => {});
+      overlay = await pagina.waitForSelector("#benvenuto-overlay .conc-modale", { state: "visible", timeout: 10000 }).then(() => true).catch(() => false);
+    }
     for (let i = 0; i < 80; i++) {
       const fine = await pagina.evaluate(() => { window.scrollBy(0, Math.round(innerHeight * 0.8)); return innerHeight + scrollY >= document.documentElement.scrollHeight - 2; });
       await pagina.waitForTimeout(120);

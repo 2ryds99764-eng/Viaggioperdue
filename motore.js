@@ -2199,6 +2199,56 @@ function costruisciHotel() {
 }
 
 /* ----------- CONCIERGE (assistente flottante, presente su tutte le pagine) ----------- */
+/* BANNER DEI COOKIE: chiama fatto() quando il banner di iubenda non è (più)
+   aperto. Il banner (#iubenda-cs-banner, figlio di body, classe
+   iubenda-cs-visible quando è aperto) viene rimosso dal DOM dopo «Rifiuta» o
+   «Accetta». Misure di dicembre 2026 sulla home (4G lento, CPU×4): compare circa
+   1,5 s dopo la costruzione della pagina; se non è comparso entro
+   ATTESA_MAX_BANNER si va avanti. Subito, come prima, se la scelta sui cookie è
+   già stata fatta (cookie _iub_cs-…) o se gli script di iubenda non sono stati
+   caricati (bloccati: mancano __gpp e _iub.autoblockingVersion). */
+const ATTESA_MAX_BANNER = 4000;
+function bannerCookieAperto() {
+  const ban = document.getElementById("iubenda-cs-banner");
+  if (!ban || !ban.classList.contains("iubenda-cs-visible")) return false;
+  /* niente controllo sull'opacità: il banner riceve la classe con opacità 0 e
+     poi sfuma fino a 1 senza altre modifiche al DOM */
+  const cs = getComputedStyle(ban);
+  if (cs.display === "none" || cs.visibility === "hidden") return false;
+  const scatola = ban.querySelector(".iubenda-cs-container") || ban;
+  return scatola.getBoundingClientRect().height > 0;
+}
+function dopoBannerCookie(fatto) {
+  const iub = window._iub || {};
+  const iubendaCaricato = typeof window.__gpp === "function" || iub.autoblockingVersion != null;
+  const sceltaFatta = /(?:^|;\s*)_iub_cs-\d+=/.test(document.cookie);
+  if (!iubendaCaricato || sceltaFatta) { fatto(); return; }
+  let finito = false, visto = false, timer = null, osservaBanner = null;
+  function fine() {
+    if (finito) return;
+    finito = true;
+    clearTimeout(timer);
+    osservaBody.disconnect();
+    if (osservaBanner) osservaBanner.disconnect();
+    fatto();
+  }
+  function controlla() {
+    const ban = document.getElementById("iubenda-cs-banner");
+    /* il banner cambia stato con classe o stile: lo si osserva direttamente */
+    if (ban && !osservaBanner) {
+      osservaBanner = new MutationObserver(controlla);
+      osservaBanner.observe(ban, { attributes: true, attributeFilter: ["class", "style"] });
+    }
+    if (bannerCookieAperto()) { visto = true; clearTimeout(timer); return; }
+    if (visto) fine(); /* era aperto e ora non lo è più (rimosso o nascosto) */
+  }
+  /* il banner viene aggiunto e poi rimosso come figlio diretto di body */
+  const osservaBody = new MutationObserver(controlla);
+  osservaBody.observe(document.body, { childList: true });
+  timer = setTimeout(function () { if (!visto) fine(); }, ATTESA_MAX_BANNER);
+  controlla();
+}
+
 function costruisciConcierge() {
   function elencoSimboliAlbergo() {
     const trovati = new Set();
@@ -2242,8 +2292,9 @@ function costruisciConcierge() {
     '</div>';
   document.body.appendChild(host);
 
-  /* overlay di benvenuto, solo al primissimo accesso */
-  if (!localStorage.getItem("vpd-benvenuto-visto")) {
+  /* overlay di benvenuto, solo al primissimo accesso; compare dopo che il
+     banner dei cookie di iubenda è stato chiuso (sui telefoni i due si coprono) */
+  if (!localStorage.getItem("vpd-benvenuto-visto")) dopoBannerCookie(function () {
     const benvenuto = document.createElement("div");
     benvenuto.innerHTML =
       '<div id="benvenuto-overlay" class="conc-overlay" data-lenis-prevent>' +
@@ -2272,7 +2323,7 @@ function costruisciConcierge() {
       chiudiBenvenuto();
       apri();
     });
-  }
+  });
 
   const bottone = document.getElementById("conc-bottone");
   const overlay = document.getElementById("conc-overlay");
