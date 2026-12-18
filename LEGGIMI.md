@@ -224,3 +224,6 @@ di 75 secondi è misurata solo con la rete di questo computer.
 
 `node .github/scripts/test-trattini.mjs` apre le stesse pagine (più la home con la data fissata a luglio, per il banner estivo, e la home come prima visita, con l'overlay di benvenuto) e cerca trattini lunghi nel testo reso, nei titoli, nelle meta, negli alt e nel JSON-LD; esce con errore e mostra pagina e frase se ne trova.
 Si lancia a mano prima di una pubblicazione (circa 65 secondi).
+
+`node .github/scripts/test-benvenuto.mjs` verifica l'overlay di benvenuto insieme al banner dei cookie: con il banner aperto l'overlay non compare; dopo «Rifiuta tutto» e dopo «Accetta tutto» compare e non copre i pulsanti; il visitatore di ritorno non lo vede; con iubenda bloccato compare subito.
+Si lancia a mano prima di una pubblicazione che tocca motore.js o l'overlay, con l'opzione --base per una copia locale; sul pubblicato clicca «Rifiuta tutto» e «Accetta tutto» e può quindi generare record nel registro dei consensi di iubenda: per le prove preferire --base (anche in locale il banner viene da iubenda, quindi i record non sono esclusi del tutto).
