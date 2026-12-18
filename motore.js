@@ -2251,7 +2251,7 @@ function costruisciConcierge() {
           '<button id="benvenuto-chiudi" class="conc-chiudi" type="button" aria-label="Chiudi">×</button>' +
           '<div class="conc-corpo">' +
             '<p class="conc-titolo">Benvenuto su Viaggioperdue</p>' +
-            '<p>Puoi sfogliare liberamente, oppure lasciarti guidare dal Concierge - bastano trenta secondi.</p>' +
+            '<p>Puoi sfogliare liberamente, oppure lasciarti guidare dal Concierge. Bastano trenta secondi.</p>' +
             '<div class="conc-azioni-step">' +
               '<button class="conc-rifai" id="benvenuto-esplora" type="button">Esplora da solo</button>' +
               '<button class="conc-avanti" id="benvenuto-apri" type="button">Apri il Concierge →</button>' +
