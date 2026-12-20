@@ -150,7 +150,7 @@ T42.escape = Object.assign({}, T42.escape, {
 
     percheCiSiVa: [
       "Alghero è la Barceloneta di Sardegna: conquistata dalla Corona d'Aragona nel Trecento, ha conservato fino a oggi il dialetto catalano, l'architettura gotico-catalana e un centro storico chiuso da mura e bastioni che guardano il mare. Le vie del centro portano ancora i nomi in doppia lingua, e la sera i bastioni diventano la passeggiata di tutta la città.",
-      "Ma Alghero non è solo storia: è anche la Riviera del Corallo, novanta chilometri di costa che hanno reso questa città un centro internazionale della lavorazione dell'oro rosso, e la porta d'accesso a uno dei promontori più spettacolari del Mediterraneo, Capo Caccia."
+      "Ma Alghero è anche la Riviera del Corallo: novanta chilometri di costa che hanno reso questa città un centro internazionale della lavorazione dell'oro rosso. Ed è la porta d'accesso a uno dei promontori più spettacolari del Mediterraneo, Capo Caccia."
     ],
 
     base: [

@@ -107,7 +107,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno settimo",
         titolo: "Il congedo, fra vigne e limoni",
         paragrafi: [
-          "L'ultima mattina si può dedicare a Positano stessa (la Chiesa di Santa Maria Assunta con la sua cupola maiolicata, un'ultima passeggiata fino alla Marina Grande) prima di imboccare la strada di rientro verso Salerno, che tocca ancora una volta l'entroterra di Tramonti: un'ultima sosta fra i vigneti, magari in una delle cantine storiche della zona, per portarsi a casa una bottiglia di Costa d'Amalfi prima di lasciare la costiera."
+          "L'ultima mattina si può dedicare a Positano stessa (la Chiesa di Santa Maria Assunta con la sua cupola maiolicata, una passeggiata fino alla Marina Grande) prima di imboccare la strada di rientro verso Salerno, che tocca ancora una volta l'entroterra di Tramonti: una sosta fra i vigneti, magari in una delle cantine storiche della zona, per portarsi a casa una bottiglia di Costa d'Amalfi."
         ],
         note: ["Congedo: da Positano, collegamenti via mare per Salerno, Sorrento e Napoli; l'aeroporto di Napoli Capodichino è a circa un'ora e mezza."],
         ristoranti: []
@@ -555,7 +555,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno nono",
         titolo: "Erbalunga e il congedo dal Capo Corso",
         paragrafi: [
-          "Ultima giornata libera, da dedicare a un'ultima uscita breve: Erbalunga, venti minuti da Bastia, porticciolo variopinto sorvegliato da una torre genovese del Cinquecento, amato da generazioni di pittori per la luce del tardo pomeriggio. Oppure, per chi preferisce restare in città, un'ultima passeggiata fra il mercato di Terra Vecchia e i canistrelli appena sfornati di rue Napoléon."
+          "Ultima giornata libera, da dedicare a un'uscita breve: Erbalunga, venti minuti da Bastia, porticciolo variopinto sorvegliato da una torre genovese del Cinquecento, amato da generazioni di pittori per la luce del tardo pomeriggio. Oppure, per chi preferisce restare in città, una passeggiata fra il mercato di Terra Vecchia e i canistrelli appena sfornati di rue Napoléon."
         ],
         note: ["Si dorme per l'ultima volta a Bastia."],
         ristoranti: [],
@@ -851,7 +851,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     },
 
     apertura: [
-      "C'è un modo di vedere la Val di Noto che quasi nessuno prova: non dalle piazze barocche verso il mare, ma dal mare verso le piazze barocche. Questo itinerario ribalta la prospettiva più consueta: invece di dormire nelle città di pietra e toccare la costa di passaggio, si dorme sulla costa (quattro basi, tutte dimore storiche o boutique hotel autentici, mai un resort) e si sale in collina solo per il tempo di una visita.",
+      "C'è un modo di vedere la Val di Noto che quasi nessuno prova: non dalle piazze barocche verso il mare, ma dal mare verso le piazze barocche. Questo itinerario ribalta la prospettiva più consueta: invece di dormire nelle città di pietra e toccare la costa di passaggio, si dorme sulla costa (quattro basi, tutte dimore storiche o boutique hotel, mai un resort) e si sale in collina solo per il tempo di una visita.",
       "Si comincia a Marina di Ragusa, spiaggia Bandiera Blu a un passo da Ragusa Ibla. Si scende a Portopalo di Capo Passero, la punta più a sud della Sicilia, base naturale per Vendicari e Marzamemi. Si risale fino al Plemmirio, l'area marina protetta alle porte di Siracusa. Si chiude a Ortigia, un'ultima notte nel cuore della città vecchia.",
       "Otto giorni, sette notti. Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene - dimore che non assomigliano a nessun villaggio turistico, ristoranti dove il pesce arriva la mattina stessa. Il resto appartiene a chi viaggia."
     ],
@@ -1219,7 +1219,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
 
     apertura: [
       "Palermo non si lascia raccontare da un solo punto di vista. C'è la città elegante del Liberty e dei grand hotel, quella che guarda l'Europa da Via Roma e dal Teatro Massimo; e c'è la città araba, quella dei mercati che gridano ancora come mille anni fa, dove il Mediterraneo si sente più che altrove. Questo itinerario le tiene insieme, cambiando base a metà percorso invece di sceglierne una sola.",
-      "Si comincia al Grand Hotel et Des Palmes, palazzo del 1874 sulla centralissima Via Roma, per due giorni dedicati al cuore monumentale della città - il Teatro Massimo, la Cappella Palatina, la Cattedrale. Si continua a Palazzo Brunaccini, alle spalle del mercato di Ballarò, per la Palermo più autentica e meno filtrata. Nel mezzo, una giornata a Monreale, dove i mosaici bizantini più estesi del mondo raccontano l'incontro fra le tre culture che hanno fatto la Sicilia.",
+      "Si comincia al Grand Hotel et Des Palmes, palazzo del 1874 sulla centralissima Via Roma, per due giorni dedicati al cuore monumentale della città - il Teatro Massimo, la Cappella Palatina, la Cattedrale. Si continua a Palazzo Brunaccini, alle spalle del mercato di Ballarò, per la Palermo più popolare e meno filtrata. Nel mezzo, una giornata a Monreale, dove i mosaici bizantini più estesi del mondo raccontano l'incontro fra le tre culture che hanno fatto la Sicilia.",
       "Cinque giorni, quattro notti. Quello che segue non è una classifica. È un percorso possibile. Il resto appartiene a chi viaggia."
     ],
 
@@ -1641,7 +1641,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         paragrafi: [
           "Noto fu ricostruita da zero, altrove rispetto alla città distrutta, e questo si vede: è l'unica delle città del Val di Noto pensata tutta insieme, come un progetto. La Cattedrale di San Nicolò chiude la scenografia in cima alla sua scalinata; la cupola crollò nel 1996 ed è stata ricostruita, e oggi si sale. In via Nicolaci, Palazzo Villadorata regge i balconi con mensole scolpite a cavalli, sirene e figure grottesche: è il punto in cui il barocco netino smette di essere composto e si diverte.",
           "Ma la vera ragione per fermarsi a lungo a Noto ha il nome di un uomo solo: Corrado Assenza. Nato qui nel 1960, cresciuto nel laboratorio di famiglia (il Caffè Sicilia, aperto nel 1892), si laureò in Agraria a Bologna specializzandosi in apicoltura prima di tornare nel 1985 a guidare l'attività. La sua filosofia, quella di un pasticcere che ragiona da agronomo, gli è valsa le Tre Torte del Gambero Rosso per anni consecutivi, il Premio Veronelli, e nel 2018 un intero episodio di Chef's Table: Pastry su Netflix, che ha reso Noto una meta di culto per i viaggiatori gourmet di tutto il mondo. La sua influenza attraversa anche altri due indirizzi di questo itinerario - Accursio Craparo a Modica e Marco Baglieri qui a Noto, entrambi suoi allievi.",
-          "Prima di lasciare la zona, un'ultima uscita: la Riserva Naturale Orientata del Fiume Ciane, l'unico luogo in Europa dove il papiro cresce spontaneo lungo un corso d'acqua dolce, si visita in barca a remi risalendo la corrente fra le canne. Antonio Vella, di una famiglia di barcaioli locali, accompagna l'escursione, che tocca anche le Saline di Siracusa. Nel pomeriggio, quaranta minuti di strada, e Ortigia: aperitivo sul lungomare, il tramonto dalla Fonte Aretusa (una sorgente d'acqua dolce a due passi dal mare, con i papiri) e la prima cena nell'isola."
+          "Prima di lasciare la zona, la Riserva Naturale Orientata del Fiume Ciane, l'unico luogo in Europa dove il papiro cresce spontaneo lungo un corso d'acqua dolce, si visita in barca a remi risalendo la corrente fra le canne. Antonio Vella, di una famiglia di barcaioli locali, accompagna l'escursione, che tocca anche le Saline di Siracusa. Nel pomeriggio, quaranta minuti di strada, e Ortigia: aperitivo sul lungomare, il tramonto dalla Fonte Aretusa (una sorgente d'acqua dolce a due passi dal mare, con i papiri) e la prima cena nell'isola."
         ],
         note: [
           "Si dorme a Siracusa, in Ortigia (prima delle tre notti).",
@@ -1904,7 +1904,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     },
 
     apertura: [
-      "Ischia non è un'isola sola: è almeno tre isole nella stessa isola. C'è l'isola termale, quella che i greci conoscevano già come luogo di cura, con sorgenti sacre e parchi che sono più giardino che stabilimento. C'è l'isola gastronomica, che in pochi chilometri quadrati conta più stelle Michelin che intere regioni. E c'è l'isola storica, dominata da una rocca che guarda il golfo di Napoli da venticinque secoli.",
+      "Ischia è almeno tre isole nella stessa isola. C'è l'isola termale, quella che i greci conoscevano già come luogo di cura, con sorgenti sacre e parchi che sono più giardino che stabilimento. C'è l'isola gastronomica, che in pochi chilometri quadrati conta più stelle Michelin che intere regioni. E c'è l'isola storica, dominata da una rocca che guarda il golfo di Napoli da venticinque secoli.",
       "La base è Forio, sul versante ovest: Umberto a Mare, undici camere incastonate nella roccia sotto la chiesa del Soccorso, stella Michelin nel ristorante di sotto. Chi cerca qualcosa di più esclusivo può scegliere il Mezzatorre, sull'altro capo dell'isola: due alberghi diversissimi per stile e prezzo, accomunati dalla stessa cosa - una vista sul mare con il tramonto davanti agli occhi.",
       "Sei giorni, cinque notti, un'auto a noleggio o un autista di fiducia: il tempo di girare l'isola intera senza avere fretta."
     ],

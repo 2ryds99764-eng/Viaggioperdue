@@ -67,7 +67,7 @@ const T42 = {
 
     /* le tre sezioni a parola singola che si incontrano scorrendo */
     sezioni: [
-      { parola: "Camera con vista",    testo: "Dimore dove l’ospitalità è autentica e il paesaggio entra dentro le stanze.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5181_pp5vga" },
+      { parola: "Camera con vista",    testo: "Dimore dove l’ospitalità è fatta di piccoli gesti e il paesaggio entra dentro le stanze.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5181_pp5vga" },
       { parola: "Un tavolo per due",   testo: "Cucine che raccontano un luogo, una stagione, le mani di chi ha scelto di fare le cose a modo suo.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_6904_n0zj2j" },
       { parola: "Racconti di viaggio", testo: "Luoghi che non si visitano: si attraversano, e ci lasciano qualcosa.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5236_h4rgus" },
       { parola: "Mestieri d’autore",  testo: "Artigiani, agricoltori, pescatori: persone da incontrare, non solo prodotti da acquistare.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/4_ywqkpr" },
@@ -112,7 +112,7 @@ const T42 = {
         paragrafi: [
           "C’è una differenza sottile, ma determinante, tra un luogo dove dormire e un luogo dove fermarsi. Il primo ti accoglie per la notte; il secondo ti cambia la giornata, e a volte qualcosa di più.",
           "Le dimore che scegliamo non si misurano in stelle. Si misurano in quello che si vede aprendo le persiane al mattino: un giardino silenzioso, un golfo che cambia colore con la luce, un tetto di tegole che racconta secoli di storia. Si misurano nell’attenzione che qualcuno ripone in ogni dettaglio, per farvi stare bene.",
-          "Abbiamo scelto alberghi dove l’ospitalità è autentica, non formale. Rifugi dove il paesaggio entra dentro le stanze. Dimore storiche dove il tempo si è fermato nel modo giusto, perché certe cose non hanno bisogno di essere cambiate.",
+          "Abbiamo scelto alberghi dove l’ospitalità ha il tono di una casa. Rifugi dove il paesaggio entra dentro le stanze. Dimore storiche dove il tempo si è fermato nel modo giusto, perché certe cose non hanno bisogno di essere cambiate.",
           "Sono posti che si raggiungono con intenzione, spesso fuori dai percorsi più battuti. E che si lasciano, di solito, con qualche rimpianto."
         ]
       }
@@ -144,7 +144,7 @@ const T42 = {
         paragrafi: [
           "Esiste un luogo che merita un viaggio. Non perché stia su una mappa, non perché lo abbia consigliato qualcuno, ma perché custodisce qualcosa di difficile da spiegare: un’atmosfera, una luce, un silenzio che ha il peso delle cose vere.",
           "I luoghi che scegliamo non si misurano in attrazioni. Si misurano in quello che riescono a restituire: un borgo che racconta secoli in silenzio, una strada che porta dove non ci si aspetta, un paesaggio che elimina le parole e le rende inutili. Si misurano nel tempo che invita a prendersi, per lasciarsi permeare da un luogo.",
-          "Abbiamo scelto luoghi dove la bellezza non è esibita. Angoli d’Italia e del mondo che esistono al di là del turismo organizzato, dove ci si sente ospiti di qualcosa di autentico, non spettatori di una scenografia.",
+          "Abbiamo scelto luoghi dove la bellezza non è esibita. Angoli d’Italia e del mondo che esistono al di là del turismo organizzato, dove ci si sente ospiti, non spettatori di una scenografia.",
           "Sono posti che si raggiungono con intenzione, spesso fuori dai luoghi comuni. E che si lasciano, di solito, con la sensazione di averne capito solo una parte."
         ]
       }
@@ -159,7 +159,7 @@ const T42 = {
         paragrafi: [
           "Esistono attività che meritano di essere conosciute. Non perché producano soltanto qualcosa di famoso, non perché i loro prodotti siano esposti nei negozi alla moda, ma perché dietro ogni oggetto, ogni taglio, ogni raccolto c’è una persona che ha scelto di fare le cose con le proprie mani, e di farle per bene.",
           "I mestieri che raccontiamo non si misurano soltanto in fatturato. Si misurano in quello che restituiscono: un capo sartoriale che migliora con il tempo, un formaggio che racconta il pascolo dove è nato, un pesce che arriva dalla barca di chi lo ha pescato all’alba. Si misurano nell’attenzione che qualcuno ripone in ogni gesto, non per stupire, ma perché non sa farlo in altro modo.",
-          "Abbiamo scelto artigiani, agricoltori, pescatori, macellai, casari, e chiunque altro faccia qualcosa con la stessa intenzione. Persone dove l’identità di chi fa è inseparabile da ciò che realizza. Dove la qualità non è un obiettivo di marketing, ma una conseguenza naturale del modo in cui si lavora.",
+          "Abbiamo scelto artigiani, agricoltori, pescatori, macellai, casari, e chiunque altro faccia qualcosa con la stessa intenzione. Persone dove l’identità di chi fa è inseparabile da ciò che realizza. Dove la qualità è una conseguenza del modo in cui si lavora.",
           "Sono mestieri che si scoprono con intenzione, spesso fuori dai luoghi comuni. E che ricordano, ogni volta, che dietro ogni cosa fatta bene c’è sempre una persona."
         ]
       }

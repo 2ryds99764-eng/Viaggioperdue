@@ -6188,7 +6188,7 @@ var GUIDA=[
     "tel": "+32 81 81 30 48",
     "telefono": "+32 81 81 30 48",
     "web": "https://www.airdutemps.be/",
-    "note": "Cucina d'ispirazione vegetale nata da un giardino e da una rete di produttori appassionati, esperienza unica e autentica dello chef Sang Hoon Degeimbre 💎 👑",
+    "note": "Cucina d'ispirazione vegetale nata da un giardino e da una rete di produttori appassionati, esperienza unica dello chef Sang Hoon Degeimbre 💎 👑",
     "mappa": "2 Rue de la Croix Monet, Liernu, BEL"
   },
   {
