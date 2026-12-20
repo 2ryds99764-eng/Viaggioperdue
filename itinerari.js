@@ -21,9 +21,9 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
 
     apertura: [
       "La chiamano la Divina Costiera da così tanto tempo che è facile dimenticare perché: cinquanta chilometri di strada che si arrampica e scende fra il mare e i Monti Lattari, con ogni curva che apre una vista diversa. Conviene percorrerla da ovest verso est, partendo da Vietri sul Mare, e lasciare che il paesaggio cambi registro un paese alla volta - dalle ceramiche colorate di Vietri alla pesca di Cetara, dal marmo bianco di Amalfi ai giardini sospesi di Ravello, fino ai colori più tranquilli di Praiano e Positano.",
-      "Questo itinerario ha un cuore preciso: Amalfi, dove un piatto di pasta più antico di Roma e un dolce nato per errore raccontano insieme la stessa costa, con un filo - il sole - che li lega da decenni. Ma intorno a quel cuore ci sono sei giorni di borghi che meritano lo stesso tempo, non solo un passaggio in auto.",
-      "Sette giorni sono la misura giusta per non ridurre la costiera a una serie di soste fotografiche: una notte a Vietri o Cetara, tre ad Amalfi - con Ravello e Tramonti raggiungibili in giornata - due fra Praiano e Positano, chiudendo il cerchio dove la Costiera si fa più mondana senza perdere, se si sa dove guardare, la sua parte più autentica.",
-      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, un ristorante che ha aspettato ventun anni prima di rimettere in carta il suo piatto più premiato, botteghe di ceramica, cantine scavate nei terrazzamenti. Il resto - quanto fermarsi a ogni tappa, quale spiaggia scegliere - appartiene a chi viaggia."
+      "Questo itinerario ha un cuore preciso: Amalfi, dove un piatto di pasta più antico di Roma e un dolce nato per errore raccontano insieme la stessa costa, con un filo, il sole, che li lega da decenni. Ma intorno a quel cuore ci sono sei giorni di borghi che meritano lo stesso tempo, non solo un passaggio in auto.",
+      "Sette giorni sono la misura giusta per non ridurre la costiera a una serie di soste fotografiche: una notte a Vietri o Cetara, tre ad Amalfi (con Ravello e Tramonti raggiungibili in giornata), due fra Praiano e Positano, chiudendo il cerchio dove la Costiera si fa più mondana senza perdere, se si sa dove guardare, i suoi angoli più quieti.",
+      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, un ristorante che ha aspettato ventun anni prima di rimettere in carta il suo piatto più premiato, botteghe di ceramica, cantine scavate nei terrazzamenti. Il resto (quanto fermarsi a ogni tappa, quale spiaggia scegliere) appartiene a chi viaggia."
     ],
 
     raccontoCollegato: "costiera",
@@ -46,8 +46,8 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno primo",
         titolo: "Vietri sul Mare, la porta di ceramica",
         paragrafi: [
-          "Vietri sul Mare è il primo paese che si incontra arrivando da Salerno, ed è già un manifesto di quello che verrà: cupole maiolicate, facciate rivestite di ceramica colorata, una Villa Comunale i cui parapetti - decorati dalla storica Fabbrica Solimene, progettata nel 1953 dall'architetto Paolo Soleri - ricordano per colore e forme il Parc Güell di Barcellona. Passeggiare fra le botteghe dei maestri ceramisti, alcune attive da generazioni, è il modo più naturale per cominciare il viaggio.",
-          "A pochi minuti, Cetara resta invece un borgo di pescatori quasi intatto: le barche colorate rientrano ancora al porto con il pescato del giorno, e la Torre Vicereale cinquecentesca - oggi Museo Civico - sorveglia la spiaggia. È qui che nasce la colatura di alici, il condimento ambrato ottenuto dalla fermentazione delle alici sotto sale, oggi Presidio Slow Food: da assaggiare, tassativamente, su un piatto di spaghetti."
+          "Vietri sul Mare è il primo paese che si incontra arrivando da Salerno, ed è già un manifesto di quello che verrà: cupole maiolicate, facciate rivestite di ceramica colorata, una Villa Comunale i cui parapetti (decorati dalla storica Fabbrica Solimene, progettata nel 1953 dall'architetto Paolo Soleri) ricordano per colore e forme il Parc Güell di Barcellona. Passeggiare fra le botteghe dei maestri ceramisti, alcune attive da generazioni, è il modo più naturale per cominciare il viaggio.",
+          "A pochi minuti, Cetara resta invece un borgo di pescatori quasi intatto: le barche colorate rientrano ancora al porto con il pescato del giorno, e la Torre Vicereale cinquecentesca, oggi Museo Civico, sorveglia la spiaggia. È qui che nasce la colatura di alici, il condimento ambrato ottenuto dalla fermentazione delle alici sotto sale, oggi Presidio Slow Food: da assaggiare, tassativamente, su un piatto di spaghetti."
         ],
         note: ["Si dorme a Vietri sul Mare o Cetara."],
         ristoranti: ["Acqua Pazza", "Al Convento"]
@@ -56,7 +56,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno secondo",
         titolo: "Le due Reghinne: Maiori e Minori",
         paragrafi: [
-          "Maiori - l'antica Reghinna Major - ha il lungomare più lungo di tutta la costiera, delimitato dalla Torre Normanna e dal Castello di Miramare: nel dopoguerra fu l'ambientazione preferita di Roberto Rossellini, che qui trovò una costa meno scenografica e più vera. Minori, la Reghinna Minor, custodisce invece i resti di una villa marittima romana del I secolo, con un ninfeo affrescato e le fondamenta di un impianto termale - ed è considerata la culla della pasta artigianale della costiera.",
+          "Maiori, l'antica Reghinna Major, ha il lungomare più lungo di tutta la costiera, delimitato dalla Torre Normanna e dal Castello di Miramare: nel dopoguerra fu l'ambientazione preferita di Roberto Rossellini, che qui trovò una costa meno scenografica e più vera. Minori, la Reghinna Minor, custodisce invece i resti di una villa marittima romana del I secolo, con un ninfeo affrescato e le fondamenta di un impianto termale, ed è considerata la culla della pasta artigianale della costiera.",
           "La giornata si presta a un ritmo lento: le spiagge di Maiori e Minori restano fra le meno affollate della costa, e vale la pena fermarsi per pranzo prima di risalire verso Amalfi nel tardo pomeriggio."
         ],
         note: ["Si dorme ad Amalfi (prima delle tre notti)."],
@@ -66,8 +66,8 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno terzo",
         titolo: "Amalfi, l'antica Repubblica Marinara",
         paragrafi: [
-          "Amalfi fu una delle quattro Repubbliche Marinare, e la sua Cattedrale di Sant'Andrea - con la scalinata monumentale e il Chiostro del Paradiso, cimitero arabo-normanno costruito nel Duecento - racconta ancora quella stagione di potenza commerciale con il Mediterraneo orientale. Il Museo della Carta, ricavato in un'antica cartiera lungo la Valle dei Mulini, spiega invece un altro primato locale: Amalfi produce carta a mano fin dal Medioevo, fra le prime città d'Europa a farlo.",
-          "Il pranzo è da Lido Azzurro, sul porticciolo di Amalfi: una terrazza a pochi centimetri dall'acqua e una cucina di mare che segue il pescato del giorno. La sera si torna alla Caravella, nel palazzo dei Piccolomini del XII secolo, dove il piatto di 'Ndunderi che nel 2003 vinse il Sole di Veronelli - poi ritirato per ventun anni in segno di rispetto verso il grande gastronomo - è tornato in carta nella sua forma più antica; e dove il soufflé al limone nato per errore nel 1959, lo stesso anno del Nobel di Salvatore Quasimodo, porta ancora il nome che il poeta gli regalò: il Sole nel Piatto."
+          "Amalfi fu una delle quattro Repubbliche Marinare, e la sua Cattedrale di Sant'Andrea (con la scalinata monumentale e il Chiostro del Paradiso, cimitero arabo-normanno costruito nel Duecento) racconta ancora quella stagione di potenza commerciale con il Mediterraneo orientale. Il Museo della Carta, ricavato in un'antica cartiera lungo la Valle dei Mulini, spiega invece un altro primato locale: Amalfi produce carta a mano fin dal Medioevo, fra le prime città d'Europa a farlo.",
+          "Il pranzo è da Lido Azzurro, sul porticciolo di Amalfi: una terrazza a pochi centimetri dall'acqua e una cucina di mare che segue il pescato del giorno. La sera si torna alla Caravella, nel palazzo dei Piccolomini del XII secolo, dove il piatto di 'Ndunderi che nel 2003 vinse il Sole di Veronelli (poi ritirato per ventun anni in segno di rispetto verso il grande gastronomo) è tornato in carta nella sua forma più antica; e dove il soufflé al limone nato per errore nel 1959, lo stesso anno del Nobel di Salvatore Quasimodo, porta ancora il nome che il poeta gli regalò: il Sole nel Piatto."
         ],
         note: ["Si dorme di nuovo ad Amalfi."],
         ristoranti: ["Lido Azzurro", "La Caravella"]
@@ -76,7 +76,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno quarto",
         titolo: "Ravello sospesa, Tramonti nascosta",
         paragrafi: [
-          "Ravello sta a trecentocinquanta metri sul mare, su uno sperone che domina Maiori, Minori e l'intero golfo: Boccaccio la scelse per una delle novelle del Decamerone, Wagner vi immaginò i giardini di Klingsor nel Parsifal. Villa Rufolo, in stile arabo-normanno, ospita ogni estate il Ravello Festival; poco distante, il belvedere della Terrazza dell'Infinito di Villa Cimbrone - statue neoclassiche, un'apertura improvvisa sul Golfo di Salerno - è una delle vedute più fotografate d'Italia.",
+          "Ravello sta a trecentocinquanta metri sul mare, su uno sperone che domina Maiori, Minori e l'intero golfo: Boccaccio la scelse per una delle novelle del Decamerone, Wagner vi immaginò i giardini di Klingsor nel Parsifal. Villa Rufolo, in stile arabo-normanno, ospita ogni estate il Ravello Festival; poco distante, il belvedere della Terrazza dell'Infinito di Villa Cimbrone (statue neoclassiche, un'apertura improvvisa sul Golfo di Salerno) è una delle vedute più fotografate d'Italia.",
           "Nel pomeriggio la strada scende verso l'interno, a Tramonti: una valle verde terrazzata a vite, ulivi e limoni, Patrimonio Unesco, dove si coltivano ancora viti secolari prefillossera. È la zona più prolifica della piccola DOC Costa d'Amalfi, e un pranzo o un aperitivo da Osteria Reale è il modo giusto per assaggiarne i vini insieme al Provolone del Monaco, il formaggio a pasta filata delle mandrie di razza agerolese che matura sui Monti Lattari.",
           "C'è anche una leggenda che è nata qui. Si narra che i naviganti amalfitani, fra i primi a usare la bussola in Occidente, chiamassero tramontana il vento che scendeva dai monti - perché per loro il nord coincideva con la direzione di Tramonti. L'etimologia più accreditata rimanda al latino trans montes, \"oltre i monti\", ma questa storia resta un piccolo dono che la Costiera si racconta da sola, da generazioni."
         ],
@@ -87,8 +87,8 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno quinto",
         titolo: "La Grotta dello Smeraldo e il Fiordo di Furore",
         paragrafi: [
-          "Conca dei Marini, il paese della sfogliatella, custodisce la Grotta dello Smeraldo: scoperta nel 1932 dal pescatore Luigi Buonocore, deve il suo colore a una fenditura sottomarina che filtra la luce del sole in un verde smeraldino, fra stalattiti e un presepe sommerso visitabile in barca a remi. A un chilometro, il Fiordo di Furore si apre come un taglio nella roccia scavato dal torrente Schiato - Fellini e Anna Magnani ne restarono incantati - e si raggiunge anche a piedi lungo il Sentiero dei Pipistrelli Impazziti.",
-          "Furore è anche terra di vino: sui suoi terrazzamenti a strapiombo sul mare nascono i vini di Marisa Cuomo, fra cui il celebre Fiorduva, ottenuto da tre vitigni autoctoni - fenile, ginestra e ripoli - raccolti a mano su pareti che nessun trattore potrebbe mai raggiungere."
+          "Conca dei Marini, il paese della sfogliatella, custodisce la Grotta dello Smeraldo: scoperta nel 1932 dal pescatore Luigi Buonocore, deve il suo colore a una fenditura sottomarina che filtra la luce del sole in un verde smeraldino, fra stalattiti e un presepe sommerso visitabile in barca a remi. A un chilometro, il Fiordo di Furore si apre come un taglio nella roccia scavato dal torrente Schiato (Fellini e Anna Magnani ne restarono incantati) e si raggiunge anche a piedi lungo il Sentiero dei Pipistrelli Impazziti.",
+          "Furore è anche terra di vino: sui suoi terrazzamenti a strapiombo sul mare nascono i vini di Marisa Cuomo, fra cui il celebre Fiorduva, ottenuto da tre vitigni autoctoni (fenile, ginestra e ripoli) raccolti a mano su pareti che nessun trattore potrebbe mai raggiungere."
         ],
         note: ["Si dorme a Praiano (prima delle due notti)."],
         ristoranti: ["Alfonso a Mare"]
@@ -98,7 +98,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Il Sentiero degli Dei e Positano",
         paragrafi: [
           "Il Sentiero degli Dei collega Praiano a Bomerano, in alto sopra Positano, con una vista sulla costa che giustifica il nome: conviene percorrerlo al mattino presto, prima che il sole diventi ingombrante, calcolando circa tre ore per il tratto più panoramico. Chi preferisce un ritmo più tranquillo può limitarsi al primo tratto e scendere poi verso Positano in auto o in battello.",
-          "Positano, con le sue case rosa e ocra impilate sulla collina fino alla spiaggia della Marina Grande, è la cartolina più riconoscibile della costiera - ed è anche, nonostante la fama, un paese che si lascia ancora scoprire nei vicoli lontani dal corso principale."
+          "Positano, con le sue case rosa e ocra impilate sulla collina fino alla spiaggia della Marina Grande, è la cartolina più riconoscibile della costiera, ed è anche, nonostante la fama, un paese che si lascia ancora scoprire nei vicoli lontani dal corso principale."
         ],
         note: ["Si torna a dormire a Praiano (seconda notte), oppure si pernotta direttamente a Positano."],
         ristoranti: ["Taverna del Leone"]
@@ -107,7 +107,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno settimo",
         titolo: "Il congedo, fra vigne e limoni",
         paragrafi: [
-          "L'ultima mattina si può dedicare a Positano stessa - la Chiesa di Santa Maria Assunta con la sua cupola maiolicata, un'ultima passeggiata fino alla Marina Grande - prima di imboccare la strada di rientro verso Salerno, che tocca ancora una volta l'entroterra di Tramonti: un'ultima sosta fra i vigneti, magari in una delle cantine storiche della zona, per portarsi a casa una bottiglia di Costa d'Amalfi prima di lasciare la costiera."
+          "L'ultima mattina si può dedicare a Positano stessa (la Chiesa di Santa Maria Assunta con la sua cupola maiolicata, un'ultima passeggiata fino alla Marina Grande) prima di imboccare la strada di rientro verso Salerno, che tocca ancora una volta l'entroterra di Tramonti: un'ultima sosta fra i vigneti, magari in una delle cantine storiche della zona, per portarsi a casa una bottiglia di Costa d'Amalfi prima di lasciare la costiera."
         ],
         note: ["Congedo: da Positano, collegamenti via mare per Salerno, Sorrento e Napoli; l'aeroporto di Napoli Capodichino è a circa un'ora e mezza."],
         ristoranti: []
@@ -200,7 +200,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     apertura: [
       "Il Cilento che si vede dai depliant è quello della costa: Acciaroli, Palinuro, le spiagge premiate ogni anno dalle bandiere blu. È un Cilento vero, ma è solo metà della storia. L'altra metà comincia dove la strada lascia il mare e sale verso l'interno, fino ai Monti Alburni - un massiccio calcareo che i cilentani chiamano \"le Dolomiti campane\", pieno di grotte, doline, gole e paesi che si contano sulle dita di due mani.",
       "Questo itinerario tiene insieme le due metà, con particolare attenzione a due luoghi che da soli meritano il viaggio: la Baia degli Infreschi, una delle spiagge più belle d'Italia secondo Legambiente, raggiungibile solo a piedi o in barca; e il territorio degli Alburni, dove un santuario scavato nella roccia, un borgo fantasma dichiarato Patrimonio UNESCO e un fagiolo bianco coltivato da secoli raccontano un Cilento che i più non vedono mai.",
-      "C'è anche un terzo filo, meno visibile ma altrettanto presente: una manciata di produttori - un oleificio, una pasticceria agricola, un pizzaiolo di grani antichi, un vignaiolo, un'azienda di conserve, un coltivatore di fagioli - che si conoscono e si usano a vicenda, spesso senza che il visitatore se ne accorga. Lo stesso olio compare in tre tappe diverse del viaggio; lo stesso fagiolo attraversa l'intero itinerario prima di rivelarsi, l'ultimo giorno, nel campo dove nasce.",
+      "C'è anche un terzo filo, meno visibile ma altrettanto presente: una manciata di produttori (un oleificio, una pasticceria agricola, un pizzaiolo di grani antichi, un vignaiolo, un'azienda di conserve, un coltivatore di fagioli) che si conoscono e si usano a vicenda, spesso senza che il visitatore se ne accorga. Lo stesso olio compare in tre tappe diverse del viaggio; lo stesso fagiolo attraversa l'intero itinerario prima di rivelarsi, l'ultimo giorno, nel campo dove nasce.",
       "Si comincia da Paestum, porta di accesso e sintesi perfetta di questa terra - i templi dorici meglio conservati al mondo, a due passi dal mare e dagli allevamenti che producono la mozzarella più celebre d'Italia. Si scende lungo la costa fino a Scario, dove si dedicano tre giorni alla Baia degli Infreschi e alle gole del Bussento. Si risale infine verso l'interno, attraverso Sant'Angelo a Fasanella e Roscigno Vecchia, fino al cuore degli Alburni: Aquara, dove chiude il viaggio.",
       "Otto giorni, sette notti, fra costa e montagna. Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo - pescatori diventati ristoratori, un pasticcere di terza generazione, un vignaiolo che ha realizzato il sogno di suo padre. Il resto appartiene a chi viaggia."
     ],
@@ -224,8 +224,8 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno primo",
         titolo: "Paestum, dove la Magna Grecia è ancora in piedi",
         paragrafi: [
-          "Paestum - Poseidonia per i greci che la fondarono nel VII secolo a.C. - custodisce i tre templi dorici meglio conservati al mondo: la Basilica dedicata a Hera, la più antica; il Tempio di Nettuno, il più imponente, costruito senza malta con blocchi incastrati fra loro; e il Tempio di Atena, isolato su un'altura all'estremità del sito. Le mura lunghe sette chilometri racchiudono ancora il foro romano e un anfiteatro solo parzialmente visibile. Il Museo Archeologico Nazionale, dall'altra parte della strada, custodisce la Tomba del Tuffatore: un uomo sospeso a mezz'aria fra due tavole di pietra dipinta, l'unico esempio di pittura funeraria greca arrivato fino a noi.",
-          "Nel pomeriggio, a Contrada Vannulo, la famiglia Palmieri lavora a mano, ogni giorno, la mozzarella di bufala che dal 1988 ha reso celebre questo angolo di Cilento: un'azienda che affonda le radici nei primi del Novecento, quando il nonno dell'attuale titolare bonificò questa stessa terra per l'allevamento, e che dal 1996 è certificata biologica. La degustazione - su prenotazione - si accompagna alla visita del Museo della Civiltà Contadina e della Bottega della Pelle. Poco distante, sulle stesse colline che degradano verso gli scavi, altri due nomi meritano una sosta se il tempo lo consente: Antonino Mennella, che a Serre porta avanti dal 2003 l'oliveto secolare di Madonna dell'Olivo, e Francesco Vastola, che a Giungano conserva con Maida i sapori di stagione del Cilento - compresi, in vasetto, i fagioli di Controne che ritroveremo l'ultimo giorno."
+          "Paestum (Poseidonia per i greci che la fondarono nel VII secolo a.C.) custodisce i tre templi dorici meglio conservati al mondo: la Basilica dedicata a Hera, la più antica; il Tempio di Nettuno, il più imponente, costruito senza malta con blocchi incastrati fra loro; e il Tempio di Atena, isolato su un'altura all'estremità del sito. Le mura lunghe sette chilometri racchiudono ancora il foro romano e un anfiteatro solo parzialmente visibile. Il Museo Archeologico Nazionale, dall'altra parte della strada, custodisce la Tomba del Tuffatore: un uomo sospeso a mezz'aria fra due tavole di pietra dipinta, l'unico esempio di pittura funeraria greca arrivato fino a noi.",
+          "Nel pomeriggio, a Contrada Vannulo, la famiglia Palmieri lavora a mano, ogni giorno, la mozzarella di bufala che dal 1988 ha reso celebre questo angolo di Cilento: un'azienda che affonda le radici nei primi del Novecento, quando il nonno dell'attuale titolare bonificò questa stessa terra per l'allevamento, e che dal 1996 è certificata biologica. La degustazione, su prenotazione, si accompagna alla visita del Museo della Civiltà Contadina e della Bottega della Pelle. Poco distante, sulle stesse colline che degradano verso gli scavi, altri due nomi meritano una sosta se il tempo lo consente: Antonino Mennella, che a Serre porta avanti dal 2003 l'oliveto secolare di Madonna dell'Olivo, e Francesco Vastola, che a Giungano conserva con Maida i sapori di stagione del Cilento - compresi, in vasetto, i fagioli di Controne che ritroveremo l'ultimo giorno."
         ],
         note: [
           "Si dorme a Paestum (prima delle due notti), alla Tenuta Duca Marigliano.",
@@ -255,7 +255,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno terzo",
         titolo: "Da Velia a Palinuro, verso Scario",
         paragrafi: [
-          "Si lascia Paestum percorrendo la costa verso sud, fino a Casal Velino. Qui gli scavi di Velia - l'antica Elea greca - custodiscono la Porta Rosa e i resti della scuola filosofica che diede i natali a Parmenide e Zenone: il Cilento, prima di essere terra di mare, fu culla del pensiero occidentale. Si pranza da L'Ammaccata, dove Cristian Santomauro ha riportato in vita l'antica pizza cilentana con grani antichi macinati sul posto, condita con l'olio di Madonna dell'Olivo - lo stesso oliveto visitato il primo giorno.",
+          "Si lascia Paestum percorrendo la costa verso sud, fino a Casal Velino. Qui gli scavi di Velia, l'antica Elea greca, custodiscono la Porta Rosa e i resti della scuola filosofica che diede i natali a Parmenide e Zenone: il Cilento, prima di essere terra di mare, fu culla del pensiero occidentale. Si pranza da L'Ammaccata, dove Cristian Santomauro ha riportato in vita l'antica pizza cilentana con grani antichi macinati sul posto, condita con l'olio di Madonna dell'Olivo - lo stesso oliveto visitato il primo giorno.",
           "Nel pomeriggio si prosegue verso Palinuro: la Grotta Azzurra, raggiungibile solo in barca, e l'Arco Naturale, che si tuffa direttamente in mare. Si chiude la giornata a Scario, base per i prossimi tre giorni."
         ],
         note: [
@@ -384,13 +384,13 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         },
         {
           titolo: "Il fagiolo bianco di Controne",
-          testo: "Controne è terra di ulivi e di fagioli, incastonata fra i campi e le pendici degli Alburni. Il suo fagiolo - piccolo, rotondo, bianco perla, senza macchie né occhio - ha una buccia così sottile da non aver bisogno di ammollo e da non spaccarsi in cottura: una rarità che gli è valsa il Presidio Slow Food. Da oltre quarant'anni, Michele Ferrante ne è uno dei custodi principali, insieme a ceci, cicerchie e a un peperoncino che porta il nome dello stesso paese: semina a luglio, raccoglie a novembre, quando in paese si tiene la sagra dedicata. Si mangia al tozzetto - in bianco, con una fresella - oppure con la scarola, o in una semplice pasta e fagioli."
+          testo: "Controne è terra di ulivi e di fagioli, incastonata fra i campi e le pendici degli Alburni. Il suo fagiolo (piccolo, rotondo, bianco perla, senza macchie né occhio) ha una buccia così sottile da non aver bisogno di ammollo e da non spaccarsi in cottura: una rarità che gli è valsa il Presidio Slow Food. Da oltre quarant'anni, Michele Ferrante ne è uno dei custodi principali, insieme a ceci, cicerchie e a un peperoncino che porta il nome dello stesso paese: semina a luglio, raccoglie a novembre, quando in paese si tiene la sagra dedicata. Si mangia al tozzetto (in bianco, con una fresella) oppure con la scarola, o in una semplice pasta e fagioli."
         }
       ],
 
       aTavola: {
         titolo: "Che cosa cambia dalla costa alla montagna",
-        testo: "Sulla costa la tavola segue il pescato: alici, totani, gamberi, la mozzarella di bufala di Vannulo che accompagna tutto il tratto da Paestum in giù. Salendo verso gli Alburni il registro cambia: i fagioli di Controne, i funghi e i tartufi dei boschi di faggio, i formaggi di malga. Il filo che tiene insieme le due cucine, dalla costa alla montagna, è l'olio di Madonna dell'Olivo - lo stesso che condisce la pizza di Casal Velino e i dolci di Piaggine - a dimostrazione che il Cilento, da nord a sud, resta prima di tutto terra di ulivi."
+        testo: "Sulla costa la tavola segue il pescato: alici, totani, gamberi, la mozzarella di bufala di Vannulo che accompagna tutto il tratto da Paestum in giù. Salendo verso gli Alburni il registro cambia: i fagioli di Controne, i funghi e i tartufi dei boschi di faggio, i formaggi di malga. Il filo che tiene insieme le due cucine, dalla costa alla montagna, è l'olio di Madonna dell'Olivo (lo stesso che condisce la pizza di Casal Velino e i dolci di Piaggine), a dimostrazione che il Cilento, da nord a sud, resta prima di tutto terra di ulivi."
       }
     },
 
@@ -451,7 +451,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno primo",
         titolo: "Bastia, la porta d'ingresso",
         paragrafi: [
-          "Bastia si divide in tre quartieri che si visitano in sequenza naturale: Place Saint-Nicolas, la piazza lunga trecento metri all'ombra delle palme; Terra Vecchia, il dedalo di vicoli intorno al Vieux Port, con la facciata barocca di Saint-Jean-Baptiste, la chiesa più grande di Corsica; e la Cittadella - Terra Nova - costruita dai genovesi fra Quattro e Seicento, raggiungibile a piedi dal Jardin Romieu. Il tramonto visto dai bastioni, con il Mediterraneo che si tinge di rosa, è il modo giusto per cominciare."
+          "Bastia si divide in tre quartieri che si visitano in sequenza naturale: Place Saint-Nicolas, la piazza lunga trecento metri all'ombra delle palme; Terra Vecchia, il dedalo di vicoli intorno al Vieux Port, con la facciata barocca di Saint-Jean-Baptiste, la chiesa più grande di Corsica; e la Cittadella, Terra Nova, costruita dai genovesi fra Quattro e Seicento, raggiungibile a piedi dal Jardin Romieu. Il tramonto visto dai bastioni, con il Mediterraneo che si tinge di rosa, è il modo giusto per cominciare."
         ],
         note: [
           "Si dorme a Bastia, all'Hôtel des Gouverneurs, nella Cittadella.",
@@ -464,7 +464,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno secondo",
         titolo: "Corte, il cuore della Corsica",
         paragrafi: [
-          "Si lascia la costa per l'unica cittadella interna dell'isola: Corte, capitale della breve indipendenza corsa sotto Pasquale Paoli nel Settecento, oggi sede dell'unica università dell'isola. La Cittadella, costruita nel 1419, domina il borgo dal \"Nido dell'Aquila\" e ospita il Museo della Corsica, con una delle collezioni etnografiche più ricche sulla cultura dell'isola. Da Piazza Gaffory - dedicata al leader della rivoluzione contro i genovesi, assassinato nel 1753, la cui casa porta ancora i fori dei proiettili - si sale al Belvedere per la vista sulle valli della Restonica e del Tavignano.",
+          "Si lascia la costa per l'unica cittadella interna dell'isola: Corte, capitale della breve indipendenza corsa sotto Pasquale Paoli nel Settecento, oggi sede dell'unica università dell'isola. La Cittadella, costruita nel 1419, domina il borgo dal \"Nido dell'Aquila\" e ospita il Museo della Corsica, con una delle collezioni etnografiche più ricche sulla cultura dell'isola. Da Piazza Gaffory (dedicata al leader della rivoluzione contro i genovesi, assassinato nel 1753, la cui casa porta ancora i fori dei proiettili) si sale al Belvedere per la vista sulle valli della Restonica e del Tavignano.",
           "Nel pomeriggio, le Gole della Restonica: sette chilometri di strada stretta che risalgono la valle fino ai laghi glaciali di Melo e Capitello, fra piscine naturali dove è possibile fare il bagno."
         ],
         note: [
@@ -479,7 +479,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Ajaccio e l'arrivo nel Golfo di Valinco",
         paragrafi: [
           "Ajaccio si visita sulle tracce del suo cittadino più celebre: la Maison Bonaparte, casa natale dell'imperatore nel 1769, oggi museo nazionale con gli arredi originali; la Cattedrale di Santa Maria Assunta, dove fu battezzato; Place Foch, con la statua di Napoleone Primo Console e la fontana dei Quattro Leoni. Il mercato coperto del Casone, aperto ogni mattina, resta il modo più diretto per assaggiare salumi, formaggi e miele della tradizione corsa prima di rimettersi in viaggio verso sud.",
-          "Nel tardo pomeriggio si scende verso sud, fino al Domaine de Murtoli: duemilacinquecento ettari fra mare e macchia mediterranea, venti antichi ovili di pastori restaurati come alloggi indipendenti, tre ristoranti diversi - uno scavato in una grotta a terrazze - e una spiaggia privata. Probabilmente l'indirizzo più particolare di tutta la Corsica."
+          "Nel tardo pomeriggio si scende verso sud, fino al Domaine de Murtoli: duemilacinquecento ettari fra mare e macchia mediterranea, venti antichi ovili di pastori restaurati come alloggi indipendenti, tre ristoranti diversi (uno scavato in una grotta a terrazze) e una spiaggia privata. Probabilmente l'indirizzo più particolare di tutta la Corsica."
         ],
         note: [
           "Si dorme al Domaine de Murtoli, Sartène (prima delle due notti).",
@@ -492,7 +492,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno quarto",
         titolo: "Sartène, Filitosa e le spiagge del Valinco",
         paragrafi: [
-          "Sartène - \"la più corsa delle città corse\" - è una città medievale di granito grigio, costruita ad anfiteatro sul golfo. La Place de la Libération è il cuore della vita cittadina; il quartiere di Santa Anna custodisce il nucleo medievale, viuzze strette fra case alte. Ogni Venerdì Santo vi si svolge il Catenacciu, processione penitenziale che risale al Medioevo.",
+          "Sartène, \"la più corsa delle città corse\", è una città medievale di granito grigio, costruita ad anfiteatro sul golfo. La Place de la Libération è il cuore della vita cittadina; il quartiere di Santa Anna custodisce il nucleo medievale, viuzze strette fra case alte. Ogni Venerdì Santo vi si svolge il Catenacciu, processione penitenziale che risale al Medioevo.",
           "Filitosa è il sito preistorico più importante di Corsica, Patrimonio UNESCO: statue-menhir antropomorfe dell'età del Bronzo, scoperte nel 1946 da un contadino che arava il campo. Campomoro, borgo di pescatori sul golfo, è dominato dalla torre genovese più alta di Corsica, quindici metri, del Cinquecento, con una spiaggia di sabbia bianca e acque turchesi. Roccapina chiude la giornata: il celebre Leone di Roccapina, una formazione rocciosa naturale che dalla costa sembra davvero un leone accovacciato, accanto a una spiaggia selvaggia fra le più fotografate del sud dell'isola."
         ],
         note: ["Si dorme di nuovo al Domaine de Murtoli."],
@@ -622,7 +622,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       approfondimenti: [
         {
           titolo: "Il Cercle des Grandes Maisons Corses",
-          testo: "Ventuno indirizzi in tutta l'isola, dal Capo Corso a Bonifacio, uniti da un solo filo: appartengono tutti a famiglie, non a catene. Nato per riunire l'ospitalità corsa più autentica - ovili di pastori restaurati, dimore di fine Ottocento, hotel nati da un'unica casa di famiglia - il Cercle è oggi il modo più affidabile per riconoscere, isola per isola, gli indirizzi che non assomigliano a nessun altro. Quattro delle cinque tappe di questo viaggio appartengono ai suoi membri."
+          testo: "Ventuno indirizzi in tutta l'isola, dal Capo Corso a Bonifacio, uniti da un solo filo: appartengono tutti a famiglie, non a catene. Nato per riunire l'ospitalità corsa indipendente (ovili di pastori restaurati, dimore di fine Ottocento, hotel nati da un'unica casa di famiglia), il Cercle è oggi il modo più affidabile per riconoscere, isola per isola, gli indirizzi che non assomigliano a nessun altro. Quattro delle cinque tappe di questo viaggio appartengono ai suoi membri."
         }
       ],
 
@@ -663,7 +663,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       "Ci sono le Langhe che tutti conoscono, quelle di Barolo e Barbaresco, delle Rocche celebri e delle cantine con la lista d'attesa. E c'è una Langa che si scopre solo scendendo più a sud, dove le colline si fanno più ripide e i paesi più piccoli: l'Alta Langa e, ancora oltre, la Langa Astigiana, dove la provincia di Cuneo cede il passo a quella di Asti senza che il paesaggio se ne accorga. Questo itinerario nasce lì, in quella zona meno fotografata ma non meno vera, e la attraversa da nord a sud e poi di nuovo verso nord-est, chiudendo il cerchio a Canelli e ad Asti.",
       "Si comincia dal Roero, sulla riva sinistra del Tanaro, dove le rocche di argilla si aprono in calanchi e l'uva Arneis matura all'ombra dei boschi. Si sale poi nell'Alta Langa, tra noccioleti, tome di pecora e paesi che si contano sulle dita di una mano, fino a toccare quasi la Liguria. Si scende infine nella Langa Astigiana, terra di torri medievali e di un vino passito che è la più piccola DOC d'Italia, prima di chiudere il viaggio nelle Cattedrali Sotterranee di Canelli e sotto i portici di Asti.",
       "Sei giorni sono la misura giusta per non correre: una notte nel Roero, due nell'Alta Langa, due nella Langa Astigiana, e un'ultima giornata tra Canelli e Asti prima di ripartire - Asti ha una stazione ben collegata, quindi non serve necessariamente un'altra notte per chiudere il viaggio.",
-      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, agriturismi che fanno colazione con la marmellata dell'orto, cascine dove si dorme tra i noccioleti. Il resto - cosa vedere per primo, dove fermarsi più a lungo - appartiene a chi viaggia."
+      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, agriturismi che fanno colazione con la marmellata dell'orto, cascine dove si dorme tra i noccioleti. Il resto (cosa vedere per primo, dove fermarsi più a lungo) appartiene a chi viaggia."
     ],
 
     percorso: {
@@ -684,7 +684,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Vezza d'Alba, la porta del Roero",
         paragrafi: [
           "Vezza d'Alba è un borgo millenario che guarda il Tanaro da una collina bassa, l'ultima prima che il Roero digradi verso la pianura. Il nucleo antico si raccoglie intorno ai resti della Rocca del Castello, un tempo dimora della famiglia Roero, raggiungibile a piedi lungo un sentiero che sale dal paese; poco distante, in cima a un'altra collina, il Santuario della Madonna dei Boschi custodisce un affresco gotico dell'Annunciazione del Quattrocento.",
-          "Chi arriva nel primo pomeriggio ha il tempo di allungarsi fino a Guarene, dove il castello secentesco dei Roero - oggi residenza d'epoca - domina la valle, o fino a Canale, il paese più grande del Roero, con i suoi portici e l'Enoteca Regionale. È un buon modo per capire, prima ancora di sedersi a tavola, la differenza fra il Roero e le Langhe che si visiteranno nei giorni successivi: qui il vitigno principe è l'Arneis, bianco e profumato, mentre di là dal Tanaro regnano i rossi.",
+          "Chi arriva nel primo pomeriggio ha il tempo di allungarsi fino a Guarene, dove il castello secentesco dei Roero, oggi residenza d'epoca, domina la valle, o fino a Canale, il paese più grande del Roero, con i suoi portici e l'Enoteca Regionale. È un buon modo per capire, prima ancora di sedersi a tavola, la differenza fra il Roero e le Langhe che si visiteranno nei giorni successivi: qui il vitigno principe è l'Arneis, bianco e profumato, mentre di là dal Tanaro regnano i rossi.",
           "La cena è a due passi da dove si dorme: a Vezza d'Alba lavora Di Vin Roero, dove Rosa Borlengo porta in tavola una cucina che segue il territorio senza cedere alla nostalgia."
         ],
         note: [
@@ -699,7 +699,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Verso l'Alta Langa, il paese delle rose",
         paragrafi: [
           "La strada verso sud attraversa Alba solo di striscio - merita una sosta per un caffè in via Maestra, non di più: la si scoprirà meglio in un altro viaggio, quello delle Langhe del vino. Da qui le colline cominciano a salire, i vigneti lasciano il posto ai noccioleti, e dopo una quarantina di chilometri di curve si arriva a Bossolasco, settecentocinquanta metri sul livello del mare, conosciuto ovunque come il paese delle rose.",
-          "Bossolasco conquista prima ancora di entrarci: si lascia l'auto fuori dal centro storico e si trova una terrazza affacciata sulle colline, con le panchine messe lì apposta per fermarsi senza fare nulla di particolarmente utile. Rose ovunque, case di pietra, un parco - il Parco delle Rose Rare e Antiche - che costeggia il paese vecchio. Un tempo località di villeggiatura per gli artisti torinesi, oggi resta uno dei punti di riferimento per chi vuole dormire nel cuore dell'Alta Langa."
+          "Bossolasco conquista prima ancora di entrarci: si lascia l'auto fuori dal centro storico e si trova una terrazza affacciata sulle colline, con le panchine messe lì apposta per fermarsi senza fare nulla di particolarmente utile. Rose ovunque, case di pietra, un parco (il Parco delle Rose Rare e Antiche) che costeggia il paese vecchio. Un tempo località di villeggiatura per gli artisti torinesi, oggi resta uno dei punti di riferimento per chi vuole dormire nel cuore dell'Alta Langa."
         ],
         note: ["Si dorme a Bossolasco (prima delle due notti)."],
         ristoranti: [],
@@ -738,7 +738,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Il Giro delle Cinque Torri",
         paragrafi: [
           "La giornata segue, almeno in parte, l'antico cammino di crinale che univa le torri difensive della zona. Prima tappa Olmo Gentile, il più piccolo dei borghi della Langa Astigiana - il castello, l'osteria, il municipio, la chiesa, e a quanto pare molti gatti amichevoli. Qui si pranza da Ristorante della Posta da Geminio, dove Annita Lavagnino porta in tavola i castagneti e i noccioleti che circondano il paese.",
-          "Nel pomeriggio la strada scende verso Cessole, borgo di pietra digradante verso il fiume, dove un tempo viveva il celebre guaritore di tutta la valle. Chi ha voglia di allungare il giro può deviare verso Loazzolo, il paese che dà il nome alla più piccola DOC d'Italia - un moscato passito ottenuto da vigne terrazzate, prodotto in quantità minime - o spingersi fino a Serole, il comune più remoto della provincia, dove una lapide ricorda la battaglia di Lepanto del 1571.",
+          "Nel pomeriggio la strada scende verso Cessole, borgo di pietra digradante verso il fiume, dove un tempo viveva il celebre guaritore di tutta la valle. Chi ha voglia di allungare il giro può deviare verso Loazzolo, il paese che dà il nome alla più piccola DOC d'Italia (un moscato passito ottenuto da vigne terrazzate, prodotto in quantità minime) o spingersi fino a Serole, il comune più remoto della provincia, dove una lapide ricorda la battaglia di Lepanto del 1571.",
           "La cena è a Cessole, al Ristorante Albergo Madonna della Neve, gestito dalla famiglia Cirio dal 1957, oggi ai fornelli con Piera e Francesca."
         ],
         note: [
@@ -794,7 +794,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       ],
 
       tavola: {
-        intro: "I sei indirizzi principali sono già segnati giorno per giorno; li ripetiamo qui in ordine di percorso, con orari da verificare telefonicamente il giorno prima - come sempre, fuori stagione qualche chiusura può cambiare.",
+        intro: "I sei indirizzi principali sono già segnati giorno per giorno; li ripetiamo qui in ordine di percorso, con orari da verificare telefonicamente il giorno prima. Come sempre, fuori stagione qualche chiusura può cambiare.",
         voci: [
           { nome: "Di Vin Roero" },
           { nome: "Trattoria Salvetti" },
@@ -808,7 +808,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       approfondimenti: [
         {
           titolo: "La Robiola di Roccaverano",
-          testo: "È l'unico formaggio DOP italiano ancora prodotto con solo latte di capra - o con capra in prevalenza, secondo il disciplinare più recente, che ammette una piccola quota di latte vaccino od ovino. Nasce sugli stessi pascoli scoscesi della Langa Astigiana attraversati in questo itinerario, dove le capre si arrampicano su versanti che nessuna mucca affronterebbe. La forma è cilindrica, la pasta morbida e leggermente acidula da giovane, più decisa e piccante dopo qualche settimana di stagionatura. Si trova nelle latterie di Roccaverano e nei caseifici sparsi fra Bubbio, Olmo Gentile e Loazzolo - chiedere direttamente ai ristoranti dove l'hanno comprata è spesso il modo più veloce per risalire al produttore giusto."
+          testo: "È l'unico formaggio DOP italiano ancora prodotto con solo latte di capra, o con capra in prevalenza, secondo il disciplinare più recente, che ammette una piccola quota di latte vaccino od ovino. Nasce sugli stessi pascoli scoscesi della Langa Astigiana attraversati in questo itinerario, dove le capre si arrampicano su versanti che nessuna mucca affronterebbe. La forma è cilindrica, la pasta morbida e leggermente acidula da giovane, più decisa e piccante dopo qualche settimana di stagionatura. Si trova nelle latterie di Roccaverano e nei caseifici sparsi fra Bubbio, Olmo Gentile e Loazzolo - chiedere direttamente ai ristoranti dove l'hanno comprata è spesso il modo più veloce per risalire al produttore giusto."
         },
         {
           titolo: "Nocciole, Moscato e un passito piccolissimo",
@@ -818,7 +818,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
 
       aTavola: {
         titolo: "Che cosa cambia, chilometro dopo chilometro",
-        testo: "Nel Roero la tavola si apre con l'Arneis, bianco profumato che qui nasce, e con i primi tajarin al tartufo quando è stagione. Salendo in Alta Langa il registro cambia: la toma di Murazzano, i plin ripieni di arrosto, gli agnolotti al tovagliolo, la bagna cauda quando le sere si fanno fredde, gli amaretti di Mombarcaro per chiudere. Nella Langa Astigiana la robiola di capra prende il posto delle tome vaccine, e i noccioleti si fanno più fitti - la nocciola compare ovunque, dai dolci ai ripieni della pasta. Ad Asti e Canelli, infine, la tavola si alleggerisce verso il dolce: il Moscato accompagna più che accompagnare i pasti, e la cucina cittadina - bagna cauda compresa, qui rivendicata come piatto d'origine - si fa più formale, pensata per il dopo-teatro o per il dopo-Palio."
+        testo: "Nel Roero la tavola si apre con l'Arneis, bianco profumato che qui nasce, e con i primi tajarin al tartufo quando è stagione. Salendo in Alta Langa il registro cambia: la toma di Murazzano, i plin ripieni di arrosto, gli agnolotti al tovagliolo, la bagna cauda quando le sere si fanno fredde, gli amaretti di Mombarcaro per chiudere. Nella Langa Astigiana la robiola di capra prende il posto delle tome vaccine, e i noccioleti si fanno più fitti - la nocciola compare ovunque, dai dolci ai ripieni della pasta. Ad Asti e Canelli, infine, la tavola si alleggerisce verso il dolce: il Moscato accompagna più che accompagnare i pasti, e la cucina cittadina (bagna cauda compresa, qui rivendicata come piatto d'origine) si fa più formale, pensata per il dopo-teatro o per il dopo-Palio."
       }
     },
 
@@ -851,13 +851,13 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     },
 
     apertura: [
-      "C'è un modo di vedere la Val di Noto che quasi nessuno prova: non dalle piazze barocche verso il mare, ma dal mare verso le piazze barocche. Questo itinerario ribalta la prospettiva più consueta: invece di dormire nelle città di pietra e toccare la costa di passaggio, si dorme sulla costa - quattro basi, tutte dimore storiche o boutique hotel autentici, mai un resort - e si sale in collina solo per il tempo di una visita.",
+      "C'è un modo di vedere la Val di Noto che quasi nessuno prova: non dalle piazze barocche verso il mare, ma dal mare verso le piazze barocche. Questo itinerario ribalta la prospettiva più consueta: invece di dormire nelle città di pietra e toccare la costa di passaggio, si dorme sulla costa (quattro basi, tutte dimore storiche o boutique hotel autentici, mai un resort) e si sale in collina solo per il tempo di una visita.",
       "Si comincia a Marina di Ragusa, spiaggia Bandiera Blu a un passo da Ragusa Ibla. Si scende a Portopalo di Capo Passero, la punta più a sud della Sicilia, base naturale per Vendicari e Marzamemi. Si risale fino al Plemmirio, l'area marina protetta alle porte di Siracusa. Si chiude a Ortigia, un'ultima notte nel cuore della città vecchia.",
       "Otto giorni, sette notti. Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene - dimore che non assomigliano a nessun villaggio turistico, ristoranti dove il pesce arriva la mattina stessa. Il resto appartiene a chi viaggia."
     ],
 
     percorso: {
-      intro: "Marina di Ragusa per due notti, Portopalo di Capo Passero per due, il Plemmirio per due, Ortigia per l'ultima. Le città patrimonio UNESCO - Ragusa, Modica, Noto - si visitano in giornata dalla costa.",
+      intro: "Marina di Ragusa per due notti, Portopalo di Capo Passero per due, il Plemmirio per due, Ortigia per l'ultima. Le città patrimonio UNESCO (Ragusa, Modica, Noto) si visitano in giornata dalla costa.",
       giorni: [
         { giorno: "Giorno primo", titolo: "Marina di Ragusa", km: "", testo: "Arrivo, il lungomare, la spiaggia Bandiera Blu." },
         { giorno: "Giorno secondo", titolo: "Ragusa Ibla e Modica", km: "in giornata", testo: "Il barocco delle due città, andata e ritorno dalla costa." },
@@ -898,7 +898,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno terzo",
         titolo: "Verso Portopalo di Capo Passero",
         paragrafi: [
-          "Si scende lungo la costa, un'ora abbondante, fino alla punta più a sud della Sicilia continentale. Castello Tafuri - residenza storica del 1935 accanto alla vecchia tonnara, letteralmente sul mare - diventa la base per i prossimi due giorni. Nel tardo pomeriggio, una prima uscita verso il Faro di Cozzo Spadaro, a pochi minuti a piedi."
+          "Si scende lungo la costa, un'ora abbondante, fino alla punta più a sud della Sicilia continentale. Castello Tafuri (residenza storica del 1935 accanto alla vecchia tonnara, letteralmente sul mare) diventa la base per i prossimi due giorni. Nel tardo pomeriggio, una prima uscita verso il Faro di Cozzo Spadaro, a pochi minuti a piedi."
         ],
         note: ["Si dorme a Portopalo di Capo Passero, al Castello Tafuri (prima delle due notti)."],
         ristoranti: [],
@@ -909,7 +909,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Vendicari, Marzamemi, l'Isola delle Correnti",
         paragrafi: [
           "Da Castello Tafuri, tutto è a portata di mano: la Riserva di Vendicari, con la tonnara dismessa e le spiagge di Calamosche ed Eloro; Marzamemi, borgo di pescatori con le case colorate intorno a Piazza Regina Margherita; l'Isola delle Correnti, dove lo Ionio e il Mediterraneo si incontrano. Si pranza a Marzamemi, si cena magari senza muoversi affatto - il ristorante del Castello guarda direttamente il mare.",
-          "Prima che diventasse un borgo da cartolina, questo tratto di costa viveva della mattanza: la pesca del tonno rosso, praticata con lo stesso sistema di reti a camere - la tonnara - che i Fenici portarono nel Mediterraneo. Il tonno lavorato dalla famiglia Campisi - ventresca, bottarga, mosciame - è ancora oggi il modo più diretto per assaggiarne l'eredità."
+          "Prima che diventasse un borgo da cartolina, questo tratto di costa viveva della mattanza: la pesca del tonno rosso, praticata con lo stesso sistema di reti a camere, la tonnara, che i Fenici portarono nel Mediterraneo. Il tonno lavorato dalla famiglia Campisi (ventresca, bottarga, mosciame) è ancora oggi il modo più diretto per assaggiarne l'eredità."
         ],
         note: [
           "Si dorme di nuovo al Castello Tafuri.",
@@ -922,7 +922,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno quinto",
         titolo: "Verso il Plemmirio, con Noto sulla strada",
         paragrafi: [
-          "Si risale la costa verso nord, con una sosta a Noto: il Corso illuminato nel tardo pomeriggio, la Cattedrale di San Nicolò, via Nicolaci con i suoi balconi barocchi. Si prosegue poi fino al Plemmirio, l'area marina protetta alle porte di Siracusa, dove Dimora Caiammari - villa nobiliare del Seicento in un giardino botanico storico - accoglie per le prossime due notti."
+          "Si risale la costa verso nord, con una sosta a Noto: il Corso illuminato nel tardo pomeriggio, la Cattedrale di San Nicolò, via Nicolaci con i suoi balconi barocchi. Si prosegue poi fino al Plemmirio, l'area marina protetta alle porte di Siracusa, dove Dimora Caiammari (villa nobiliare del Seicento in un giardino botanico storico) accoglie per le prossime due notti."
         ],
         note: ["Si dorme al Plemmirio, a Dimora Caiammari (prima delle due notti)."],
         ristoranti: [],
@@ -932,7 +932,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno sesto",
         titolo: "Il Plemmirio e la Neapolis",
         paragrafi: [
-          "Il mattino si dedica all'Area Marina Protetta del Plemmirio, fra calette e scogliere; nel pomeriggio, il Parco Archeologico della Neapolis - il Teatro Greco, l'Orecchio di Dionisio - e il Museo Paolo Orsi. La cena si fa a Ognina, il porticciolo a pochi minuti da Dimora Caiammari, con il pesce che arriva la mattina stessa."
+          "Il mattino si dedica all'Area Marina Protetta del Plemmirio, fra calette e scogliere; nel pomeriggio, il Parco Archeologico della Neapolis (il Teatro Greco, l'Orecchio di Dionisio) e il Museo Paolo Orsi. La cena si fa a Ognina, il porticciolo a pochi minuti da Dimora Caiammari, con il pesce che arriva la mattina stessa."
         ],
         note: [
           "Si dorme di nuovo a Dimora Caiammari.",
@@ -946,7 +946,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Il Fiume Ciane, le Saline, e l'ultima notte a Ortigia",
         paragrafi: [
           "Prima di lasciare il Plemmirio, un'ultima uscita: la Riserva Naturale Orientata del Fiume Ciane, l'unico luogo in Europa dove il papiro cresce spontaneo lungo un corso d'acqua dolce, si visita in barca a remi risalendo la corrente fra le canne. Poco distante, le Saline di Siracusa, dove nidificano ancora i fenicotteri. Antonio Vella, di una famiglia di barcaioli locali, accompagna entrambe le escursioni.",
-          "Nel primo pomeriggio, ultimo trasferimento - dieci minuti dal Plemmirio a Ortigia. Palazzo Salomone, a pochi passi dal Castello Maniace e da Piazza Duomo, ospita per l'ultima notte - e al suo interno, il ristorante Cortile Spirito Santo dello chef Giuseppe Torrisi porta una Stella Michelin proprio nel cuore della città vecchia. Il resto del pomeriggio si passa fra il mercato di via Trento, il Duomo costruito dentro il tempio di Atena, e un ultimo bagno dalle scalette."
+          "Nel primo pomeriggio, ultimo trasferimento - dieci minuti dal Plemmirio a Ortigia. Palazzo Salomone, a pochi passi dal Castello Maniace e da Piazza Duomo, ospita per l'ultima notte. Al suo interno, il ristorante Cortile Spirito Santo dello chef Giuseppe Torrisi porta una Stella Michelin proprio nel cuore della città vecchia. Il resto del pomeriggio si passa fra il mercato di via Trento, il Duomo costruito dentro il tempio di Atena, e un ultimo bagno dalle scalette."
         ],
         note: [
           "Si dorme a Ortigia, a Palazzo Salomone.",
@@ -1012,13 +1012,13 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       approfondimenti: [
         {
           titolo: "La tonnara, da Portopalo a Marzamemi",
-          testo: "Prima che diventasse un borgo da cartolina, questo tratto di costa viveva della mattanza: la pesca del tonno rosso, praticata con lo stesso sistema di reti a camere - la tonnara - che i Fenici portarono nel Mediterraneo. La Tonnara di Marzamemi, oggi location per cene ed eventi, e quella di Portopalo, accanto a cui sorge Castello Tafuri, restano i segni più visibili di un'economia che ha modellato ogni paese di questa costa per secoli. Il tonno lavorato dalla famiglia Campisi - ventresca, bottarga, mosciame - è ancora oggi il modo più diretto per assaggiarne l'eredità."
+          testo: "Prima che diventasse un borgo da cartolina, questo tratto di costa viveva della mattanza: la pesca del tonno rosso, praticata con lo stesso sistema di reti a camere, la tonnara, che i Fenici portarono nel Mediterraneo. La Tonnara di Marzamemi, oggi location per cene ed eventi, e quella di Portopalo, accanto a cui sorge Castello Tafuri, restano i segni più visibili di un'economia che ha modellato ogni paese di questa costa per secoli. Il tonno lavorato dalla famiglia Campisi (ventresca, bottarga, mosciame) è ancora oggi il modo più diretto per assaggiarne l'eredità."
         }
       ],
 
       aTavola: {
         titolo: "Lo stesso mare, quattro registri diversi",
-        testo: "A Marina di Ragusa la cucina resta quella semplice delle spiagge siciliane: pesce alla griglia, pasta con le vongole, poco altro. A Portopalo e Marzamemi il tonno domina ogni carta, crudo o cotto, spesso nella stessa giornata in cui è stato pescato. Salendo al Plemmirio il registro si fa più conviviale, aperitivi lunghi e piatti da condividere guardando il tramonto. A Ortigia, infine, la cucina di mare raggiunge il suo punto più alto: una Stella Michelin, a pochi passi dal Duomo, chiude il viaggio con lo stesso ingrediente - il pesce di questa costa - trattato con la massima cura possibile."
+        testo: "A Marina di Ragusa la cucina resta quella semplice delle spiagge siciliane: pesce alla griglia, pasta con le vongole, poco altro. A Portopalo e Marzamemi il tonno domina ogni carta, crudo o cotto, spesso nella stessa giornata in cui è stato pescato. Salendo al Plemmirio il registro si fa più conviviale, aperitivi lunghi e piatti da condividere guardando il tramonto. A Ortigia, infine, la cucina di mare raggiunge il suo punto più alto: una Stella Michelin, a pochi passi dal Duomo, chiude il viaggio con lo stesso ingrediente, il pesce di questa costa, trattato con la massima cura possibile."
       }
     },
 
@@ -1051,7 +1051,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     },
 
     apertura: [
-      "Se la Val di Noto racconta il barocco e il mare del sud-est, la Val Dèmona - la terza delle antiche valli in cui gli arabi divisero la Sicilia, quella che prende il nome da un misterioso insediamento medievale, la Dèmona - racconta tutt'altro: il vulcano più attivo d'Europa che incombe su ogni paesaggio, una città barocca costruita di pietra lavica, e la cittadina che dal Settecento incanta viaggiatori di ogni provenienza.",
+      "Se la Val di Noto racconta il barocco e il mare del sud-est, la Val Dèmona (la terza delle antiche valli in cui gli arabi divisero la Sicilia, quella che prende il nome da un misterioso insediamento medievale, la Dèmona) racconta tutt'altro: il vulcano più attivo d'Europa che incombe su ogni paesaggio, una città barocca costruita di pietra lavica, e la cittadina che dal Settecento incanta viaggiatori di ogni provenienza.",
       "Tre basi, scelte con lo stesso criterio della Val di Noto costiera: mai un resort, sempre un indirizzo con una storia propria. Si comincia a Catania, scavata letteralmente nelle mura di fortificazione di Carlo V. Si sale poi a Riposto, dove un antico palmento per la pigiatura dell'uva guarda insieme l'Etna e il mare. Si chiude a Taormina, nella pensione di famiglia che ospita viaggiatori dal 1905.",
       "Sei giorni, cinque notti. Quello che segue non è una classifica. È un percorso possibile. Il resto appartiene a chi viaggia."
     ],
@@ -1073,7 +1073,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno primo",
         titolo: "Catania, la città di pietra nera",
         paragrafi: [
-          "Catania si costruisce e ricostruisce da sempre con la stessa pietra che la minaccia: la lava dell'Etna, incisa nei palazzi barocchi dopo il terremoto del 1693. In Piazza del Duomo, 'u Liotru - l'elefantino di pietra lavica, simbolo della città - sorveglia la Cattedrale di Sant'Agata, costruita sopra terme romane. Poche centinaia di metri più su, via Crociferi allinea quattro chiese barocche in fila, la strada più bella della città."
+          "Catania si costruisce e ricostruisce da sempre con la stessa pietra che la minaccia: la lava dell'Etna, incisa nei palazzi barocchi dopo il terremoto del 1693. In Piazza del Duomo, 'u Liotru (l'elefantino di pietra lavica, simbolo della città) sorveglia la Cattedrale di Sant'Agata, costruita sopra terme romane. Poche centinaia di metri più su, via Crociferi allinea quattro chiese barocche in fila, la strada più bella della città."
         ],
         note: [
           "Si dorme a Catania, a Bastiò Suites.",
@@ -1097,7 +1097,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno terzo",
         titolo: "Le strade del vino dell'Etna",
         paragrafi: [
-          "Giornata dedicata al versante orientale del vulcano, dove la denominazione Etna DOC produce, su terrazzamenti di lava nera, alcuni dei rossi più originali d'Italia - Nerello Mascalese e Nerello Cappuccio, spesso vinificati come fossero Borgogna. A Passopisciaro, in Contrada Feudo di Mezzo, Federico Graziani - ex miglior sommelier d'Italia, oggi vignaiolo - lavora vigne prefillossera di oltre cent'anni per il suo Profumo di Vulcano; il terzo vino della cantina, Mareneve, prende il nome proprio dall'ossimoro fra il fuoco del vulcano e la neve che lo ricopre d'inverno. Diverse cantine della zona, compresa la sua, si visitano su prenotazione diretta. La sera, la cena resta dentro Zash: il ristorante, guidato dallo chef Giuseppe Raciti, ha una Stella Michelin dal 2019."
+          "Giornata dedicata al versante orientale del vulcano, dove la denominazione Etna DOC produce, su terrazzamenti di lava nera, alcuni dei rossi più originali d'Italia - Nerello Mascalese e Nerello Cappuccio, spesso vinificati come fossero Borgogna. A Passopisciaro, in Contrada Feudo di Mezzo, Federico Graziani (ex miglior sommelier d'Italia, oggi vignaiolo) lavora vigne prefillossera di oltre cent'anni per il suo Profumo di Vulcano; il terzo vino della cantina, Mareneve, prende il nome proprio dall'ossimoro fra il fuoco del vulcano e la neve che lo ricopre d'inverno. Diverse cantine della zona, compresa la sua, si visitano su prenotazione diretta. La sera, la cena resta dentro Zash: il ristorante, guidato dallo chef Giuseppe Raciti, ha una Stella Michelin dal 2019."
         ],
         note: [
           "Si dorme di nuovo a Zash.",
@@ -1123,7 +1123,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno quinto",
         titolo: "Taormina",
         paragrafi: [
-          "Il Teatro Antico, costruito dai greci e ampliato dai romani, resta il punto più alto della città - e il palcoscenico con la vista più famosa di Sicilia, l'Etna che fa da sfondo naturale al proscenio. Il Corso Umberto attraversa il centro storico da Porta Messina a Porta Catania; da Piazza IX Aprile, una terrazza panoramica si affaccia sul golfo. Isola Bella, la piccola penisola collegata alla terraferma da una lingua di sabbia che appare e scompare con le maree, si raggiunge in funivia o a piedi.",
+          "Il Teatro Antico, costruito dai greci e ampliato dai romani, resta il punto più alto della città, e il palcoscenico con la vista più famosa di Sicilia, l'Etna che fa da sfondo naturale al proscenio. Il Corso Umberto attraversa il centro storico da Porta Messina a Porta Catania; da Piazza IX Aprile, una terrazza panoramica si affaccia sul golfo. Isola Bella, la piccola penisola collegata alla terraferma da una lingua di sabbia che appare e scompare con le maree, si raggiunge in funivia o a piedi.",
           "La sera si cena da Tischi Toschi, la trattoria gourmet di Luca Casablanca: pochi coperti, filosofia Slow Food, gli stessi sapori che secondo più fonti restano fra i più autentici di tutta la città."
         ],
         note: [
@@ -1179,13 +1179,13 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       approfondimenti: [
         {
           titolo: "Il vino dell'Etna",
-          testo: "Sui terrazzamenti di lava nera del versante orientale del vulcano nasce l'Etna DOC, una delle denominazioni più originali d'Italia: altitudini che arrivano a mille metri, suoli vulcanici ricchissimi di minerali, e due vitigni autoctoni - Nerello Mascalese e Nerello Cappuccio - che i produttori più attenti vinificano con la stessa cura riservata ai grandi rossi di Borgogna, tanto che i cru dell'Etna vengono ormai chiamati \"contrade\" proprio in analogia ai climat borgognoni. Le stesse pendici, più in basso, restituiscono anche bianchi minerali da uve Carricante. Un territorio che cambia volto nel giro di poche centinaia di metri di altitudine, come raramente accade altrove."
+          testo: "Sui terrazzamenti di lava nera del versante orientale del vulcano nasce l'Etna DOC, una delle denominazioni più originali d'Italia: altitudini che arrivano a mille metri, suoli vulcanici ricchissimi di minerali, e due vitigni autoctoni, Nerello Mascalese e Nerello Cappuccio, che i produttori più attenti vinificano con la stessa cura riservata ai grandi rossi di Borgogna, tanto che i cru dell'Etna vengono ormai chiamati \"contrade\" proprio in analogia ai climat borgognoni. Le stesse pendici, più in basso, restituiscono anche bianchi minerali da uve Carricante. Un territorio che cambia volto nel giro di poche centinaia di metri di altitudine, come raramente accade altrove."
         }
       ],
 
       aTavola: {
         titolo: "Dalla pietra lavica al mare",
-        testo: "A Catania la cucina resta quella di città: la pasta alla Norma, che qui è nata e che deve il suo nome a Bellini, gli arancini con la punta, le cartocciate di rosticceria. Salendo verso l'Etna il registro si fa più ricco - funghi, formaggi di montagna, i vini rossi strutturati dei terrazzamenti lavici - mentre la cucina di Zash aggiunge agli ingredienti di terra il pescato del vicino porto di Riposto. A Taormina, infine, la tavola guarda soprattutto al mare: pesce fresco, la pasta alla siracusana rivisitata, e la stessa attenzione alle materie prime che ha reso l'isola una delle mete gastronomiche più interessanti del Mediterraneo."
+        testo: "A Catania la cucina resta quella di città: la pasta alla Norma, che qui è nata e che deve il suo nome a Bellini, gli arancini con la punta, le cartocciate di rosticceria. Salendo verso l'Etna il registro si fa più ricco (funghi, formaggi di montagna, i vini rossi strutturati dei terrazzamenti lavici) mentre la cucina di Zash aggiunge agli ingredienti di terra il pescato del vicino porto di Riposto. A Taormina, infine, la tavola guarda soprattutto al mare: pesce fresco, la pasta alla siracusana rivisitata, e la stessa attenzione alle materie prime che ha reso l'isola una delle mete gastronomiche più interessanti del Mediterraneo."
       }
     },
 
@@ -1275,7 +1275,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno quarto",
         titolo: "Monreale",
         paragrafi: [
-          "Dieci chilometri a sud, Monreale custodisce uno dei capolavori assoluti dell'arte medievale: il Duomo, inaugurato nel 1174 da Guglielmo II, ha oltre seimilatrecento metri quadrati di mosaici dorati che raccontano l'Antico e il Nuovo Testamento, un soffitto ligneo a capriate del XII secolo, un pavimento in opus sectile di marmi policromi. Accanto, il chiostro benedettino - duecentoventotto colonne, ciascuna diversa dalle altre - offre un momento di silenzio dopo lo sfarzo della chiesa."
+          "Dieci chilometri a sud, Monreale custodisce uno dei capolavori assoluti dell'arte medievale: il Duomo, inaugurato nel 1174 da Guglielmo II, ha oltre seimilatrecento metri quadrati di mosaici dorati che raccontano l'Antico e il Nuovo Testamento, un soffitto ligneo a capriate del XII secolo, un pavimento in opus sectile di marmi policromi. Accanto, il chiostro benedettino (duecentoventotto colonne, ciascuna diversa dalle altre) offre un momento di silenzio dopo lo sfarzo della chiesa."
         ],
         note: [
           "Si dorme di nuovo a Palazzo Brunaccini.",
@@ -1390,7 +1390,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno primo",
         titolo: "Trapani, fra saline e ceramiche",
         paragrafi: [
-          "Palazzo Gatto, dove si dorme per le prime due notti, occupa un edificio del Settecento nel cuore di Trapani, restaurato dall'architetto Simone Micheli e impreziosito da ceramiche di Santo Stefano di Camastra: diciannove camere, un rooftop con vista sulla città, a pochi passi dall'imbarco per le Egadi. Il centro storico si visita in poche ore - le Mura di Tramontana, il lungomare Dante Alighieri - prima di dedicare il tardo pomeriggio alla Riserva Naturale delle Saline di Trapani e Paceco, dove i mulini a vento e le vasche colorate raccontano un mestiere antico quanto la città stessa."
+          "Palazzo Gatto, dove si dorme per le prime due notti, occupa un edificio del Settecento nel cuore di Trapani, restaurato dall'architetto Simone Micheli e impreziosito da ceramiche di Santo Stefano di Camastra: diciannove camere, un rooftop con vista sulla città, a pochi passi dall'imbarco per le Egadi. Il centro storico si visita in poche ore (le Mura di Tramontana, il lungomare Dante Alighieri) prima di dedicare il tardo pomeriggio alla Riserva Naturale delle Saline di Trapani e Paceco, dove i mulini a vento e le vasche colorate raccontano un mestiere antico quanto la città stessa."
         ],
         note: ["Si dorme a Trapani, a Palazzo Gatto (prima delle due notti)."],
         ristoranti: [],
@@ -1400,7 +1400,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno secondo",
         titolo: "Erice",
         paragrafi: [
-          "Settecentocinquanta metri sul livello del mare, Erice guarda Trapani e le Egadi da una posizione che sembra fatta apposta per la contemplazione - non a caso vi sorgeva un tempio dedicato a Venere Ericina, meta di pellegrinaggio in tutto il Mediterraneo antico. Il borgo medievale, con il Castello di Venere e le sue strade acciottolate, si visita a piedi in una mattinata; la funivia da Trapani rende la salita un'esperienza in sé."
+          "Settecentocinquanta metri sul livello del mare, Erice guarda Trapani e le Egadi da una posizione che sembra fatta apposta per la contemplazione. Non a caso vi sorgeva un tempio dedicato a Venere Ericina, meta di pellegrinaggio in tutto il Mediterraneo antico. Il borgo medievale, con il Castello di Venere e le sue strade acciottolate, si visita a piedi in una mattinata; la funivia da Trapani rende la salita un'esperienza in sé."
         ],
         note: ["Si torna a dormire a Palazzo Gatto."],
         ristoranti: [],
@@ -1427,7 +1427,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno quarto",
         titolo: "Selinunte",
         paragrafi: [
-          "Selinunte è il parco archeologico più esteso d'Europa: otto templi dorici, di cui solo uno - il Tempio E - è stato ricostruito, gli altri lasciati come colonne cadute a raccontare da soli il tempo che è passato. L'Acropoli si affaccia direttamente sul mare, e la vista dai templi verso l'acqua resta una delle immagini più forti di tutta la Sicilia greca. La sera si cena a La Foresteria stessa, fra i colori che sfumano dall'azzurro al rosa sopra i vigneti."
+          "Selinunte è il parco archeologico più esteso d'Europa: otto templi dorici, di cui solo uno, il Tempio E, è stato ricostruito, gli altri lasciati come colonne cadute a raccontare da soli il tempo che è passato. L'Acropoli si affaccia direttamente sul mare, e la vista dai templi verso l'acqua resta una delle immagini più forti di tutta la Sicilia greca. La sera si cena a La Foresteria stessa, fra i colori che sfumano dall'azzurro al rosa sopra i vigneti."
         ],
         note: [
           "Si dorme di nuovo a La Foresteria.",
@@ -1453,8 +1453,8 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno sesto",
         titolo: "La Valle dei Templi e la Scala dei Turchi",
         paragrafi: [
-          "La Valle dei Templi è il sito archeologico più vasto al mondo dopo Angkor: il Tempio della Concordia, praticamente intatto dal V secolo a.C., resta l'immagine più fotografata della Sicilia greca, ma l'intera valle - con il Tempio di Giunone, quello di Ercole, e i resti del Tempio di Zeus Olimpico - merita una giornata intera. Nel pomeriggio, la Scala dei Turchi: una falesia di marna bianca modellata dal vento e dal mare in gradoni naturali, il cui nome ricorda le incursioni saracene che qui trovavano un approdo naturale.",
-          "Chi ha tempo e voglia di allungare può spingersi fino a Licata, un'ora abbondante di strada: qui, a La Madia, Pino Cuttaia ha guidato per sette anni La Sicilia di Ulisse - l'associazione che raccoglie molti degli indirizzi di questo itinerario - prima di cedere la presidenza a Tony Lo Coco nel 2024. Tornato in Sicilia nel 2000 dopo anni di formazione in Piemonte, la sua cucina - due Stelle Michelin dal 2009 - si costruisce tutta sulla memoria: \"il mio ingrediente segreto\", dice lui stesso, capace di trasformare un ricordo d'infanzia in un piatto come la Nuvola di Mozzarella, premiata \"piatto dell'anno\" nel 2013."
+          "La Valle dei Templi è il sito archeologico più vasto al mondo dopo Angkor: il Tempio della Concordia, praticamente intatto dal V secolo a.C., resta l'immagine più fotografata della Sicilia greca, ma l'intera valle (con il Tempio di Giunone, quello di Ercole, e i resti del Tempio di Zeus Olimpico) merita una giornata intera. Nel pomeriggio, la Scala dei Turchi: una falesia di marna bianca modellata dal vento e dal mare in gradoni naturali, il cui nome ricorda le incursioni saracene che qui trovavano un approdo naturale.",
+          "Chi ha tempo e voglia di allungare può spingersi fino a Licata, un'ora abbondante di strada: qui, a La Madia, Pino Cuttaia ha guidato per sette anni La Sicilia di Ulisse (l'associazione che raccoglie molti degli indirizzi di questo itinerario) prima di cedere la presidenza a Tony Lo Coco nel 2024. Tornato in Sicilia nel 2000 dopo anni di formazione in Piemonte, la sua cucina, due Stelle Michelin dal 2009, si costruisce tutta sulla memoria: \"il mio ingrediente segreto\", dice lui stesso, capace di trasformare un ricordo d'infanzia in un piatto come la Nuvola di Mozzarella, premiata \"piatto dell'anno\" nel 2013."
         ],
         note: [
           "Si dorme di nuovo a Relais Briuccia.",
@@ -1551,9 +1551,9 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
 
     apertura: [
       "Ci sono itinerari che hanno un senso di marcia, e questo è uno di quelli. Conviene percorrerlo da ovest verso est: cominciare in alto, sull'altopiano ibleo, dove la pietra è chiara e le città stanno appese ai bordi delle gole, e scendere piano verso il mare, fino a Siracusa, dove l'acqua entra dentro la città e non se ne va più.",
-      "La ragione non è soltanto panoramica. Andando in questa direzione anche la tavola racconta una storia con un principio e una fine. Si comincia con la cucina di terra degli Iblei, quella della ricotta appena fatta, del sugo di maiale, del caciocavallo e del cioccolato lavorato a freddo. Si finisce con i ricci di mare e il gambero rosso, con il pesce che a Ortigia si compra al mercato e si mangia a mezzogiorno. Nel mezzo, il tonno di Marzamemi fa da cerniera fra le due cose - e un pasticcere di fama internazionale, a Noto, dà a tutto il percorso un centro gravitazionale che nessuna guida avrebbe previsto qualche decennio fa.",
+      "La ragione non è soltanto panoramica. Andando in questa direzione anche la tavola racconta una storia con un principio e una fine. Si comincia con la cucina di terra degli Iblei, quella della ricotta appena fatta, del sugo di maiale, del caciocavallo e del cioccolato lavorato a freddo. Si finisce con i ricci di mare e il gambero rosso, con il pesce che a Ortigia si compra al mercato e si mangia a mezzogiorno. Nel mezzo, il tonno di Marzamemi fa da cerniera fra le due cose, e un pasticcere di fama internazionale, a Noto, dà a tutto il percorso un centro gravitazionale che nessuna guida avrebbe previsto qualche decennio fa.",
       "Sette giorni sono la misura giusta per non correre. Due notti a Ragusa Ibla e tre a Siracusa evitano di fare e disfare le valigie ogni sera, e lasciano spazio a una giornata intera a Catania, che è un'altra Sicilia ancora: nera di pietra lavica, rumorosa, con l'Etna in fondo a ogni strada.",
-      "Quello che segue non è una classifica e non vuole esserlo. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, gastronomie che friggono al momento, ristoranti stellati che restano fedeli al proprio territorio, case dove si viene accolti da qualcuno che vi abita. Il resto - cosa vedere per primo, dove fermarsi più a lungo, cosa saltare - appartiene a chi viaggia."
+      "Quello che segue non è una classifica e non vuole esserlo. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, gastronomie che friggono al momento, ristoranti stellati che restano fedeli al proprio territorio, case dove si viene accolti da qualcuno che vi abita. Il resto (cosa vedere per primo, dove fermarsi più a lungo, cosa saltare) appartiene a chi viaggia."
     ],
 
     percorso: {
@@ -1591,7 +1591,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Il castello, il faro, la strada barocca",
         paragrafi: [
           "Venti chilometri a ovest, in mezzo alla campagna, il Castello di Donnafugata non è un castello ma la villa ottocentesca di una famiglia che voleva sembrare più antica di quanto fosse. Ha centoventidue stanze, un labirinto di pietra nel parco e un museo del costume che merita il tempo che chiede. È chiuso il lunedì: se il secondo giorno cade di lunedì, basta scambiarlo con il terzo.",
-          "Da lì si scende al mare. A Punta Secca la casa che tutti riconoscono si affaccia direttamente sulla spiaggia, accanto al faro. A Marina di Ragusa, sul lungomare Andrea Doria, Votavota guarda il Mediterraneo da larghe vetrate: una Stella Michelin, lo chef Giuseppe Causarano e il pastry chef Antonio Colombo, un orto proprio - \"Gli Orti del Votavota\" - da cui arrivano molte delle verdure in carta.",
+          "Da lì si scende al mare. A Punta Secca la casa che tutti riconoscono si affaccia direttamente sulla spiaggia, accanto al faro. A Marina di Ragusa, sul lungomare Andrea Doria, Votavota guarda il Mediterraneo da larghe vetrate: una Stella Michelin, lo chef Giuseppe Causarano e il pastry chef Antonio Colombo, un orto proprio, \"Gli Orti del Votavota\", da cui arrivano molte delle verdure in carta.",
           "Il ritorno passa da Scicli. Via Francesco Mormina Penna è una strada breve e senza sbavature, con i palazzi e le chiese allineati come in un disegno; la Chiesa di San Bartolomeo ha un interno che non ci si aspetta dalla facciata, e Palazzo Beneventano espone sulle mensole una processione di mascheroni. Il municipio, per chi ha guardato la serie, è il commissariato."
         ],
         note: [
@@ -1640,8 +1640,8 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Noto al mattino, il Ciane e Ortigia alla sera",
         paragrafi: [
           "Noto fu ricostruita da zero, altrove rispetto alla città distrutta, e questo si vede: è l'unica delle città del Val di Noto pensata tutta insieme, come un progetto. La Cattedrale di San Nicolò chiude la scenografia in cima alla sua scalinata; la cupola crollò nel 1996 ed è stata ricostruita, e oggi si sale. In via Nicolaci, Palazzo Villadorata regge i balconi con mensole scolpite a cavalli, sirene e figure grottesche: è il punto in cui il barocco netino smette di essere composto e si diverte.",
-          "Ma la vera ragione per fermarsi a lungo a Noto ha il nome di un uomo solo: Corrado Assenza. Nato qui nel 1960, cresciuto nel laboratorio di famiglia - il Caffè Sicilia, aperto nel 1892 - si laureò in Agraria a Bologna specializzandosi in apicoltura prima di tornare nel 1985 a guidare l'attività. La sua filosofia, quella di un pasticcere che ragiona da agronomo, gli è valsa le Tre Torte del Gambero Rosso per anni consecutivi, il Premio Veronelli, e nel 2018 un intero episodio di Chef's Table: Pastry su Netflix, che ha reso Noto una meta di culto per i viaggiatori gourmet di tutto il mondo. La sua influenza attraversa anche altri due indirizzi di questo itinerario - Accursio Craparo a Modica e Marco Baglieri qui a Noto, entrambi suoi allievi.",
-          "Prima di lasciare la zona, un'ultima uscita: la Riserva Naturale Orientata del Fiume Ciane, l'unico luogo in Europa dove il papiro cresce spontaneo lungo un corso d'acqua dolce, si visita in barca a remi risalendo la corrente fra le canne. Antonio Vella, di una famiglia di barcaioli locali, accompagna l'escursione, che tocca anche le Saline di Siracusa. Nel pomeriggio, quaranta minuti di strada, e Ortigia: aperitivo sul lungomare, il tramonto dalla Fonte Aretusa - una sorgente d'acqua dolce a due passi dal mare, con i papiri - e la prima cena nell'isola."
+          "Ma la vera ragione per fermarsi a lungo a Noto ha il nome di un uomo solo: Corrado Assenza. Nato qui nel 1960, cresciuto nel laboratorio di famiglia (il Caffè Sicilia, aperto nel 1892), si laureò in Agraria a Bologna specializzandosi in apicoltura prima di tornare nel 1985 a guidare l'attività. La sua filosofia, quella di un pasticcere che ragiona da agronomo, gli è valsa le Tre Torte del Gambero Rosso per anni consecutivi, il Premio Veronelli, e nel 2018 un intero episodio di Chef's Table: Pastry su Netflix, che ha reso Noto una meta di culto per i viaggiatori gourmet di tutto il mondo. La sua influenza attraversa anche altri due indirizzi di questo itinerario - Accursio Craparo a Modica e Marco Baglieri qui a Noto, entrambi suoi allievi.",
+          "Prima di lasciare la zona, un'ultima uscita: la Riserva Naturale Orientata del Fiume Ciane, l'unico luogo in Europa dove il papiro cresce spontaneo lungo un corso d'acqua dolce, si visita in barca a remi risalendo la corrente fra le canne. Antonio Vella, di una famiglia di barcaioli locali, accompagna l'escursione, che tocca anche le Saline di Siracusa. Nel pomeriggio, quaranta minuti di strada, e Ortigia: aperitivo sul lungomare, il tramonto dalla Fonte Aretusa (una sorgente d'acqua dolce a due passi dal mare, con i papiri) e la prima cena nell'isola."
         ],
         note: [
           "Si dorme a Siracusa, in Ortigia (prima delle tre notti).",
@@ -1659,7 +1659,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Catania, o l'Etna",
         paragrafi: [
           "Da Siracusa a Catania è poco più di un'ora, in auto o in treno; il treno risolve il problema del traffico e dei parcheggi, che in città è reale. Conviene partire presto, perché la Pescheria chiude a metà mattina: è un mercato urlato che va in scena dal lunedì al sabato dalle sette alle quattordici, dietro Piazza del Duomo, e attorno al pesce si dispongono banchi di frutta, spezie e formaggi.",
-          "In Piazza del Duomo stanno la fontana con l'elefantino di pietra lavica - 'u Liotru, simbolo della città - e la Cattedrale di Sant'Agata, che poggia su terme romane e custodisce la tomba di Bellini. Poche centinaia di metri più su, via Crociferi allinea quattro chiese barocche una dopo l'altra ed è la strada più bella della città.",
+          "In Piazza del Duomo stanno la fontana con l'elefantino di pietra lavica ('u Liotru, simbolo della città) e la Cattedrale di Sant'Agata, che poggia su terme romane e custodisce la tomba di Bellini. Poche centinaia di metri più su, via Crociferi allinea quattro chiese barocche una dopo l'altra ed è la strada più bella della città.",
           "Chi preferisce la montagna al centro storico può dedicare mezza giornata all'Etna: dal Rifugio Sapienza, un'ora da Catania a milleottocento metri, si raggiungono a piedi i crateri Silvestri, e funivia e fuoristrada salgono più in alto."
         ],
         note: [
@@ -1743,21 +1743,21 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       approfondimenti: [
         {
           titolo: "Gli arancini",
-          testo: "Una questione di lessico, prima di ordinare. Nella Sicilia orientale è arancino, al maschile, e a Catania ha spesso la punta, di forma conica. A Palermo è invece l'arancina, tonda e femminile, e la discussione fra le due sponde dell'isola non si è mai chiusa. Le farciture di partenza sono due, al ragù e al burro; tutte le altre - pistacchio, spinaci e ricotta, nero di seppia, alla Norma - sono arrivate dopo. Lungo questo itinerario, buoni indirizzi si trovano a Ragusa (Aranci, the King of Rice, via Archimede 375), a Noto (Ziu Currao, via G. Salvemini 36; Bread and Panelle Andrea, via Matteo Raeli 7), a Siracusa dentro Ortigia (Antica Giudecca, via della Giudecca 26, forno di famiglia con la fila fuori quasi garantita; U Siciliano, poco distante) e a Catania (Munnu Arancinu, via Lavandaie 36; Serafino, via Musumeci 90; Savia, via Etnea 300, dal 1897)."
+          testo: "Una questione di lessico, prima di ordinare. Nella Sicilia orientale è arancino, al maschile, e a Catania ha spesso la punta, di forma conica. A Palermo è invece l'arancina, tonda e femminile, e la discussione fra le due sponde dell'isola non si è mai chiusa. Le farciture di partenza sono due, al ragù e al burro; tutte le altre (pistacchio, spinaci e ricotta, nero di seppia, alla Norma) sono arrivate dopo. Lungo questo itinerario, buoni indirizzi si trovano a Ragusa (Aranci, the King of Rice, via Archimede 375), a Noto (Ziu Currao, via G. Salvemini 36; Bread and Panelle Andrea, via Matteo Raeli 7), a Siracusa dentro Ortigia (Antica Giudecca, via della Giudecca 26, forno di famiglia con la fila fuori quasi garantita; U Siciliano, poco distante) e a Catania (Munnu Arancinu, via Lavandaie 36; Serafino, via Musumeci 90; Savia, via Etnea 300, dal 1897)."
         },
         {
           titolo: "La colazione: granita e brioche",
-          testo: "Nella Sicilia orientale la granita non è un gelato e non è un dopocena: è la colazione. Si ordina con la brioche col tuppo - il nome viene dal nodo di capelli che le donne portavano sulla nuca - e la si mangia inzuppando, o alternando cucchiaio e morso, secondo scuole che nessuno ha mai conciliato. I gusti d'origine sono mandorla, limone, gelsi e caffè; il pistacchio è arrivato molto dopo, e la cioccolata è una specialità catanese. Il nome più importante di questa tradizione, lungo tutto il percorso, resta però uno solo: Corrado Assenza e il suo Caffè Sicilia a Noto, dove la granita si accompagna a un intero mondo di pasticceria che ha conquistato critici internazionali e una puntata di Netflix. Altri indirizzi affidabili: a Ragusa Ibla, Dolci d'Autore e Pasticceria Iudice; a Modica, Caffè dell'Arte e Gran Bar; a Marina di Ragusa, Coffee delle Rose sul lungomare; a Siracusa, CCA' e DDA' in via Dione, spesso citata come la granita migliore dell'isola; a Catania, Comis Ice Cafè davanti al Teatro Massimo Bellini."
+          testo: "Nella Sicilia orientale la granita non è un gelato e non è un dopocena: è la colazione. Si ordina con la brioche col tuppo (il nome viene dal nodo di capelli che le donne portavano sulla nuca) e la si mangia inzuppando, o alternando cucchiaio e morso, secondo scuole che nessuno ha mai conciliato. I gusti d'origine sono mandorla, limone, gelsi e caffè; il pistacchio è arrivato molto dopo, e la cioccolata è una specialità catanese. Il nome più importante di questa tradizione, lungo tutto il percorso, resta però uno solo: Corrado Assenza e il suo Caffè Sicilia a Noto, dove la granita si accompagna a un intero mondo di pasticceria che ha conquistato critici internazionali e una puntata di Netflix. Altri indirizzi affidabili: a Ragusa Ibla, Dolci d'Autore e Pasticceria Iudice; a Modica, Caffè dell'Arte e Gran Bar; a Marina di Ragusa, Coffee delle Rose sul lungomare; a Siracusa, CCA' e DDA' in via Dione, spesso citata come la granita migliore dell'isola; a Catania, Comis Ice Cafè davanti al Teatro Massimo Bellini."
         },
         {
           titolo: "Il cioccolato, e quello che si porta a casa",
-          testo: "L'Antica Dolceria Bonajuto di Modica, corso Umberto I 159, è la più antica fabbrica di cioccolato dell'isola: le barre si assaggiano prima di comprarle - cannella, peperoncino, sale - e su prenotazione si segue la lavorazione a freddo, dalla fava alla tavoletta. A Marzamemi, la famiglia Campisi lavora il tonno dal 1854: bottarga, ventresca, mosciame, sotto vetro e sotto sale. A Siracusa, il mercato di via Trento - pomodori secchi, capperi, origano, mandorle - resta il posto giusto per gli ultimi acquisti, il mattino della partenza."
+          testo: "L'Antica Dolceria Bonajuto di Modica, corso Umberto I 159, è la più antica fabbrica di cioccolato dell'isola: le barre si assaggiano prima di comprarle (cannella, peperoncino, sale) e su prenotazione si segue la lavorazione a freddo, dalla fava alla tavoletta. A Marzamemi, la famiglia Campisi lavora il tonno dal 1854: bottarga, ventresca, mosciame, sotto vetro e sotto sale. A Siracusa, il mercato di via Trento (pomodori secchi, capperi, origano, mandorle) resta il posto giusto per gli ultimi acquisti, il mattino della partenza."
         }
       ],
 
       aTavola: {
         titolo: "Che cosa cambia, chilometro dopo chilometro",
-        testo: "Sull'altopiano si mangia di terra. I ravioli di ricotta al sugo di maiale sono il piatto d'identità degli Iblei; accanto ci sono i cavati tirati con il pollice, la scaccia ragusana, il caciocavallo ragusano, il coniglio alla stimpirata, e il cioccolato di Modica con le sue 'mpanatigghi. Scendendo verso Noto e la punta dell'isola comincia il passaggio: il tonno di Marzamemi in tutte le sue conserve, la mandorla di Avola, il Nero d'Avola e il Moscato di Noto. E a Noto, più di ogni altro luogo di questo itinerario, la pasticceria di Corrado Assenza dimostra come un ingrediente povero - la mandorla, il gelso, il pistacchio - possa diventare materia di ricerca internazionale senza perdere un grammo della propria origine contadina. A Siracusa il mare prende il sopravvento: spaghetti ai ricci quando è stagione, pasta alla siracusana, gambero rosso e tonno crudi. A Catania si cambia ancora: la pasta alla Norma, le cipolline e le cartocciate di rosticceria, la granita con la brioche che è colazione e non merenda."
+        testo: "Sull'altopiano si mangia di terra. I ravioli di ricotta al sugo di maiale sono il piatto d'identità degli Iblei; accanto ci sono i cavati tirati con il pollice, la scaccia ragusana, il caciocavallo ragusano, il coniglio alla stimpirata, e il cioccolato di Modica con le sue 'mpanatigghi. Scendendo verso Noto e la punta dell'isola comincia il passaggio: il tonno di Marzamemi in tutte le sue conserve, la mandorla di Avola, il Nero d'Avola e il Moscato di Noto. E a Noto, più di ogni altro luogo di questo itinerario, la pasticceria di Corrado Assenza dimostra come un ingrediente povero (la mandorla, il gelso, il pistacchio) possa diventare materia di ricerca internazionale senza perdere un grammo della propria origine contadina. A Siracusa il mare prende il sopravvento: spaghetti ai ricci quando è stagione, pasta alla siracusana, gambero rosso e tonno crudi. A Catania si cambia ancora: la pasta alla Norma, le cipolline e le cartocciate di rosticceria, la granita con la brioche che è colazione e non merenda."
       }
     },
 
@@ -1823,7 +1823,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno secondo",
         titolo: "Pescopennataro, il paese della pietra",
         paragrafi: [
-          "Pescopennataro è a poco più di sei chilometri, ma il paesaggio cambia in fretta: milleduecento metri di quota, boschi di abeti bianchi ormai rari sull'intero Appennino, e un nome - 'il paese della pietra e degli abeti' - che dice già tutto. Il paese sorge su uno sperone roccioso da cui si intravede, nelle giornate limpide, il mare Adriatico.",
+          "Pescopennataro è a poco più di sei chilometri, ma il paesaggio cambia in fretta: milleduecento metri di quota, boschi di abeti bianchi ormai rari sull'intero Appennino, e un nome ('il paese della pietra e degli abeti') che dice già tutto. Il paese sorge su uno sperone roccioso da cui si intravede, nelle giornate limpide, il mare Adriatico.",
           "Al Museo Civico della Pietra 'Chiara Marinelli' si ripercorre una tradizione di scalpellini che risale al Medioevo - una scuola per la lavorazione della pietra fu aperta qui già nel Settecento. L'ultimo maestro scalpellino del paese è scomparso di recente: resta il museo, e resta il Parco di Pinocchio, un sentiero nel bosco punteggiato di sculture nate da due simposi internazionali."
         ],
         note: ["Il Museo della Pietra richiede prenotazione.", "Si dorme di nuovo a Borgo Tufi.", "Pranzo o cena - L'Abete Bianco, ristorante-parco tra gli abeti, Via Turistica 99."],
@@ -1834,7 +1834,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno terzo",
         titolo: "Frosolone e Vastogirardi",
         paragrafi: [
-          "Frosolone è un'altra Italia rispetto a Pescopennataro: qui la pietra lascia il posto all'acciaio. La tradizione della forgiatura arriva nel Quattrocento con artigiani veneziani, e nell'Ottocento i coltelli e i rasoi di Frosolone competevano - la citazione è di Benedetto Croce - con quelli di Toledo e Sheffield. Al Museo dei Ferri Taglienti si può ancora guardare un fabbro al lavoro sull'incudine, la stessa tecnica di sempre. Poco distante, la bottega di Rocco Petrunti tiene viva la tradizione di famiglia dal 1800.",
+          "Frosolone è un'altra Italia rispetto a Pescopennataro: qui la pietra lascia il posto all'acciaio. La tradizione della forgiatura arriva nel Quattrocento con artigiani veneziani, e nell'Ottocento i coltelli e i rasoi di Frosolone competevano (la citazione è di Benedetto Croce) con quelli di Toledo e Sheffield. Al Museo dei Ferri Taglienti si può ancora guardare un fabbro al lavoro sull'incudine, la stessa tecnica di sempre. Poco distante, la bottega di Rocco Petrunti tiene viva la tradizione di famiglia dal 1800.",
           "Una storia laterale vale la deviazione: due famiglie di emigranti frosolonesi, i Miranda e i Paolantonio, fondarono a Providence, negli Stati Uniti, quelle che diventarono l'Imperial Knife e la Colonial Knife Company - tra le più grandi coltellerie del mondo del Novecento, nate dal sapere portato via da questo paese di montagna.",
           "Il pomeriggio porta a Vastogirardi, altro paese di pastori e casari - è qui, al Caseificio Fonte Luna, che si lavora ancora a mano il caciocavallo di montagna, a milleduecento metri di quota. Poco fuori dal centro, in un prato circondato da faggi, restano i resti di un tempio sannitico del secondo secolo avanti Cristo: un podio in pietra su cui, secoli dopo, fu costruita una chiesa medievale dedicata a Sant'Angelo. Nessuna recinzione, nessun biglietto - solo il rumore del Trigno che nasce lì vicino."
         ],
@@ -1927,7 +1927,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         titolo: "Arrivo, Forio",
         paragrafi: [
           "Il traghetto Caremar o l'aliscafo Alilauro da Napoli impiegano tra un'ora e un'ora e quaranta, a seconda della scelta. Ischia si presenta da lontano con il profilo del Monte Epomeo, poi via via i colori dei paesi che si affacciano sul mare. Il check-in a Umberto a Mare è già un primo assaggio: undici camere incastonate nel promontorio del Soccorso, a venti metri dalla chiesa omonima, con il mare come unico vero arredo.",
-          "Il resto del pomeriggio si passa a piedi per il centro storico di Forio, fino ai bastioni: è qui, al tramonto, che si vede - nelle giornate più limpide - il leggendario raggio verde, l'ultimo lampo di luce quando il sole tocca l'orizzonte."
+          "Il resto del pomeriggio si passa a piedi per il centro storico di Forio, fino ai bastioni: è qui, al tramonto, che si vede (nelle giornate più limpide) il leggendario raggio verde, l'ultimo lampo di luce quando il sole tocca l'orizzonte."
         ],
         note: ["Si dorme a Umberto a Mare (prima delle cinque notti).", "Cena - Umberto a Mare, il ristorante dell'albergo stesso."],
         ristoranti: ["Umberto a Mare"],
@@ -1937,7 +1937,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno secondo",
         titolo: "I Giardini La Mortella",
         paragrafi: [
-          "Nel 1956 Susana Walton, moglie argentina del compositore inglese William Walton, chiamò il paesaggista Russell Page - grande ammiratore della sua musica - per disegnare un giardino tra le rocce vulcaniche del promontorio di Zaro. Page tracciò la Valle, il giardino più basso, subtropicale e umido; la Collina, terrazzata a muri a secco, restò invece opera di Lady Walton stessa, che vi lavorò per oltre cinquant'anni seguendo solo la propria ispirazione. Aperto al pubblico dal 1991, il giardino prende il nome dai cespugli di mirto - 'mortella', in dialetto - che crescevano tra le rocce prima che diventassero altro.",
+          "Nel 1956 Susana Walton, moglie argentina del compositore inglese William Walton, chiamò il paesaggista Russell Page, grande ammiratore della sua musica, per disegnare un giardino tra le rocce vulcaniche del promontorio di Zaro. Page tracciò la Valle, il giardino più basso, subtropicale e umido; la Collina, terrazzata a muri a secco, restò invece opera di Lady Walton stessa, che vi lavorò per oltre cinquant'anni seguendo solo la propria ispirazione. Aperto al pubblico dal 1991, il giardino prende il nome dai cespugli di mirto ('mortella', in dialetto) che crescevano tra le rocce prima che diventassero altro.",
           "Non è un caso che la sera si torni a cena da Danì Maison, qualche giorno dopo: anche lì, dietro la casa di famiglia di Nino Di Costanzo, un giardino curato con la stessa pazienza ossessiva accompagna l'ingresso al ristorante. Nessun legame storico tra i due - solo la stessa cura, applicata a distanza di decenni e di scopi diversi."
         ],
         note: ["Si dorme di nuovo a Umberto a Mare.", "Il giardino richiede la prenotazione online, verificare i giorni di apertura (mar/gio/sab/dom)."],
@@ -1950,7 +1950,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         label: "Giorno terzo",
         titolo: "Ischia Ponte e il Castello Aragonese",
         paragrafi: [
-          "Il Castello Aragonese è un'isola nell'isola: uno scoglio di tufo alto oltre cento metri, collegato a Ischia Ponte da un ponte di pietra voluto da Alfonso d'Aragona nel 1441. Venticinque secoli di storia si accumulano tra le sue mura - fortezza, residenza reale, convento di clausura, carcere borbonico - fino a diventare, oggi, il monumento più visitato dell'isola: cattedrale, giardini pensili, il Museo delle Torture, una terrazza panoramica sull'intero golfo di Napoli.",
+          "Il Castello Aragonese è un'isola nell'isola: uno scoglio di tufo alto oltre cento metri, collegato a Ischia Ponte da un ponte di pietra voluto da Alfonso d'Aragona nel 1441. Venticinque secoli di storia si accumulano tra le sue mura (fortezza, residenza reale, convento di clausura, carcere borbonico) fino a diventare, oggi, il monumento più visitato dell'isola: cattedrale, giardini pensili, il Museo delle Torture, una terrazza panoramica sull'intero golfo di Napoli.",
           "Prima di risalire in auto, una tappa al Panificio Boccia, a cinquanta metri dal castello: attivo dal 1938, quattro generazioni della stessa famiglia, è qui che nasce il pane usato per la zingara ischitana, il crostone di prosciutto crudo e fior di latte diventato un classico dell'isola."
         ],
         note: ["Si dorme un'altra volta a Umberto a Mare.", "Il Castello chiude per manutenzione da inizio gennaio a inizio marzo: verificare prima di partire.", "Cena - Il Saturnino, sul porto di Forio."],
@@ -2016,7 +2016,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       },
       approfondimenti: [
         { titolo: "Il giardino di Susana Walton", testo: "Cinquant'anni di lavoro personale, dopo l'impianto iniziale di Russell Page, hanno trasformato La Mortella in uno dei giardini privati più celebrati d'Italia. William Walton è sepolto lì, in una roccia del giardino, con un'iscrizione che ricorda il lavoro comune con la moglie." },
-        { titolo: "Duemilacinquecento anni in una rocca", testo: "Dal 474 a.C. a oggi, il Castello Aragonese ha attraversato praticamente ogni dominazione del Mediterraneo occidentale - greci, romani, angioini, aragonesi - fino a diventare, nel Settecento, un piccolo borgo autosufficiente di quasi duemila abitanti dentro le sue mura." },
+        { titolo: "Duemilacinquecento anni in una rocca", testo: "Dal 474 a.C. a oggi, il Castello Aragonese ha attraversato praticamente ogni dominazione del Mediterraneo occidentale (greci, romani, angioini, aragonesi) fino a diventare, nel Settecento, un piccolo borgo autosufficiente di quasi duemila abitanti dentro le sue mura." },
         { titolo: "Un'isola di sorgenti", testo: "Ischia conta più parchi termali di qualunque altra isola italiana: da Nitrodi, sacra già ai greci, ai grandi giardini-stabilimento come Negombo, la cura dell'acqua calda è una costante della sua storia quanto la vite o la pesca." }
       ]
     },

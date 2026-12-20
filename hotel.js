@@ -2445,7 +2445,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.monteborre.it/",
-    "note": "Sette camere con i nomi delle città vicine - Ferrara, Modena, Bologna, Firenze, Venezia - camino del 1800, sauna e piscina 🌳",
+    "note": "Sette camere con i nomi delle città vicine (Ferrara, Modena, Bologna, Firenze, Venezia), camino del 1800, sauna e piscina 🌳",
     "mappa": "Via Monteborre 8, Cento, FE"
   },
   {

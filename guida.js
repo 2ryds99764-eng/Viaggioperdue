@@ -6874,7 +6874,7 @@ var GUIDA=[
     "tel": "+41 21 634 05 05",
     "telefono": "+41 21 634 05 05",
     "web": "https://www.restaurantcrissier.com/",
-    "note": "Fondato nel 1955, quattro chef consecutivi con tre Stelle Michelin - Frédy Girardet, Philippe Rochat, Benoît Violier, oggi Franck Giovannini - un museo interno ne ripercorre la storia 💎 👑",
+    "note": "Fondato nel 1955, quattro chef consecutivi con tre Stelle Michelin (Frédy Girardet, Philippe Rochat, Benoît Violier, oggi Franck Giovannini); un museo interno ne ripercorre la storia 💎 👑",
     "mappa": "Rue d'Yverdon 1, Crissier, VD"
   },
   {
