@@ -1,4 +1,4 @@
-/* T42 · VIAGGIOPERDUE — MAPPA INTELLIGENTE
+/* T42 · VIAGGIOPERDUE - MAPPA INTELLIGENTE
    Sovrascrive urlMappa() con versione device-aware.
    Apple Mappe su iPhone/iPad/Mac, Google Maps altrove. */
 function urlMappa(q, lat, lng) {

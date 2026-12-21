@@ -1,4 +1,4 @@
-/* lenis-liscio.js — scroll fluido (Lenis), senza GSAP.
+/* lenis-liscio.js - scroll fluido (Lenis), senza GSAP.
    Per pagine senza testo narrativo lungo da animare (index.html, itinerari.html):
    solo smoothing dello scroll nativo, nessuna animazione di entrata. */
 (function () {

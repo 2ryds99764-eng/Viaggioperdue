@@ -1,8 +1,8 @@
-/* T42 VIAGGIOPERDUE — ITINERARI DI VIAGGIO
+/* T42 VIAGGIOPERDUE - ITINERARI DI VIAGGIO
    Schema: T42.itinerari["chiave"] = { ... }
    Collegato a storia.html?s=<raccontoCollegato> per il rimando incrociato,
    e a GUIDA (guida.js) per nome, per riusare automaticamente i contatti
-   dei ristoranti già presenti nella guida — senza duplicare i dati. */
+   dei ristoranti già presenti nella guida - senza duplicare i dati. */
 
 T42.itinerari = Object.assign({}, T42.itinerari, {
 

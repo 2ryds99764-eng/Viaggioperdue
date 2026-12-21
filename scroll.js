@@ -1,4 +1,4 @@
-/* scroll.js — scroll fluido (Lenis) + entrata paragrafi (GSAP ScrollTrigger)
+/* scroll.js - scroll fluido (Lenis) + entrata paragrafi (GSAP ScrollTrigger)
    Attivo solo su storia.html. Attende che motore.js popoli #storia-corpo
    prima di inizializzare, così non anima un contenitore vuoto. */
 (function () {

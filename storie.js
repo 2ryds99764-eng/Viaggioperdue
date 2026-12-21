@@ -1,5 +1,5 @@
 /* ===================================================================
-   T42 — VIAGGIOPERDUE · LE STORIE LUNGHE DEI LUOGHI
+   T42 - VIAGGIOPERDUE · LE STORIE LUNGHE DEI LUOGHI
    ===================================================================
 
    Le storie della pagina storia.html?s=... (spostate qui da dati.js perché

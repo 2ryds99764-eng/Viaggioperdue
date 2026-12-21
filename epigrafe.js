@@ -1,4 +1,4 @@
-/* T42 · VIAGGIOPERDUE — EPIGRAFI
+/* T42 · VIAGGIOPERDUE - EPIGRAFI
    File separato per il supporto epigrafi nelle storie.
    Si carica dopo motore.js e dati.js. */
 document.addEventListener("DOMContentLoaded", function () {

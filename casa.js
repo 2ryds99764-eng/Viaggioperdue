@@ -1,4 +1,4 @@
-/* T42 · VIAGGIOPERDUE — SIMBOLO CASA */
+/* T42 · VIAGGIOPERDUE - SIMBOLO CASA */
 var casaInterval = setInterval(function () {
   var links = document.querySelectorAll("a.ritorno");
   if (links.length > 0) {

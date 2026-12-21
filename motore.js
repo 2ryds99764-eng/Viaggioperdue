@@ -1,5 +1,5 @@
 /* ===================================================================
-   T42 · VIAGGIOPERDUE — MOTORE DEL SITO
+   T42 · VIAGGIOPERDUE - MOTORE DEL SITO
    Costruisce le pagine leggendo i contenuti da dati.js.
    Non è necessario modificare questo file per aggiornare i contenuti.
 =================================================================== */

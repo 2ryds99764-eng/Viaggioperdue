@@ -1,4 +1,4 @@
-/* T42 · VIAGGIOPERDUE — CERCA VICINO A TE
+/* T42 · VIAGGIOPERDUE - CERCA VICINO A TE
    Versione semplificata: apre Apple Mappe / Google Maps sulla posizione dell'utente.
    Da perfezionare con Mac per integrazione diretta nella mappa Leaflet. */
 

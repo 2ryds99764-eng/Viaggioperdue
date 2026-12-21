@@ -1,5 +1,5 @@
 /* ===================================================================
-   T42 · VIAGGIOPERDUE — FOGLIO DI STILE
+   T42 · VIAGGIOPERDUE - FOGLIO DI STILE
    Estetica editoriale ispirata al New Yorker.
    Non è necessario modificare questo file per aggiornare i contenuti.
 =================================================================== */
@@ -526,7 +526,7 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
   margin-top: 16px; max-width: 42ch;
 }
 
-/* BANNER STAGIONALE "Pied dans l'eau" — visibile solo giugno-settembre (vedi script in index.html) */
+/* BANNER STAGIONALE "Pied dans l'eau" - visibile solo giugno-settembre (vedi script in index.html) */
 .banner-estate {
   display: none; position: relative; min-height: 60vh; width: 100%; overflow: hidden;
   background: var(--blu-notte);
@@ -839,7 +839,7 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
   margin: 36px 0 80px;
 }
 
-/* scheda singola — impaginazione editoriale */
+/* scheda singola - impaginazione editoriale */
 .scheda {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -1072,7 +1072,7 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
 
 /* piccola correzione: .occhiello dentro le intestazioni stile "storia"
    (usata sia da storia.html sia da itinerario.html) non aveva ancora
-   una regola propria — restava del colore di default invece che blu. */
+   una regola propria - restava del colore di default invece che blu. */
 .storia-intestazione .occhiello {
   font-family: var(--sans);
   font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;

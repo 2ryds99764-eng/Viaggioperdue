@@ -1,4 +1,4 @@
-/* T42 VIAGGIOPERDUE — ESCAPE (weekend fuori rotta, due o tre giorni)
+/* T42 VIAGGIOPERDUE - ESCAPE (weekend fuori rotta, due o tre giorni)
    Schema: T42.escape["slug"] = { ... }
    Pagina di dettaglio: escape.html?e=<slug>
    Pagina elenco: escape-elenco.html */

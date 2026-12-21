@@ -1,4 +1,4 @@
-/* scroll-itinerario.js — scroll fluido (Lenis) + entrata paragrafi (GSAP ScrollTrigger)
+/* scroll-itinerario.js - scroll fluido (Lenis) + entrata paragrafi (GSAP ScrollTrigger)
    Attivo solo su itinerario.html. Attende che motore.js popoli tutti gli 8
    contenitori dinamici prima di inizializzare; se qualcuno resta vuoto
    (sezione opzionale assente per questo itinerario), un timeout di sicurezza

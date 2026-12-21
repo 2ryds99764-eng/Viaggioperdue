@@ -1,5 +1,5 @@
 /* ===================================================================
-   T42 — VIAGGIOPERDUE · ARCHIVIO DEI CONTENUTI
+   T42 - VIAGGIOPERDUE · ARCHIVIO DEI CONTENUTI
    ===================================================================
 
    QUESTO È IL FILE DA MODIFICARE PER AGGIORNARE IL SITO, insieme a
@@ -10,7 +10,7 @@
    --------------------------------
    1. Trova qui sotto la categoria giusta (locande, trattorie, luoghi,
       artigiani, vignaioli).
-   2. Copia un blocco esistente — tutto ciò che sta tra una graffa
+   2. Copia un blocco esistente - tutto ciò che sta tra una graffa
       aperta {  e la graffa chiusa con la virgola  },
    3. Incollalo subito sotto, dentro le parentesi quadre [ ... ].
    4. Cambia i testi tra virgolette. Lascia stare i nomi prima dei due punti
@@ -241,7 +241,7 @@ const T42 = {
         email: "",
         web: "",
         mappa: "Poliform Cafè, Piazza della Scala 5, Milano",
-        lat: 45.4670, lng: 9.1895,   /* coordinate approssimative — correggi con precisione */
+        lat: 45.4670, lng: 9.1895,   /* coordinate approssimative - correggi con precisione */
         storia: "poliform",
         galleria: []
       },
@@ -255,7 +255,7 @@ const T42 = {
         email: "campanini@culatelloandwine.com",
         web: "https://campanini.culatelloandwine.it",
         mappa: "Trattoria Campanini, Via Roncole Verdi 136, Madonna dei Prati, Busseto",
-        lat: 44.9710, lng: 10.1340,   /* coordinate approssimative — correggi con precisione */
+        lat: 44.9710, lng: 10.1340,   /* coordinate approssimative - correggi con precisione */
         storia: "campanini",          /* ← collega la pagina storia.html?s=campanini */
         galleria: [
           "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_4390_gqidie",
@@ -379,7 +379,7 @@ const T42 = {
         email: "",
         web: "https://danimaison.it/it/",
         mappa: "Via Montetignuso 4, Ischia, NA",
-        lat: 40.7484, lng: 13.9411,   /* coordinate approssimative — correggi con precisione */
+        lat: 40.7484, lng: 13.9411,   /* coordinate approssimative - correggi con precisione */
         storia: "dani-maison",
         galleria: [
           "https://res.cloudinary.com/dspgc41gt/image/upload/dgt01608_qd4usf",
@@ -398,7 +398,7 @@ const T42 = {
         email: "",
         web: "https://www.umbertoamare.it/",
         mappa: "Via Soccorso 8, Forio d'Ischia, NA",
-        lat: 40.7333, lng: 13.8564,   /* coordinate approssimative — correggi con precisione */
+        lat: 40.7333, lng: 13.8564,   /* coordinate approssimative - correggi con precisione */
         storia: "umberto-a-mare",
         galleria: [
           "https://res.cloudinary.com/dspgc41gt/image/upload/umberto-galleria-1_hhfdmh",
@@ -417,7 +417,7 @@ const T42 = {
         email: "",
         web: "",
         mappa: "Via Montecorvo 114, Forio, NA",
-        lat: 40.7378, lng: 13.8511,   /* coordinate approssimative — correggi con precisione */
+        lat: 40.7378, lng: 13.8511,   /* coordinate approssimative - correggi con precisione */
         storia: "origini-da-peppina",
         galleria: [
           "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_3778_lvpvrt",
@@ -571,7 +571,7 @@ const T42 = {
         email: "info@mariapiacastelli.it",
         web: "https://www.mariapiacastelli.it",
         mappa: "Azienda Agricola Maria Pia Castelli, Contrada Sant'Isidoro 22, Monte Urano FM",
-        lat: 43.1820, lng: 13.6790,   /* Monte Urano (FM) — approssimative, da affinare */
+        lat: 43.1820, lng: 13.6790,   /* Monte Urano (FM) - approssimative, da affinare */
         storia: "castelli",
       prestoOnline: true,
         galleria: []
@@ -587,7 +587,7 @@ const T42 = {
         email: "info@montedeiragni.com",
         web: "https://www.montedeiragni.com",
         mappa: "Azienda Agricola Monte dei Ragni, Località Marega 3, Fumane VR",
-        lat: 45.5360, lng: 10.8840,   /* Fumane (VR) — approssimativa, da affinare */
+        lat: 45.5360, lng: 10.8840,   /* Fumane (VR) - approssimativa, da affinare */
         storia: "ragni",
       prestoOnline: true,
         galleria: []
@@ -602,7 +602,7 @@ const T42 = {
         email: "burlotto@burlotto.com",
         web: "https://www.burlotto.com",
         mappa: "Azienda Vitivinicola Comm. G. B. Burlotto, Via Vittorio Emanuele II 28, Verduno CN",
-        lat: 44.6480, lng: 7.9760,   /* Verduno (CN) — approssimativa, da affinare */
+        lat: 44.6480, lng: 7.9760,   /* Verduno (CN) - approssimativa, da affinare */
         storia: "burlotto",
       prestoOnline: true,
         galleria: []
@@ -617,7 +617,7 @@ const T42 = {
         email: "",
         web: "",
         mappa: "Tenute Dettori, Strada Provinciale 29 km 10, Sennori SS",
-        lat: 40.7890, lng: 8.5900,   /* Sennori (SS) — approssimativa, da affinare */
+        lat: 40.7890, lng: 8.5900,   /* Sennori (SS) - approssimativa, da affinare */
         storia: "dettori",
       prestoOnline: true,
         galleria: []
@@ -632,7 +632,7 @@ const T42 = {
         email: "info@zidarich.it",
         web: "https://www.zidarich.it",
         mappa: "Azienda Agricola Zidarich, Località Prepotto 23, Duino Aurisina TS",
-        lat: 45.7570, lng: 13.6160,   /* Prepotto / Carso (TS) — approssimativa, da affinare */
+        lat: 45.7570, lng: 13.6160,   /* Prepotto / Carso (TS) - approssimativa, da affinare */
         storia: "zidarich",
       prestoOnline: true,
         galleria: []
@@ -647,7 +647,7 @@ const T42 = {
         email: "info@marcodebartoli.com",
         web: "https://www.marcodebartoli.com",
         mappa: "Marco De Bartoli, Contrada Samperi, Marsala TP",
-        lat: 37.7670, lng: 12.4690,   /* Marsala (TP) — approssimativa, da affinare */
+        lat: 37.7670, lng: 12.4690,   /* Marsala (TP) - approssimativa, da affinare */
         storia: "debartoli",
         galleria: []
       },
@@ -661,7 +661,7 @@ const T42 = {
         email: "",
         web: "https://www.damijanpodversic.com",
         mappa: "Damijan Podversič, Via degli Eroi 33, Gorizia GO",
-        lat: 45.9490, lng: 13.6210,   /* Gorizia (GO) — approssimativa, da affinare */
+        lat: 45.9490, lng: 13.6210,   /* Gorizia (GO) - approssimativa, da affinare */
         storia: "damijan",
       prestoOnline: true,
         galleria: []
@@ -676,7 +676,7 @@ const T42 = {
         email: "",
         web: "",
         mappa: "Azienda Agricola Luigi Tecce, Via Trinità 6, Paternopoli AV",
-        lat: 40.9760, lng: 15.0330,   /* Paternopoli (AV) — approssimativa, da affinare */
+        lat: 40.9760, lng: 15.0330,   /* Paternopoli (AV) - approssimativa, da affinare */
         storia: "tecce",
       prestoOnline: true,
         galleria: []
@@ -691,7 +691,7 @@ const T42 = {
         email: "info@pietrelevate.it",
         web: "",
         mappa: "Azienda Agricola Pietre Levate, Località Bocito, Ottati SA",
-        lat: 40.3760, lng: 15.2480,   /* Ottati (SA) — approssimativa, da affinare */
+        lat: 40.3760, lng: 15.2480,   /* Ottati (SA) - approssimativa, da affinare */
         storia: "pietrelevate",
         galleria: ["https://res.cloudinary.com/dspgc41gt/image/upload/PietreLevate_pietre_f0tqoq","https://res.cloudinary.com/dspgc41gt/image/upload/PietreLevate_campagna_jxlbch","https://res.cloudinary.com/dspgc41gt/image/upload/PietreLevate_vigna_ihmul7"]
       },
