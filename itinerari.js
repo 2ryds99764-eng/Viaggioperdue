@@ -23,7 +23,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       "La chiamano la Divina Costiera da così tanto tempo che è facile dimenticare perché: cinquanta chilometri di strada che si arrampica e scende fra il mare e i Monti Lattari, con ogni curva che apre una vista diversa. Conviene percorrerla da ovest verso est, partendo da Vietri sul Mare, e lasciare che il paesaggio cambi registro un paese alla volta - dalle ceramiche colorate di Vietri alla pesca di Cetara, dal marmo bianco di Amalfi ai giardini sospesi di Ravello, fino ai colori più tranquilli di Praiano e Positano.",
       "Questo itinerario ha un cuore preciso: Amalfi, dove un piatto di pasta più antico di Roma e un dolce nato per errore raccontano insieme la stessa costa, con un filo, il sole, che li lega da decenni. Ma intorno a quel cuore ci sono sei giorni di borghi che meritano lo stesso tempo, non solo un passaggio in auto.",
       "Sette giorni sono la misura giusta per non ridurre la costiera a una serie di soste fotografiche: una notte a Vietri o Cetara, tre ad Amalfi (con Ravello e Tramonti raggiungibili in giornata), due fra Praiano e Positano, chiudendo il cerchio dove la Costiera si fa più mondana senza perdere, se si sa dove guardare, i suoi angoli più quieti.",
-      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, un ristorante che ha aspettato ventun anni prima di rimettere in carta il suo piatto più premiato, botteghe di ceramica, cantine scavate nei terrazzamenti. Il resto (quanto fermarsi a ogni tappa, quale spiaggia scegliere) appartiene a chi viaggia."
+      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, un ristorante che ha aspettato ventun anni prima di rimettere in carta il suo piatto più premiato, botteghe di ceramica, cantine scavate nei terrazzamenti."
     ],
 
     raccontoCollegato: "costiera",
@@ -202,7 +202,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       "Questo itinerario tiene insieme le due metà, con particolare attenzione a due luoghi che da soli meritano il viaggio: la Baia degli Infreschi, una delle spiagge più belle d'Italia secondo Legambiente, raggiungibile solo a piedi o in barca; e il territorio degli Alburni, dove un santuario scavato nella roccia, un borgo fantasma dichiarato Patrimonio UNESCO e un fagiolo bianco coltivato da secoli raccontano un Cilento che i più non vedono mai.",
       "C'è anche un terzo filo, meno visibile ma altrettanto presente: una manciata di produttori (un oleificio, una pasticceria agricola, un pizzaiolo di grani antichi, un vignaiolo, un'azienda di conserve, un coltivatore di fagioli) che si conoscono e si usano a vicenda, spesso senza che il visitatore se ne accorga. Lo stesso olio compare in tre tappe diverse del viaggio; lo stesso fagiolo attraversa l'intero itinerario prima di rivelarsi, l'ultimo giorno, nel campo dove nasce.",
       "Si comincia da Paestum, porta di accesso e sintesi perfetta di questa terra - i templi dorici meglio conservati al mondo, a due passi dal mare e dagli allevamenti che producono la mozzarella più celebre d'Italia. Si scende lungo la costa fino a Scario, dove si dedicano tre giorni alla Baia degli Infreschi e alle gole del Bussento. Si risale infine verso l'interno, attraverso Sant'Angelo a Fasanella e Roscigno Vecchia, fino al cuore degli Alburni: Aquara, dove chiude il viaggio.",
-      "Otto giorni, sette notti, fra costa e montagna. Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo - pescatori diventati ristoratori, un pasticcere di terza generazione, un vignaiolo che ha realizzato il sogno di suo padre. Il resto appartiene a chi viaggia."
+      "Otto giorni, sette notti, fra costa e montagna. Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo - pescatori diventati ristoratori, un pasticcere di terza generazione, un vignaiolo che ha realizzato il sogno di suo padre."
     ],
 
     percorso: {
@@ -427,7 +427,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     apertura: [
       "La Corsica si lascia attraversare una volta sola, se si vuole farlo bene: un giro che parte e torna a Bastia, toccando l'entroterra montano, il sud arcaico del Golfo di Valinco, l'estremo sud fra Bonifacio e Porto-Vecchio, e il cuore selvaggio dell'Alta Rocca prima di richiudersi sulla costa. Dieci giorni, quattro basi, ognuna scelta fra gli indirizzi del Cercle des Grandes Maisons Corses - l'associazione che riunisce gli alberghi più particolari dell'isola, quelli che non assomigliano a nessun altro.",
       "Si comincia e si finisce a Bastia, città portuale che guarda l'Italia più di quanto guardi Parigi. Si sale poi all'unica cittadella dell'interno, Corte, capitale della breve indipendenza corsa. Si scende ad Ajaccio, città di Napoleone, prima di raggiungere il Golfo di Valinco e Sartène, \"la più corsa delle città corse\". Da lì, l'estremo sud: Bonifacio aggrappata alle sue scogliere bianche, e Porto-Vecchio con le spiagge più fotografate dell'isola. Si risale infine attraverso l'Alta Rocca, sotto le Aiguilles di Bavella, prima del ritorno lungo la costa orientale.",
-      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene - ovili di pastori trasformati in ville di lusso, trattorie di famiglia sotto le mura di una cittadella, pasticcerie che aprono la stessa porta dal 1921. Il resto appartiene a chi viaggia."
+      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene - ovili di pastori trasformati in ville di lusso, trattorie di famiglia sotto le mura di una cittadella, pasticcerie che aprono la stessa porta dal 1921."
     ],
 
     percorso: {
@@ -663,7 +663,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       "Ci sono le Langhe che tutti conoscono, quelle di Barolo e Barbaresco, delle Rocche celebri e delle cantine con la lista d'attesa. E c'è una Langa che si scopre solo scendendo più a sud, dove le colline si fanno più ripide e i paesi più piccoli: l'Alta Langa e, ancora oltre, la Langa Astigiana, dove la provincia di Cuneo cede il passo a quella di Asti senza che il paesaggio se ne accorga. Questo itinerario nasce lì, in quella zona meno fotografata ma non meno vera, e la attraversa da nord a sud e poi di nuovo verso nord-est, chiudendo il cerchio a Canelli e ad Asti.",
       "Si comincia dal Roero, sulla riva sinistra del Tanaro, dove le rocche di argilla si aprono in calanchi e l'uva Arneis matura all'ombra dei boschi. Si sale poi nell'Alta Langa, tra noccioleti, tome di pecora e paesi che si contano sulle dita di una mano, fino a toccare quasi la Liguria. Si scende infine nella Langa Astigiana, terra di torri medievali e di un vino passito che è la più piccola DOC d'Italia, prima di chiudere il viaggio nelle Cattedrali Sotterranee di Canelli e sotto i portici di Asti.",
       "Sei giorni sono la misura giusta per non correre: una notte nel Roero, due nell'Alta Langa, due nella Langa Astigiana, e un'ultima giornata tra Canelli e Asti prima di ripartire - Asti ha una stazione ben collegata, quindi non serve necessariamente un'altra notte per chiudere il viaggio.",
-      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, agriturismi che fanno colazione con la marmellata dell'orto, cascine dove si dorme tra i noccioleti. Il resto (cosa vedere per primo, dove fermarsi più a lungo) appartiene a chi viaggia."
+      "Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, agriturismi che fanno colazione con la marmellata dell'orto, cascine dove si dorme tra i noccioleti."
     ],
 
     percorso: {
@@ -818,7 +818,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
 
       aTavola: {
         titolo: "Che cosa cambia, chilometro dopo chilometro",
-        testo: "Nel Roero la tavola si apre con l'Arneis, bianco profumato che qui nasce, e con i primi tajarin al tartufo quando è stagione. Salendo in Alta Langa il registro cambia: la toma di Murazzano, i plin ripieni di arrosto, gli agnolotti al tovagliolo, la bagna cauda quando le sere si fanno fredde, gli amaretti di Mombarcaro per chiudere. Nella Langa Astigiana la robiola di capra prende il posto delle tome vaccine, e i noccioleti si fanno più fitti - la nocciola compare ovunque, dai dolci ai ripieni della pasta. Ad Asti e Canelli, infine, la tavola si alleggerisce verso il dolce: il Moscato accompagna più che accompagnare i pasti, e la cucina cittadina (bagna cauda compresa, qui rivendicata come piatto d'origine) si fa più formale, pensata per il dopo-teatro o per il dopo-Palio."
+        testo: "Nel Roero la tavola si apre con l'Arneis, bianco profumato che qui nasce, e con i primi tajarin al tartufo quando è stagione. Salendo in Alta Langa il registro cambia: la toma di Murazzano, i plin ripieni di arrosto, gli agnolotti al tovagliolo, la bagna cauda quando le sere si fanno fredde, gli amaretti di Mombarcaro per chiudere. Nella Langa Astigiana la robiola di capra prende il posto delle tome vaccine, e i noccioleti si fanno più fitti - la nocciola compare ovunque, dai dolci ai ripieni della pasta. Ad Asti e Canelli, infine, la tavola si alleggerisce verso il dolce: il Moscato chiude i pasti più che accompagnarli, e la cucina cittadina (bagna cauda compresa, qui rivendicata come piatto d'origine) si fa più formale, pensata per il dopo-teatro o per il dopo-Palio."
       }
     },
 
@@ -853,7 +853,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     apertura: [
       "C'è un modo di vedere la Val di Noto che quasi nessuno prova: non dalle piazze barocche verso il mare, ma dal mare verso le piazze barocche. Questo itinerario ribalta la prospettiva più consueta: invece di dormire nelle città di pietra e toccare la costa di passaggio, si dorme sulla costa (quattro basi, tutte dimore storiche o boutique hotel, mai un resort) e si sale in collina solo per il tempo di una visita.",
       "Si comincia a Marina di Ragusa, spiaggia Bandiera Blu a un passo da Ragusa Ibla. Si scende a Portopalo di Capo Passero, la punta più a sud della Sicilia, base naturale per Vendicari e Marzamemi. Si risale fino al Plemmirio, l'area marina protetta alle porte di Siracusa. Si chiude a Ortigia, un'ultima notte nel cuore della città vecchia.",
-      "Otto giorni, sette notti. Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene - dimore che non assomigliano a nessun villaggio turistico, ristoranti dove il pesce arriva la mattina stessa. Il resto appartiene a chi viaggia."
+      "Otto giorni, sette notti. Quello che segue non è una classifica. È un percorso possibile, con dentro gli indirizzi di chi lavora bene - dimore che non assomigliano a nessun villaggio turistico, ristoranti dove il pesce arriva la mattina stessa."
     ],
 
     percorso: {
@@ -1053,7 +1053,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     apertura: [
       "Se la Val di Noto racconta il barocco e il mare del sud-est, la Val Dèmona (la terza delle antiche valli in cui gli arabi divisero la Sicilia, quella che prende il nome da un misterioso insediamento medievale, la Dèmona) racconta tutt'altro: il vulcano più attivo d'Europa che incombe su ogni paesaggio, una città barocca costruita di pietra lavica, e la cittadina che dal Settecento incanta viaggiatori di ogni provenienza.",
       "Tre basi, scelte con lo stesso criterio della Val di Noto costiera: mai un resort, sempre un indirizzo con una storia propria. Si comincia a Catania, scavata letteralmente nelle mura di fortificazione di Carlo V. Si sale poi a Riposto, dove un antico palmento per la pigiatura dell'uva guarda insieme l'Etna e il mare. Si chiude a Taormina, nella pensione di famiglia che ospita viaggiatori dal 1905.",
-      "Sei giorni, cinque notti. Quello che segue non è una classifica. È un percorso possibile. Il resto appartiene a chi viaggia."
+      "Sei giorni, cinque notti. Quello che segue non è una classifica. È un percorso possibile."
     ],
 
     percorso: {
@@ -1220,7 +1220,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     apertura: [
       "Palermo non si lascia raccontare da un solo punto di vista. C'è la città elegante del Liberty e dei grand hotel, quella che guarda l'Europa da Via Roma e dal Teatro Massimo; e c'è la città araba, quella dei mercati che gridano ancora come mille anni fa, dove il Mediterraneo si sente più che altrove. Questo itinerario le tiene insieme, cambiando base a metà percorso invece di sceglierne una sola.",
       "Si comincia al Grand Hotel et Des Palmes, palazzo del 1874 sulla centralissima Via Roma, per due giorni dedicati al cuore monumentale della città - il Teatro Massimo, la Cappella Palatina, la Cattedrale. Si continua a Palazzo Brunaccini, alle spalle del mercato di Ballarò, per la Palermo più popolare e meno filtrata. Nel mezzo, una giornata a Monreale, dove i mosaici bizantini più estesi del mondo raccontano l'incontro fra le tre culture che hanno fatto la Sicilia.",
-      "Cinque giorni, quattro notti. Quello che segue non è una classifica. È un percorso possibile. Il resto appartiene a chi viaggia."
+      "Cinque giorni, quattro notti. Quello che segue non è una classifica. È un percorso possibile."
     ],
 
     percorso: {
@@ -1369,7 +1369,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     apertura: [
       "Se Palermo racconta la Sicilia delle corti e dei mercati, questo secondo versante della Val di Mazara ne racconta un'altra: quella delle saline che si tingono di rosa al tramonto, dei templi greci più imponenti del Mediterraneo, delle vigne che scendono fino al mare. È un itinerario più lento, più rurale, con tre sole basi per sette giorni.",
       "Si comincia a Trapani, città di saline e di ceramiche, con Erice che veglia dall'alto. Si scende poi a Menfi, fra le vigne di Planeta e le rovine di Selinunte, il più esteso parco archeologico d'Europa. Si chiude a Montallegro, base per la Valle dei Templi e la Scala dei Turchi, prima del congedo.",
-      "Sette giorni, sei notti. Quello che segue non è una classifica. È un percorso possibile. Il resto appartiene a chi viaggia."
+      "Sette giorni, sei notti. Quello che segue non è una classifica. È un percorso possibile."
     ],
 
     percorso: {
@@ -1553,7 +1553,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
       "Ci sono itinerari che hanno un senso di marcia, e questo è uno di quelli. Conviene percorrerlo da ovest verso est: cominciare in alto, sull'altopiano ibleo, dove la pietra è chiara e le città stanno appese ai bordi delle gole, e scendere piano verso il mare, fino a Siracusa, dove l'acqua entra dentro la città e non se ne va più.",
       "La ragione non è soltanto panoramica. Andando in questa direzione anche la tavola racconta una storia con un principio e una fine. Si comincia con la cucina di terra degli Iblei, quella della ricotta appena fatta, del sugo di maiale, del caciocavallo e del cioccolato lavorato a freddo. Si finisce con i ricci di mare e il gambero rosso, con il pesce che a Ortigia si compra al mercato e si mangia a mezzogiorno. Nel mezzo, il tonno di Marzamemi fa da cerniera fra le due cose, e un pasticcere di fama internazionale, a Noto, dà a tutto il percorso un centro gravitazionale che nessuna guida avrebbe previsto qualche decennio fa.",
       "Sette giorni sono la misura giusta per non correre. Due notti a Ragusa Ibla e tre a Siracusa evitano di fare e disfare le valigie ogni sera, e lasciano spazio a una giornata intera a Catania, che è un'altra Sicilia ancora: nera di pietra lavica, rumorosa, con l'Etna in fondo a ogni strada.",
-      "Quello che segue non è una classifica e non vuole esserlo. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, gastronomie che friggono al momento, ristoranti stellati che restano fedeli al proprio territorio, case dove si viene accolti da qualcuno che vi abita. Il resto (cosa vedere per primo, dove fermarsi più a lungo, cosa saltare) appartiene a chi viaggia."
+      "Quello che segue non è una classifica e non vuole esserlo. È un percorso possibile, con dentro gli indirizzi di chi lavora bene e da tempo: trattorie di famiglia, gastronomie che friggono al momento, ristoranti stellati che restano fedeli al proprio territorio, case dove si viene accolti da qualcuno che vi abita."
     ],
 
     percorso: {
@@ -2070,7 +2070,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     apertura: [
       "Islay e Jura sono separate da un braccio di mare che il traghetto attraversa in cinque-dieci minuti. Da una parte la «regina delle Ebridi», l'isola del torbato, dove si visitano dieci distillerie; dall'altra una sola strada, poco più di duecento abitanti e la casa isolata in cui George Orwell scrisse 1984. Sei giorni bastano per attraversarle entrambe, a patto di non avere fretta.",
       "Si arriva in traghetto da Kennacraig e si comincia da Islay: due giorni a sud, dove tre distillerie si raggiungono a piedi da Port Ellen; uno al centro, fra Bowmore e il Loch Indaal; uno al nord, prima del traghetto per Jura. Poi si sale lungo la strada unica fino dove finisce, e si cammina.",
-      "Quello che segue non è un elenco di etichette da spuntare. È un percorso possibile, con dentro gli indirizzi di chi lavora bene: un albergo nato in un vecchio hotel di paese, la cucina di mare di una famiglia sulla riva del loch, l'unico albergo di un'isola. Il resto, la luce, le maree, il vento, appartiene a chi viaggia."
+      "Quello che segue non è un elenco di etichette da spuntare. È un percorso possibile, con dentro gli indirizzi di chi lavora bene: un albergo nato in un vecchio hotel di paese, la cucina di mare di una famiglia sulla riva del loch, l'unico albergo di un'isola."
     ],
 
     percorso: {
@@ -2223,7 +2223,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     apertura: [
       "Creta si attraversa da ovest a est: si atterra a Chania e si riparte da Heraklion, due aeroporti a circa centoquaranta chilometri l'uno dall'altro, con in mezzo una costa sud che in lunghi tratti non ha strade. Dieci giorni, quattro alberghi sul mare e un villaggio, Loutro, che si raggiunge solo in barca.",
       "Il percorso è semplice: Chania, con la sua città veneziana; Loutro, due notti senza auto; Kalamaki, nella pianura della Messara, con Festòs nell'entroterra; Elounda, di fronte all'isola di Spinalonga. Quattro basi, tre trasferimenti, e un'auto a noleggio che si ritira a Chania e si riconsegna a Heraklion.",
-      "Non è una classifica di spiagge. È un percorso possibile, con dentro gli indirizzi di chi lavora bene: una dimora veneziana di sei generazioni, una guesthouse che si raggiunge solo via mare, sette case a dieci metri dalla riva, un albergo di fronte a un'isola fortezza. Il resto, il vento, il mare, il tempo che si decide di fermarsi, appartiene a chi viaggia."
+      "Non è una classifica di spiagge. È un percorso possibile, con dentro gli indirizzi di chi lavora bene: una dimora veneziana di sei generazioni, una guesthouse che si raggiunge solo via mare, sette case a dieci metri dalla riva, un albergo di fronte a un'isola fortezza."
     ],
 
     percorso: {
