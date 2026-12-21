@@ -195,6 +195,7 @@ Attenzione: le guardie funzionano solo sul Mac dove l'hook è attivo; una modifi
 fatta dall'interfaccia web di GitHub le salta.
 Nel sito non si usano trattini lunghi (—): si scrive il trattino semplice «-»;
 un trattino lungo in un dato blocca il commit.
+Testi del sito: niente trattini lunghi (lo verificano controlla-dati e test-trattini), niente formule ripetute da un testo all'altro, niente contrasti del tipo "non è X, ma Y" né aggettivi generici come "autentico".
 
 - **Riattivarlo** su un altro computer (una volta, dalla cartella del sito):
   `git config core.hooksPath .githooks`
