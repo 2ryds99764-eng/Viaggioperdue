@@ -1,19 +1,19 @@
-# Viaggioperdue · T42 — Istruzioni
+# Viaggioperdue · T42 - Istruzioni
 
 ## Cosa c'è in questa cartella
 
-- **index.html** — la pagina iniziale (landing page) su cui atterri da Instagram
-- **categoria.html** — la pagina che mostra le schede; serve per tutte e cinque le categorie
-- **racconto.html** — la pagina con il racconto "Appunti di viaggio in Italia"
-- **storia.html** — la pagina con la storia lunga di un luogo (es. la Trattoria Campanini)
-- **mappa.html** — la mappa con tutte le località puntate (Leaflet + OpenStreetMap)
-- **stile.css** — la grafica (colori, font, impaginazione)
-- **motore.js** — la logica che costruisce le pagine
-- **dati.js** — ★ I CONTENUTI: schede, categorie, racconto e testi del sito ★
-- **storie.js** — ★ le storie lunghe dei luoghi (pagina storia.html) ★
-- **assets/** — la cartella con le fotografie e il logo
-    - `logo-t42.png` — il logo a colori (intestazione)
-    - `logo-t42-bianco.png` — il logo bianco (piè di pagina scuro)
+- **index.html** - la pagina iniziale (landing page) su cui atterri da Instagram
+- **categoria.html** - la pagina che mostra le schede; serve per tutte e cinque le categorie
+- **racconto.html** - la pagina con il racconto "Appunti di viaggio in Italia"
+- **storia.html** - la pagina con la storia lunga di un luogo (es. la Trattoria Campanini)
+- **mappa.html** - la mappa con tutte le località puntate (Leaflet + OpenStreetMap)
+- **stile.css** - la grafica (colori, font, impaginazione)
+- **motore.js** - la logica che costruisce le pagine
+- **dati.js** - ★ I CONTENUTI: schede, categorie, racconto e testi del sito ★
+- **storie.js** - ★ le storie lunghe dei luoghi (pagina storia.html) ★
+- **assets/** - la cartella con le fotografie e il logo
+    - `logo-t42.png` - il logo a colori (intestazione)
+    - `logo-t42-bianco.png` - il logo bianco (piè di pagina scuro)
 
 Il logo e il racconto sono già inseriti. Il racconto vive nel blocco
 `racconto:` dentro **dati.js**: per modificarlo cambi i paragrafi tra
@@ -128,7 +128,7 @@ Struttura:
       campanini: {
         occhiello: "Trattoria Campanini · Busseto",
         titolo: "Una storia di campagna, di tavola e di famiglia",
-        sottotitolo: "Madonna dei Prati — Busseto",
+        sottotitolo: "Madonna dei Prati - Busseto",
         copertina: "assets/campanini-sala.jpg",
         paragrafi: [
           "Primo paragrafo...",
@@ -193,7 +193,7 @@ e se `dati.js` contiene di nuovo le storie (`T42.storie`, che vivono solo in
 si autorizza così: `T42_CONSENTI_CALO=1 git commit ...`.
 Attenzione: le guardie funzionano solo sul Mac dove l'hook è attivo; una modifica
 fatta dall'interfaccia web di GitHub le salta.
-Nel sito non si usano trattini lunghi (—): si scrive il trattino semplice «-»;
+Nel sito non si usa il trattino lungo (il carattere U+2014): si scrive il trattino semplice «-»;
 un trattino lungo in un dato blocca il commit.
 Testi del sito: niente trattini lunghi (lo verificano controlla-dati e test-trattini), niente formule ripetute da un testo all'altro, niente contrasti del tipo "non è X, ma Y" né aggettivi generici come "autentico".
 
