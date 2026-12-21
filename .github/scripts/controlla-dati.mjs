@@ -934,18 +934,13 @@ if (STORIE_IN_DATI) {
 // 20) Nessun trattino lungo (U+2014) in tutto il contenuto dei file di testo
 //     tracciati e pubblicati dal sito (commenti compresi), per esempio
 //     LEGGIMI.md, le pagine .html, sitemap.xml, robots.txt, i file .json e .svg.
-//     Esclusi: .github e .githooks (strumenti, non contenuti del sito) e i file
-//     che oggi hanno il trattino lungo solo nei commenti del codice: per quelli
-//     valgono le sezioni 18 (dati) e 19 (testo e attributi delle pagine).
+//     Esclusi solo .github e .githooks (strumenti, non contenuti del sito):
+//     tutti gli altri file di testo, codice e commenti compresi, sono controllati.
 // ---------------------------------------------------------------------------
 
 {
   const ESTENSIONI_TESTO = /\.(md|txt|xml|json|ya?ml|html|js|css|svg|webmanifest)$/i;
   const NOMI_TESTO = new Set(["CNAME", "robots.txt", ".gitignore", ".nojekyll"]);
-  const ESCLUSI_COMMENTI = new Set([
-    "dati.js", "storie.js", "itinerari.js", "escape.js", "motore.js", "stile.css", "chisiamo.html",
-    "scroll.js", "scroll-itinerario.js", "ritorno.js", "mappa-fix.js", "lenis-liscio.js", "geoloc.js", "epigrafe.js", "casa.js",
-  ]);
   let tracciati = null;
   try {
     tracciati = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\0").filter(Boolean);
@@ -955,7 +950,7 @@ if (STORIE_IN_DATI) {
   if (tracciati) {
     const trovati = [];
     tracciati
-      .filter(function (f) { return !/^\.(github|githooks)\//.test(f) && !ESCLUSI_COMMENTI.has(f) && (ESTENSIONI_TESTO.test(f) || NOMI_TESTO.has(f.split("/").pop())); })
+      .filter(function (f) { return !/^\.(github|githooks)\//.test(f) && (ESTENSIONI_TESTO.test(f) || NOMI_TESTO.has(f.split("/").pop())); })
       .forEach(function (f) {
         let testo;
         try { testo = fs.readFileSync(f, "utf8"); } catch (e) { return; }
