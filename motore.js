@@ -1794,6 +1794,15 @@ function creaScrittoreUrlRitardato(leggiParametri) {
 }
 /* RICERCA-FINE */
 
+/* riquadri «nella stessa zona» di guida.html e hotel.html: compaiono solo se
+   tutte le schede in elenco hanno la stessa regione e la stessa prov (non
+   vuota); senza filtri, con piu' zone o con zero risultati restano vuoti */
+function zonaUnica(items) {
+  if (!items.length || !items[0].prov) return false;
+  const prov = items[0].prov, regione = items[0].regione;
+  return items.every(function (r) { return r.prov === prov && r.regione === regione; });
+}
+
 /* ----------- COSTRUZIONE DELLA PAGINA GUIDA (archivio ricercabile) ----------- */
 function costruisciGuida() {
   document.title = "Guida ai ristoranti · " + T42.sito.nome;
@@ -1933,7 +1942,7 @@ function costruisciGuida() {
     if (simbolo) items = items.filter(function (r) { return (r.note || "").indexOf(simbolo) !== -1; });
     if (q) items = items.filter(function (r) { return testoCombacia(r, q); });
     disegna(items);
-    zonaCorrente = [items[0] ? items[0].prov : prov, items[0] ? items[0].regione : reg];
+    zonaCorrente = zonaUnica(items) ? [items[0].prov, items[0].regione] : ["", ""];
     disegnaAlberghiZona(zonaCorrente[0], zonaCorrente[1]);
   }
   let zonaCorrente = ["", ""];
@@ -2158,7 +2167,7 @@ function costruisciHotel() {
     });
     if (q) items = items.filter(function (r) { return testoCombacia(r, q); });
     disegna(items);
-    zonaCorrente = [items[0] ? items[0].prov : prov, items[0] ? items[0].citta : "", simbolo, items[0] ? items[0].regione : reg];
+    zonaCorrente = zonaUnica(items) ? [items[0].prov, items[0].citta, simbolo, items[0].regione] : ["", "", "", ""];
     disegnaRistorantiZona(zonaCorrente[0], zonaCorrente[1], zonaCorrente[2], zonaCorrente[3]);
   }
   let zonaCorrente = ["", "", "", ""];

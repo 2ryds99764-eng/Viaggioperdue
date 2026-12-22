@@ -256,6 +256,73 @@ async function accettaCookie(pagina) {
     await contesto.close();
   }
 
+  // --- 10) riquadri «nella stessa zona»: compaiono solo se tutte le schede in
+  //     elenco hanno la stessa regione e la stessa prov; senza filtri, con piu'
+  //     zone, con un simbolo che attraversa le zone o con zero risultati no.
+  //     Banner dei cookie nascosto con uno stile, senza cliccare. ---
+  {
+    const PAGINE = {
+      "guida.html": { box: "#guida-alberghi-zona", altri: "HOTEL", selProv: "#cerca-provincia", rp: ["Lombardia", "MN"] },
+      "hotel.html": { box: "#guida-ristoranti-zona", altri: "GUIDA", selProv: "#cerca-provincia-h", rp: ["Toscana", "FI"] },
+    };
+    const CASI = [
+      ["nessun filtro", "", null],
+      ["solo regione", "regione=Liguria", null],
+      ["regione e provincia", "RP", "RP"],
+      ["ricerca con una sola provincia", "q=Firenze", "Toscana/FI"],
+      ["ricerca con piu' province", "q=Venezia", null],
+      ["simbolo", "simbolo=" + encodeURIComponent("🌅"), null],
+      ["zero risultati", "q=zzzzqq", null],
+    ];
+    const leggiRiquadro = (pagina, c) => pagina.evaluate((c) => {
+      const box = document.querySelector(c.box);
+      const fonte = window[c.altri] || [];
+      const nomi = Array.from(box.querySelectorAll(".rist-nome")).map((x) => x.textContent.trim());
+      const zone = Array.from(new Set(nomi.map((n) => { const x = fonte.find((f) => f.nome === n); return x ? x.regione + "/" + x.prov : "?"; })));
+      return { pieno: box.innerHTML.trim() !== "", altezza: box.getBoundingClientRect().height, zone, elenco: document.querySelectorAll("#guida-lista article.rist").length };
+    }, c);
+    for (const [pag, c] of Object.entries(PAGINE)) {
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await contesto.addInitScript(() => {
+        document.addEventListener("DOMContentLoaded", () => {
+          const s = document.createElement("style");
+          s.textContent = "#iubenda-cs-banner,.iubenda-cs-container,[id^=iubenda]{display:none!important}";
+          document.head.appendChild(s);
+        });
+      });
+      const zonaRP = c.rp.join("/");
+      for (const [nome, qs0, atteso0] of CASI) {
+        const qs = qs0 === "RP" ? "regione=" + c.rp[0] + "&provincia=" + c.rp[1] : qs0;
+        const atteso = atteso0 === "RP" ? zonaRP : atteso0;
+        await pagina.goto(BASE + "/" + pag + (qs ? "?" + qs : ""), { waitUntil: "networkidle" });
+        await pagina.waitForFunction((v) => !!window[v], c.altri, { timeout: 15000 });
+        await pagina.waitForTimeout(300);
+        const r = await leggiRiquadro(pagina, c);
+        if (atteso) {
+          verifica("10) " + pag + " " + nome + ": riquadro presente, zona " + atteso,
+            r.pieno && r.zone.length === 1 && r.zone[0] === atteso, JSON.stringify(r));
+        } else {
+          verifica("10) " + pag + " " + nome + ": nessun riquadro e nessuno spazio",
+            !r.pieno && r.altezza === 0, JSON.stringify(r));
+        }
+      }
+      // togliendo e rimettendo la provincia il riquadro sparisce e ricompare
+      await pagina.goto(BASE + "/" + pag + "?regione=" + c.rp[0] + "&provincia=" + c.rp[1], { waitUntil: "networkidle" });
+      await pagina.waitForFunction((v) => !!window[v], c.altri, { timeout: 15000 });
+      await pagina.selectOption(c.selProv, "");
+      await pagina.waitForTimeout(200);
+      const senza = await leggiRiquadro(pagina, c);
+      verifica("10) " + pag + " togliendo la provincia il riquadro sparisce", !senza.pieno && senza.altezza === 0, JSON.stringify(senza));
+      await pagina.selectOption(c.selProv, c.rp[1]);
+      await pagina.waitForTimeout(200);
+      const con = await leggiRiquadro(pagina, c);
+      verifica("10) " + pag + " rimettendo la provincia il riquadro torna con la zona " + zonaRP,
+        con.pieno && con.zone.length === 1 && con.zone[0] === zonaRP, JSON.stringify(con));
+      verifica("10) " + pag + " nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
+  }
+
   await browser.close();
   console.log("");
   console.log("Asserzioni: " + ok + " superate, " + falliti + " fallite.");
