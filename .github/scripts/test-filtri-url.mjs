@@ -6,6 +6,20 @@
 // Node, ES module.
 
 import { chromium } from "playwright";
+import fs from "node:fs";
+import vm from "node:vm";
+
+// Conteggi attesi ricavati dai dati del repository (guida.js e hotel.js), per
+// le prove del filtro per provincia (sezione 3c).
+function caricaDati(file, nome) {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(file, "utf8") + ";this.__dati = " + nome + ";", ctx);
+  return ctx.__dati;
+}
+const DATI_GUIDA = caricaDati("guida.js", "GUIDA");
+const DATI_HOTEL = caricaDati("hotel.js", "HOTEL");
+const contaDati = (dati, regione, prov) => dati.filter((r) => r.regione === regione && r.prov === prov).length;
 
 const BASE = process.argv[2] || "http://localhost:8198";
 let ok = 0, falliti = 0;
@@ -108,6 +122,31 @@ async function accettaCookie(pagina) {
     const selProvincia = await pagina.locator("#cerca-provincia-h").inputValue();
     verifica('3b) provincia non valida ("ZZZ") ignorata in silenzio', selProvincia === "", "trovato: " + JSON.stringify(selProvincia));
     verifica("3b) nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+    await contesto.close();
+  }
+
+  // --- 3c) province che mancavano dal menu: compaiono, vengono applicate dall'indirizzo
+  //          e il numero di schede mostrate coincide con quello contato dai dati ---
+  for (const prova of [
+    { pagina: "/guida.html", sel: "#cerca-provincia", lista: "#guida-lista .rist", dati: DATI_GUIDA, regione: "Sicilia", prov: "ME", atteso: 4 },
+    { pagina: "/hotel.html", sel: "#cerca-provincia-h", lista: "#guida-lista .rist", dati: DATI_HOTEL, regione: "Sicilia", prov: "CT", atteso: 2 },
+    { pagina: "/hotel.html", sel: "#cerca-provincia-h", lista: "#guida-lista .rist", dati: DATI_HOTEL, regione: "Svizzera", prov: "GL", atteso: 1 },
+    { pagina: "/guida.html", sel: "#cerca-provincia", lista: "#guida-lista .rist", dati: DATI_GUIDA, regione: "Campania", prov: "NA", atteso: null },
+  ]) {
+    const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+    const indirizzo = prova.pagina + "?regione=" + encodeURIComponent(prova.regione) + "&provincia=" + prova.prov;
+    await pagina.goto(BASE + indirizzo, { waitUntil: "domcontentloaded" });
+    await accettaCookie(pagina);
+    await pagina.waitForTimeout(1000);
+    const opzioni = await pagina.locator(prova.sel + " option").evaluateAll((o) => o.map((x) => x.value));
+    const scelta = await pagina.locator(prova.sel).inputValue();
+    const mostrate = await pagina.locator(prova.lista).count();
+    const daiDati = contaDati(prova.dati, prova.regione, prova.prov);
+    verifica("3c) " + indirizzo + ": " + prova.prov + " compare nel menu delle province", opzioni.includes(prova.prov), "opzioni: " + opzioni.filter(Boolean).join(","));
+    verifica("3c) " + indirizzo + ": " + prova.prov + " selezionata", scelta === prova.prov, "trovato: " + JSON.stringify(scelta));
+    verifica("3c) " + indirizzo + ": " + mostrate + " schede mostrate = " + daiDati + " contate dai dati", mostrate === daiDati && daiDati > 0, "mostrate: " + mostrate + ", dai dati: " + daiDati);
+    if (prova.atteso !== null) verifica("3c) " + indirizzo + ": conteggio dai dati = " + prova.atteso + " atteso", daiDati === prova.atteso, "dai dati: " + daiDati);
+    verifica("3c) " + indirizzo + ": nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
     await contesto.close();
   }
 

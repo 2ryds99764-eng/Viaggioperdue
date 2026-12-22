@@ -4899,8 +4899,10 @@ var HOTEL_PROVCITTA={
   ],
   "Sicilia": [
     "AG",
+    "CT",
     "ME",
     "PA",
+    "RG",
     "SR",
     "TP"
   ],
@@ -4917,6 +4919,7 @@ var HOTEL_PROVCITTA={
     "BS",
     "FR",
     "GE",
+    "GL",
     "GR",
     "LU",
     "NE",

@@ -1005,6 +1005,44 @@ HOTEL.forEach((h, i) => {
   }
 }
 
+// 23) Province e filtro per provincia. Il menu delle province di guida.html e
+//     hotel.html viene dalle tabelle scritte a mano GUIDA_REGPROV (guida.js) e
+//     HOTEL_PROVCITTA (hotel.js) e il filtro confronta la sigla esatta: una
+//     scheda la cui coppia (regione, prov) manca dalla tabella resta invisibile.
+//     Una sola segnalazione per scheda, nell'ordine: prov vuota, sigla scritta
+//     male (minuscole o spazi), prov diversa da provincia, coppia assente dalla
+//     tabella. Le sigle della tabella senza schede sono solo un avviso.
+{
+  const SIGLA_VALIDA = /^[A-Z0-9]+$/;
+  const controllaProvince = (elenco, tabella, etichetta, nomeTabella) => {
+    const tab = tabella || {};
+    elenco.forEach((r, i) => {
+      const scheda = etichetta + " #" + i + " " + (r.nome || "(senza nome)");
+      const prov = r.prov;
+      if (typeof prov !== "string" || prov.trim() === "") {
+        errore(scheda, "prov vuota: la scheda non compare nel filtro per provincia");
+      } else if (!SIGLA_VALIDA.test(prov)) {
+        errore(scheda, "prov " + JSON.stringify(prov) + " scritta male: solo maiuscole e cifre, senza spazi");
+      } else if (prov !== r.provincia) {
+        errore(scheda, "prov " + JSON.stringify(prov) + " diversa da provincia " + JSON.stringify(r.provincia));
+      } else if (!(tab[r.regione] || []).includes(prov)) {
+        errore(scheda, "coppia (" + r.regione + ", " + prov + ") assente da " + nomeTabella + ": la scheda non compare nel filtro per provincia");
+      }
+    });
+    Object.keys(tab).forEach((reg) => {
+      (tab[reg] || []).forEach((p) => {
+        if (typeof p !== "string" || !SIGLA_VALIDA.test(p)) {
+          errore(nomeTabella, reg + ": sigla " + JSON.stringify(p) + " scritta male nella tabella: solo maiuscole e cifre, senza spazi");
+        } else if (!elenco.some((r) => r.regione === reg && r.prov === p)) {
+          avviso(nomeTabella, reg + ": sigla " + JSON.stringify(p) + " nella tabella senza nessuna scheda");
+        }
+      });
+    });
+  };
+  controllaProvince(GUIDA, sandbox.GUIDA_REGPROV, "GUIDA", "GUIDA_REGPROV");
+  controllaProvince(HOTEL, sandbox.HOTEL_PROVCITTA, "HOTEL", "HOTEL_PROVCITTA");
+}
+
 // ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------
