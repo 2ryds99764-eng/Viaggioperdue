@@ -103,6 +103,29 @@ function etichettaHotel(h) {
   return citta ? nome + ", " + citta : nome;
 }
 
+/* testo per urlMappa di un ristorante di guida.js: "nome, mappa", oppure solo
+   mappa se comincia già con il nome (senza maiuscole, accenti, apostrofi
+   tipografici); con mappa vuoto, "nome, citta". Spazi doppi ridotti a uno,
+   virgole doppie, iniziali e finali tolte. */
+function etichettaRistorante(r) {
+  const pulisci = function (s) {
+    return String(s || "").replace(/\s+/g, " ").replace(/\s*,(\s*,)+/g, ",").replace(/^[\s,]+|[\s,]+$/g, "");
+  };
+  const confronto = function (s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'").toLowerCase();
+  };
+  const nome = pulisci(r && r.nome);
+  const mappa = pulisci(r && r.mappa);
+  if (!mappa) {
+    const citta = pulisci(r && r.citta);
+    return (nome && citta) ? nome + ", " + citta : (nome || citta);
+  }
+  if (!nome) return mappa;
+  const n = confronto(nome), m = confronto(mappa);
+  if (m.indexOf(n) === 0 && !/[a-z0-9]/.test(m.charAt(n.length))) return mappa;
+  return nome + ", " + mappa;
+}
+
 const ORDINE_SIMBOLI_RISTORANTE = ["🌅", "🌳", "♥️"];
 const ETICHETTE_SIMBOLO_RISTORANTE = {
   "🌅": "Pied dans l'eau",
@@ -1122,7 +1145,7 @@ function htmlRigaRistoranti(nomi, guida) {
   }).filter(Boolean);
   if (!trovati.length) return "";
   return '<div class="itin-chip-riga">' + trovati.map(function (r) {
-    return '<a class="chip-ristorante" href="' + urlMappa(r.mappa, r.lat, r.lng) + '" target="_blank" rel="noopener">📍 ' + esc(r.nome) + ' · ' + esc(r.luogo) + '</a>' +
+    return '<a class="chip-ristorante" href="' + urlMappa(etichettaRistorante(r)) + '" target="_blank" rel="noopener">📍 ' + esc(r.nome) + ' · ' + esc(r.luogo) + '</a>' +
       (r.web ? ' <a class="itin-link-storia" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito web →</a>' : '') +
       (r.storia ? ' <a class="itin-link-storia" href="storia.html?s=' + encodeURIComponent(r.storia) + '">Leggi la scheda →</a>' : '');
   }).join("") + '</div>';
@@ -1843,7 +1866,7 @@ function costruisciGuida() {
     lista.innerHTML = items.map(function (r) {
       let btn = "";
       if (r.tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(r.tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
-      if (r.mappa) btn += '<a class="btn" href="' + urlMappa(r.mappa, r.lat, r.lng) + '" target="_blank" rel="noopener">Apri la mappa</a>';
+      if (r.mappa) btn += '<a class="btn" href="' + urlMappa(etichettaRistorante(r)) + '" target="_blank" rel="noopener">Apri la mappa</a>';
       if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
       const simboli = r.simboli ? '<span class="rist-simboli">' + r.simboli + '</span>' : "";
       return '<article class="rist">' +
@@ -2094,7 +2117,7 @@ function costruisciHotel() {
       ristoranti.map(function (r) {
         let btn = "";
         if (r.tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(r.tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
-        if (r.mappa) btn += '<a class="btn" href="' + urlMappa(r.mappa, r.lat, r.lng) + '" target="_blank" rel="noopener">Mappa</a>';
+        if (r.mappa) btn += '<a class="btn" href="' + urlMappa(etichettaRistorante(r)) + '" target="_blank" rel="noopener">Mappa</a>';
         if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
         return '<article class="rist">' +
           '<div class="rist-nome">' + esc(r.nome) + '</div>' +
@@ -2504,7 +2527,7 @@ function costruisciConcierge() {
         const tel = r.tel || r.telefono;
         let btn = "";
         if (tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
-        if (r.mappa) btn += '<a class="btn" href="' + urlMappa(r.mappa, r.lat, r.lng, stato.tipo === "albergo" ? etichettaHotel(r) : undefined) + '" target="_blank" rel="noopener">Mappa</a>';
+        if (r.mappa) btn += '<a class="btn" href="' + (stato.tipo === "albergo" ? urlMappa(r.mappa, r.lat, r.lng, etichettaHotel(r)) : urlMappa(etichettaRistorante(r))) + '" target="_blank" rel="noopener">Mappa</a>';
         if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
         return '<article class="conc-card">' +
           (r.immagine ? '<img class="conc-card-foto" src="' + esc(cld(r.immagine, 160)) + '" alt="' + esc(r.nome) + '" loading="lazy" decoding="async">' : '') +
