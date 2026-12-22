@@ -2335,7 +2335,7 @@ var GUIDA=[
     "luogo": "Milano (MI)",
     "tel": "+39 02 39666784",
     "telefono": "+39 02 39666784",
-    "web": "https://www.lacucinadeifrigoriferimolanesi.it",
+    "web": "https://www.lacucinadeifrigoriferimilanesi.it",
     "note": "Chiuso sabato a mezzogiorno e domenica",
     "mappa": "Via Piranesi 10, Milano, MI"
   },
@@ -6033,7 +6033,7 @@ var GUIDA=[
     "luogo": "Zell am See (ZE)",
     "tel": "+43 6452 729 110",
     "telefono": "+43 6452 729 110",
-    "web": "https://www.mayers-restaurant.at/",
+    "web": "",
     "note": "Nel castello di Zell am See di proprietà del costruttore automobilistico Wolfgang Porsche, lo chef Andreas Mayer ama la cucina vegetariana 💎 👑",
     "mappa": "Hofmannsthalstrasse 10, Zell am See, ZE"
   },

@@ -1204,7 +1204,7 @@ var HOTEL=[
     "telefono": "+41 27 966 88 88",
     "cellulare": "",
     "email": "a.gartmann@seilerhotels.ch",
-    "web": "https://www.montcervin.ch",
+    "web": "https://www.montcervinpalace.ch",
     "note": "⛰️ 🌳♥️",
     "mappa": "Bahnhofstrasse 31, Zermatt, VS"
   },
@@ -1382,7 +1382,7 @@ var HOTEL=[
     "telefono": "+39 02 62301",
     "cellulare": "",
     "email": "club10.HPS@dorchestercollection.com",
-    "web": "http://www.hotelprincipedisavoia.com/",
+    "web": "https://www.dorchestercollection.com/milan/hotel-principe-di-savoia",
     "note": "👑",
     "mappa": "Piazza della Repubblica 17, Milano, MI"
   },
