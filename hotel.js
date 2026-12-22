@@ -142,7 +142,7 @@ var HOTEL=[
     "email": "laura@borgosantopietro.com",
     "web": "https://www.borgosantopietro.com",
     "note": "🌳 ♥️",
-    "mappa": "Località Palazzetto, Chiusdino, SI"
+    "mappa": "Località Palazzetto 110, Chiusdino, SI"
   },
   {
     "nome": "Bulgari Milano",
@@ -686,7 +686,9 @@ var HOTEL=[
     "email": "reservations@pellicanohotels.com",
     "web": "https://www.pellicanohotels.com/it/hotels/hotel-il-pellicano/",
     "note": "🌳🌅 🏖️♥️️",
-    "mappa": "Località Sbarcatello, Porto Ercole, GR"
+    "mappa": "Località Sbarcatello, Porto Ercole, GR",
+    "lat": 42.37378,
+    "lng": 11.18755
   },
   {
     "nome": "Il Villino",
@@ -734,7 +736,7 @@ var HOTEL=[
     "email": "info@kronenhof.com",
     "web": "https://www.kronenhof.com",
     "note": "👑 ⛰️🌳♥️",
-    "mappa": "Via Maistra, Pontresina, Svizzera"
+    "mappa": "Via Maistra 130, Pontresina, Svizzera"
   },
   {
     "nome": "Kuerbishof",
@@ -766,7 +768,9 @@ var HOTEL=[
     "email": "info@kyrimai.gr",
     "web": "https://www.kyrimai.gr",
     "note": "Mani",
-    "mappa": "Mani, Peliponnese, Gerolimenas, GR"
+    "mappa": "Mani, Peliponnese, Gerolimenas, GR",
+    "lat": 36.47975,
+    "lng": 22.40065
   },
   {
     "nome": "La Conca del Sogno",
@@ -798,7 +802,9 @@ var HOTEL=[
     "email": "info@ladarbia.com",
     "web": "https://ladarbia.com",
     "note": "🌅 🌳♥️",
-    "mappa": "Via per Miasino, Orta San Giulio, NO"
+    "mappa": "Via per Miasino, Orta San Giulio, NO",
+    "lat": 45.79388,
+    "lng": 8.42473
   },
   {
     "nome": "La Foresteria Wine Resort",
@@ -814,7 +820,9 @@ var HOTEL=[
     "email": "reservation@planeta.it",
     "web": "https://www.planetaestate.it/it/",
     "note": "Ospitalità nelle proprietà dell’azienda vinicola Planeta ♥️",
-    "mappa": "Contrada Passo di Gurra, Ex S.S. 115 s.p. 79, Km 91, Menfi, AG"
+    "mappa": "Contrada Passo di Gurra, Ex S.S. 115 s.p. 79, Km 91, Menfi, AG",
+    "lat": 37.60025,
+    "lng": 12.92201
   },
   {
     "nome": "La Francesca",
@@ -1294,7 +1302,7 @@ var HOTEL=[
     "email": "info@patriapalace.com",
     "web": "https://patriapalace.com",
     "note": "♥️",
-    "mappa": "Piazzetta Gabriele Riccardi, Lecce, LE"
+    "mappa": "Piazzetta Gabriele Riccardi 13, Lecce, LE"
   },
   {
     "nome": "Pensione Tranchina",
@@ -1342,7 +1350,9 @@ var HOTEL=[
     "email": "info@pirgosmavromichali.gr",
     "web": "https://pirgosmavromichali.gr/",
     "note": "🌅",
-    "mappa": "Limeni Laconia, GR"
+    "mappa": "Limeni Laconia, GR",
+    "lat": 36.67958,
+    "lng": 22.37706
   },
   {
     "nome": "Planeta Country House",
@@ -1454,7 +1464,7 @@ var HOTEL=[
     "email": "relais@castellodimorcote.ch",
     "web": "https://www.relaiscastellodimorcote.ch",
     "note": "♥️🌳",
-    "mappa": "Portich de Sura, Vico Morcote, TI"
+    "mappa": "Portich de Sura 18, Vico Morcote, TI"
   },
   {
     "nome": "Relais Maso di Villa",
@@ -1678,7 +1688,9 @@ var HOTEL=[
     "email": "info@stellamaris.cc",
     "web": "https://www.stellamaris.cc",
     "note": "🌳🌅♥️",
-    "mappa": "Punta Chiappa, Camogli, GE"
+    "mappa": "Punta Chiappa, Camogli, GE",
+    "lat": 44.32346,
+    "lng": 9.14799
   },
   {
     "nome": "Tainaron Blue Retreat",
@@ -1758,7 +1770,9 @@ var HOTEL=[
     "email": "booking@tonnaradiscopello.it",
     "web": "https://www.tonnaradiscopello.it",
     "note": "🌳 🌅 🏖️",
-    "mappa": "Largo Tonnara, Scopello, TP"
+    "mappa": "Largo Tonnara, Scopello, TP",
+    "lat": 38.07149,
+    "lng": 12.82164
   },
   {
     "nome": "Villa Abbazia",
@@ -1886,7 +1900,7 @@ var HOTEL=[
     "email": "gallici@relaischateaux.fr",
     "web": "https://www.villagallici.com",
     "note": "♥️",
-    "mappa": "Avenue de la Violette, Aix en Provence, F"
+    "mappa": "Avenue de la Violette 18, Aix en Provence, F"
   },
   {
     "nome": "Villa Maria",
@@ -1966,7 +1980,9 @@ var HOTEL=[
     "email": "",
     "web": "https://www.dominique-colonna.com/",
     "note": "Terrazza sul fiume Restonica, vicino all'università ⛰️",
-    "mappa": "Vallée de la Restonica, 20250 Corte, F"
+    "mappa": "Vallée de la Restonica, 20250 Corte, F",
+    "lat": 42.29293,
+    "lng": 9.14075
   },
   {
     "nome": "Domaine de Murtoli",
@@ -1982,7 +1998,9 @@ var HOTEL=[
     "email": "villas@murtoli.com",
     "web": "https://www.murtoli.com",
     "note": "2.500 ettari, ovili di pastori restaurati, spiaggia privata 🌳 🌅 ♥️",
-    "mappa": "Vallée de l'Ortolo, Sartène, F"
+    "mappa": "Vallée de l'Ortolo, Sartène, F",
+    "lat": 41.51610,
+    "lng": 8.94890
   },
   {
     "nome": "Grand Hôtel de Cala Rossa",
@@ -1998,7 +2016,9 @@ var HOTEL=[
     "email": "",
     "web": "https://www.hotel-calarossa.com",
     "note": "A conduzione familiare, sulla spiaggia 🌅 🏖️ ♥️",
-    "mappa": "Route de Cala Rossa, Lecci, F"
+    "mappa": "Route de Cala Rossa, Lecci, F",
+    "lat": 41.62183,
+    "lng": 9.33850
   },
   {
     "nome": "Domaine Le Mouflon d'Or",
@@ -2014,7 +2034,9 @@ var HOTEL=[
     "email": "info@lemouflondor.com",
     "web": "https://www.lemouflondor.com",
     "note": "Dimora di inizio Novecento fra cedri del Libano, 1 Chiave Michelin ⛰️ ♥️ 👑",
-    "mappa": "Pian di Santo, Zonza, F"
+    "mappa": "Pian di Santo, Zonza, F",
+    "lat": 41.74342,
+    "lng": 9.16842
   },
   {
     "nome": "Fior di Farine",
@@ -2142,7 +2164,9 @@ var HOTEL=[
     "email": "info@hotelvillaschuler.com",
     "web": "https://www.hotelvillaschuler.com",
     "note": "Pensione di famiglia dal 1905, villa liberty con giardino, via panoramica lato mare 🌄 ♥️",
-    "mappa": "Piazzetta Bastione, Via Roma, Taormina, ME"
+    "mappa": "Piazzetta Bastione, Via Roma, Taormina, ME",
+    "lat": 37.85127,
+    "lng": 15.28716
   },
   {
     "nome": "Grand Hotel et Des Palmes",
@@ -2350,7 +2374,9 @@ var HOTEL=[
     "email": "",
     "web": "https://braccialieri.com",
     "note": "Antico baglio ottocentesco tra gli ulivi, a due passi da Noto ♥️ 🌳",
-    "mappa": "Contrada Seggio, Avola, SR"
+    "mappa": "Contrada Seggio, Avola, SR",
+    "lat": 36.92121,
+    "lng": 15.10533
   },
   {
     "nome": "Borgo Tufi",
@@ -2670,7 +2696,9 @@ var HOTEL=[
     "email": "grandhotel@giessbach.ch",
     "web": "https://www.giessbach.ch",
     "note": "Palazzo del 1873 accanto alle cascate di Giessbach, raggiungibile con la funicolare più antica d'Europa, salvato dalla demolizione da Franz Weber ⛰️",
-    "mappa": "Giessbach, Brienz, BE"
+    "mappa": "Giessbach, Brienz, BE",
+    "lat": 46.73529,
+    "lng": 8.02342
   },
   {
     "nome": "Parkhotel Gunten",
@@ -3534,7 +3562,9 @@ var HOTEL=[
     "email": "info@schlossbensberg.com",
     "web": "https://www.schlossbensberg.com/",
     "note": "Castello barocco del Seicento ispirato a Versailles, mai completato, poi ospedale/scuola/rifugio, hotel di lusso dal 2000 dopo 75 milioni di investimento, ospiti Rihanna e McCartney 👑",
-    "mappa": "Kadettenstraße, Bergisch Gladbach, GL"
+    "mappa": "Kadettenstraße, Bergisch Gladbach, GL",
+    "lat": 50.96743,
+    "lng": 7.16232
   },
   {
     "nome": "Hotel Flüela Davos",
@@ -3678,7 +3708,9 @@ var HOTEL=[
     "email": "",
     "web": "https://www.grandeastbourne.com/",
     "note": "Completato nel 1877, soprannominato 'The White Palace', qui Debussy completò la sinfonia La Mer nel 1905, ospiti Churchill e Chaplin 👑",
-    "mappa": "King Edwards Parade, Eastbourne, GB"
+    "mappa": "King Edwards Parade, Eastbourne, GB",
+    "lat": 50.76114,
+    "lng": 0.28445
   },
   {
     "nome": "Walliserhof Grand-Hotel & Spa",
@@ -4670,7 +4702,9 @@ var HOTEL=[
     "email": "info@portcharlottehotel.co.uk",
     "web": "https://www.portcharlottehotel.co.uk/",
     "note": "Albergo vittoriano restaurato sulla riva del Loch Indaal, dieci camere, il giardino dà direttamente sulla spiaggia, musica dal vivo e centinaia di whisky 🌅 ♥️",
-    "mappa": "Main Street, Port Charlotte, GB"
+    "mappa": "Main Street, Port Charlotte, GB",
+    "lat": 55.74027,
+    "lng": -6.37847
   },
   {
     "nome": "Jura Hotel",
