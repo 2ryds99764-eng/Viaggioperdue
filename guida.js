@@ -7450,6 +7450,20 @@ var GUIDA=[
     "web": "https://peatzeria.com",
     "note": "Pizzeria di famiglia aperta nell'aprile 2017 nell'ex chiesa episcopale della Shore Street, con vista sul Loch Indaal, pizze con aragosta, capesante e haggis 🌅",
     "mappa": "22 Shore Street, Bowmore, GB"
+  },
+  {
+    "nome": "Pepe Nero",
+    "indirizzo": "Viale Regina Margherita",
+    "citta": "Capodimonte",
+    "provincia": "VT",
+    "prov": "VT",
+    "regione": "Lazio",
+    "luogo": "Capodimonte (VT)",
+    "tel": "+39 0761 871909",
+    "telefono": "+39 0761 871909",
+    "web": "https://pepeneroristorante.eu",
+    "note": "",
+    "mappa": "Viale Regina Margherita, Capodimonte, VT"
   }
 ];
 var GUIDA_REGPROV={
