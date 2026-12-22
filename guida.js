@@ -4230,20 +4230,6 @@ var GUIDA=[
     "mappa": "Via Castello 23, Sorio di Gambellara, VI"
   },
   {
-    "nome": "Sud Ristorante",
-    "indirizzo": "Via S.S. Pietro e Paolo 5",
-    "citta": "Quarto",
-    "provincia": "NA",
-    "prov": "NA",
-    "regione": "Campania",
-    "luogo": "Quarto",
-    "tel": "+39 081 0202708",
-    "telefono": "+39 081 0202708",
-    "web": "",
-    "note": "",
-    "mappa": "Via S.S. Pietro e Paolo 5, Quarto"
-  },
-  {
     "nome": "Il Giardino delle Esperidi",
     "indirizzo": "Via G. Mameli 1",
     "citta": "Bardolino",
@@ -6498,6 +6484,34 @@ var GUIDA=[
     "web": "https://torredelsaracino.it/",
     "note": "Dal 17 settembre 2026 nel Bellevue Syrene, hotel aperto nel 1820 su una domus romana di Augusto, dopo 35 anni nella storica sede di Vico Equense, chef Gennaro Esposito, due Stelle Michelin 💎 👑",
     "mappa": "Piazza della Vittoria 5, Sorrento, NA"
+  },
+  {
+    "nome": "Casa Vittoria",
+    "indirizzo": "Piazza Vittoria 6",
+    "citta": "Napoli",
+    "provincia": "NA",
+    "prov": "NA",
+    "regione": "Campania",
+    "luogo": "Napoli (NA)",
+    "tel": "",
+    "telefono": "",
+    "web": "https://www.casavittoriaristorante.it",
+    "note": "",
+    "mappa": "Piazza Vittoria 6, Napoli, NA"
+  },
+  {
+    "nome": "Mamma Elena",
+    "indirizzo": "Via Martiri di Nassiria 62",
+    "citta": "San Giuseppe Vesuviano",
+    "provincia": "NA",
+    "prov": "NA",
+    "regione": "Campania",
+    "luogo": "San Giuseppe Vesuviano (NA)",
+    "tel": "",
+    "telefono": "",
+    "web": "https://www.mammaelenarestaurant.it",
+    "note": "",
+    "mappa": "Via Martiri di Nassiria 62, San Giuseppe Vesuviano, NA"
   },
   {
     "nome": "Le Calandre",
