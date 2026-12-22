@@ -1203,7 +1203,7 @@ var HOTEL=[
     "tel": "+41 27 966 88 88",
     "telefono": "+41 27 966 88 88",
     "cellulare": "",
-    "email": "a.gartmann@seilerhotels.ch",
+    "email": "info@montcervinpalace.ch",
     "web": "https://www.montcervinpalace.ch",
     "note": "⛰️ 🌳♥️",
     "mappa": "Bahnhofstrasse 31, Zermatt, VS"
