@@ -781,7 +781,7 @@ var GUIDA=[
     "luogo": "Laurino (SA)",
     "tel": "+39 349 8546265",
     "telefono": "+39 349 8546265",
-    "web": "https://www.chaletnicoletti.it",
+    "web": "",
     "note": "Strada Provinciale 371 · Cilento",
     "mappa": "Chalet Nicoletti, Laurino, SA"
   },
@@ -1194,16 +1194,16 @@ var GUIDA=[
   {
     "nome": "Dal Pescatore",
     "indirizzo": "Località Runate 15 · Riserva del Parco Oglio",
-    "citta": "Runate",
+    "citta": "Canneto sull'Oglio",
     "provincia": "MN",
     "prov": "MN",
     "regione": "Lombardia",
-    "luogo": "Runate (MN)",
+    "luogo": "Runate, Canneto sull'Oglio (MN)",
     "tel": "+39 0376 723001",
     "telefono": "+39 0376 723001",
     "web": "https://www.dalpescatore.com/it",
     "note": "Fondato nel 1925 come osteria 'Vino e Pesce' vicino a un laghetto, tre Stelle Michelin dal 1996, Nadia Santini prima donna italiana a raggiungerle, oggi alla quarta generazione 💎 👑 ♥️",
-    "mappa": "Località Runate 15 · Riserva del Parco Oglio, Runate, MN"
+    "mappa": "Località Runate 15 · Riserva del Parco Oglio, Canneto sull'Oglio, MN"
   },
   {
     "nome": "Dalla Gioconda",
@@ -2900,7 +2900,7 @@ var GUIDA=[
     "mappa": "Via Nazionale 42, Policastro Bussentino, SA"
   },
   {
-    "nome": "Maria Malliri",
+    "nome": "Lela's Taverna",
     "indirizzo": "Sul lungomare, vicino alla ex fabbrica di olio e sapone",
     "citta": "Kardamili",
     "provincia": "GR",
@@ -2911,7 +2911,7 @@ var GUIDA=[
     "telefono": "+30 2721 073541",
     "web": "https://www.lelastaverna.com/",
     "note": "Mani",
-    "mappa": "Maria Malliri, Kardamili, Grecia"
+    "mappa": "Lela's Taverna, Kardamili, Grecia"
   },
   {
     "nome": "Spore",
@@ -3652,7 +3652,7 @@ var GUIDA=[
     "tel": "+39 333 8693448",
     "telefono": "+39 333 8693448",
     "web": "https://poderebelvederetuscany.it",
-    "note": "Con camere · Toscana · (DP) · Telefono:  | 329/0115099 ·",
+    "note": "",
     "mappa": "Via San Piero a Strada 23, Pontassieve, FI"
   },
   {
@@ -6949,7 +6949,7 @@ var GUIDA=[
   },
   {
     "nome": "Schloss Schauenstein",
-    "indirizzo": "Schlossgass 77",
+    "indirizzo": "Obergass 15",
     "citta": "Fürstenau",
     "provincia": "GR",
     "prov": "GR",
@@ -6959,7 +6959,7 @@ var GUIDA=[
     "telefono": "+41 81 632 10 80",
     "web": "https://www.schauenstein.ch/",
     "note": "Castello del 1667 nella minuscola Fürstenau, chef Andreas Caminada, proprietario dal 2003, tre Stelle Michelin dal 2010, orto proprio e hotel di sole 12 camere 💎 👑",
-    "mappa": "Schloss Schauenstein, Fürstenau, Svizzera"
+    "mappa": "Obergass 15, Fürstenau, Svizzera"
   },
   {
     "nome": "Sézanne",
