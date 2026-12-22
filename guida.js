@@ -2079,7 +2079,7 @@ var GUIDA=[
     "citta": "Sirolo",
     "provincia": "AN",
     "prov": "AN",
-    "regione": "Calabria",
+    "regione": "Marche",
     "luogo": "Sirolo (AN)",
     "tel": "+39 071 9331544",
     "telefono": "+39 071 9331544",
@@ -7534,7 +7534,6 @@ var GUIDA_REGPROV={
     "VR"
   ],
   "Calabria": [
-    "AN",
     "CS",
     "RC"
   ],

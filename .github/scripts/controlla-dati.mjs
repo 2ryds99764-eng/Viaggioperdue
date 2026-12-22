@@ -1043,6 +1043,36 @@ HOTEL.forEach((h, i) => {
   controllaProvince(HOTEL, sandbox.HOTEL_PROVCITTA, "HOTEL", "HOTEL_PROVCITTA");
 }
 
+// 24) Una sigla di provincia italiana appartiene a una sola regione: nella stessa
+//     tabella (GUIDA_REGPROV o HOTEL_PROVCITTA) non deve comparire sotto due
+//     regioni italiane diverse (es. AN sotto Marche e Calabria). Le regioni
+//     estere sono escluse, perché lì le sigle si ripetono (GE, GR, GB...).
+{
+  const REGIONI_ITALIANE = new Set([
+    "Abruzzo", "Basilicata", "Calabria", "Campania", "Emilia-Romagna",
+    "Friuli-Venezia Giulia", "Lazio", "Liguria", "Lombardia", "Marche",
+    "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana",
+    "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto",
+  ]);
+  const siglaSottoPiuRegioni = (tabella, nomeTabella) => {
+    const regioniPerSigla = {};
+    Object.keys(tabella || {}).forEach((reg) => {
+      if (!REGIONI_ITALIANE.has(reg)) return;
+      (tabella[reg] || []).forEach((p) => {
+        (regioniPerSigla[p] = regioniPerSigla[p] || []).push(reg);
+      });
+    });
+    Object.keys(regioniPerSigla).forEach((p) => {
+      const regioni = regioniPerSigla[p];
+      if (regioni.length > 1) {
+        errore(nomeTabella, "sigla " + JSON.stringify(p) + " sotto più regioni italiane: " + regioni.join(", "));
+      }
+    });
+  };
+  siglaSottoPiuRegioni(sandbox.GUIDA_REGPROV, "GUIDA_REGPROV");
+  siglaSottoPiuRegioni(sandbox.HOTEL_PROVCITTA, "HOTEL_PROVCITTA");
+}
+
 // ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------
