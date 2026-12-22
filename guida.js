@@ -6493,8 +6493,8 @@ var GUIDA=[
     "prov": "NA",
     "regione": "Campania",
     "luogo": "Napoli (NA)",
-    "tel": "",
-    "telefono": "",
+    "tel": "+39 081 19708641",
+    "telefono": "+39 081 19708641",
     "web": "https://www.casavittoriaristorante.it",
     "note": "",
     "mappa": "Piazza Vittoria 6, Napoli, NA"
@@ -6507,8 +6507,8 @@ var GUIDA=[
     "prov": "NA",
     "regione": "Campania",
     "luogo": "San Giuseppe Vesuviano (NA)",
-    "tel": "",
-    "telefono": "",
+    "tel": "+39 081 8273515",
+    "telefono": "+39 081 8273515",
     "web": "https://www.mammaelenarestaurant.it",
     "note": "",
     "mappa": "Via Martiri di Nassiria 62, San Giuseppe Vesuviano, NA"
