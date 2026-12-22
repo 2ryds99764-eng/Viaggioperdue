@@ -7453,7 +7453,7 @@ var GUIDA=[
   },
   {
     "nome": "Pepe Nero",
-    "indirizzo": "Viale Regina Margherita 40",
+    "indirizzo": "Viale Regina Margherita",
     "citta": "Capodimonte",
     "provincia": "VT",
     "prov": "VT",
@@ -7463,7 +7463,7 @@ var GUIDA=[
     "telefono": "+39 0761 871909",
     "web": "https://pepeneroristorante.eu",
     "note": "",
-    "mappa": "Viale Regina Margherita 40, Capodimonte, VT"
+    "mappa": "Viale Regina Margherita, Capodimonte, VT"
   }
 ];
 var GUIDA_REGPROV={
