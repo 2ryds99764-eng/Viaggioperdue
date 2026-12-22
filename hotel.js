@@ -139,7 +139,7 @@ var HOTEL=[
     "tel": "+39 0577751222",
     "telefono": "+39 0577751222",
     "cellulare": "",
-    "email": "laura@borgosantopietro.com",
+    "email": "info@borgosantopietro.com",
     "web": "https://www.borgosantopietro.com",
     "note": "🌳 ♥️",
     "mappa": "Località Palazzetto 110, Chiusdino, SI"
@@ -867,7 +867,7 @@ var HOTEL=[
     "tel": "+39 0187 758035",
     "telefono": "+39 0187 758035",
     "cellulare": "+39 342 0736590",
-    "email": "liviacerliani96@gmail.com",
+    "email": "",
     "web": "https://lalamparacampiglia.com/pages/camere",
     "note": "🌅 ♥️",
     "mappa": "Via Tramonti 4, Campiglia, SP"
@@ -1331,7 +1331,7 @@ var HOTEL=[
     "tel": "+39 335 676 1257",
     "telefono": "+39 335 676 1257",
     "cellulare": "+39 335 6761257",
-    "email": "ale@pipposlittleresort.com",
+    "email": "",
     "web": "https://www.pipposlittleresort.com",
     "note": "🌳♥️",
     "mappa": "Via Becarino 37, Poppi, AR"
@@ -1719,7 +1719,7 @@ var HOTEL=[
     "tel": "+1 212 605 6812",
     "telefono": "+1 (212) 605-6812",
     "cellulare": "",
-    "email": "abuchanan@lowellhotel.com",
+    "email": "reservations@lowellhotel.com",
     "web": "https://LowellHotel.com",
     "note": "",
     "mappa": "28 East 63rd Street, New York, NY"
@@ -1735,7 +1735,7 @@ var HOTEL=[
     "tel": "+1 212 355 2800",
     "telefono": "+1 (212) 355-2800",
     "cellulare": "",
-    "email": "jacosta@sherrynetherland.com",
+    "email": "",
     "web": "https://www.sherrynetherland.com",
     "note": "🌄 ♥️",
     "mappa": "781 Fifth Avenue, New York, NY"
@@ -1817,7 +1817,7 @@ var HOTEL=[
     "tel": "+39 0736 252272",
     "telefono": "+39 0736 252272",
     "cellulare": "+39 320 5764799",
-    "email": "mariaelenacicchi@gmail.com",
+    "email": "",
     "web": "https://www.villacicchi.it",
     "note": "Residenza di campagna 🌳♥️",
     "mappa": "Via Salaria Superiore 137, Abbazia di Rosara, AP"
