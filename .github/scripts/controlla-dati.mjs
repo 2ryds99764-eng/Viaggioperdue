@@ -1107,6 +1107,25 @@ HOTEL.forEach((h, i) => {
   });
 }
 
+// 27) Il link «Mappa» di un ristorante cerca «nome, mappa» (etichettaRistorante
+//     in motore.js), quindi nelle schede italiane di GUIDA il campo mappa deve
+//     essere pulito: finisce con ", <prov>" (la sigla della scheda, maiuscola)
+//     e non ha spazi doppi, virgole doppie, né virgola o trattino finale.
+{
+  GUIDA.forEach((r, i) => {
+    if (!REGIONI_ITALIANE.has(r.regione)) return;
+    const chi = "GUIDA #" + i + " " + (r.nome || "(senza nome)");
+    const mappa = r.mappa || "";
+    const prov = r.prov || "";
+    if (!prov || prov !== prov.toUpperCase() || !mappa.endsWith(", " + prov)) {
+      errore(chi, "mappa " + JSON.stringify(mappa) + " non finisce con \", " + prov + "\" (sigla maiuscola)");
+    }
+    if (/\s{2,}/.test(mappa)) errore(chi, "mappa " + JSON.stringify(mappa) + " contiene spazi doppi");
+    if (/,\s*,/.test(mappa)) errore(chi, "mappa " + JSON.stringify(mappa) + " contiene virgole doppie");
+    if (/[,\-–]\s*$/.test(mappa)) errore(chi, "mappa " + JSON.stringify(mappa) + " finisce con una virgola o un trattino");
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------

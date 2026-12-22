@@ -74,15 +74,15 @@ var GUIDA=[
     "nome": "Al Galeazzino",
     "indirizzo": "Via Galeazzino 4, Montevecchia (LC)",
     "citta": "Montevecchia",
-    "provincia": "MB",
-    "prov": "MB",
+    "provincia": "LC",
+    "prov": "LC",
     "regione": "Lombardia",
-    "luogo": "Montevecchia (MB)",
+    "luogo": "Montevecchia (LC)",
     "tel": "+39 039 9930850",
     "telefono": "+39 039 9930850",
     "web": "https://algaleazzino.wixsite.com/algaleazzino",
     "note": "Chiuso il venerdì",
-    "mappa": "Via Galeazzino 4, Montevecchia (LC), Montevecchia, MB"
+    "mappa": "Via Galeazzino 4, Montevecchia, LC"
   },
   {
     "nome": "Al Mercato",
@@ -310,7 +310,7 @@ var GUIDA=[
   },
   {
     "nome": "Anime Sante",
-    "indirizzo": "Lungomare Cristoforo Colombo 147 · Borgo Pes",
+    "indirizzo": "Lungomare Cristoforo Colombo 147",
     "citta": "Tricase",
     "provincia": "LE",
     "prov": "LE",
@@ -320,7 +320,7 @@ var GUIDA=[
     "telefono": "+39 0833 775213",
     "web": "",
     "note": "Pescaturismo",
-    "mappa": "Lungomare Cristoforo Colombo 147 · Borgo Pes, Tricase, LE"
+    "mappa": "Lungomare Cristoforo Colombo 147, Tricase, LE"
   },
   {
     "nome": "Altavilla",
@@ -394,7 +394,7 @@ var GUIDA=[
   },
   {
     "nome": "Antica Trattoria di' Tramway",
-    "indirizzo": "Via Pistoiese 353-357 · Localita S. Angelo a",
+    "indirizzo": "Via Pistoiese 353-357",
     "citta": "Signa",
     "provincia": "FI",
     "prov": "FI",
@@ -404,7 +404,7 @@ var GUIDA=[
     "telefono": "+39 055 8778203",
     "web": "https://antica-trattoria-di-tramway.eatbu.com/?lang=it",
     "note": "8,1 km dall'uscita A11 Prato Est",
-    "mappa": "Via Pistoiese 353-357 · Localita S. Angelo a, Signa, FI"
+    "mappa": "Via Pistoiese 353-357, Signa, FI"
   },
   {
     "nome": "Antiche Sere",
@@ -783,7 +783,7 @@ var GUIDA=[
     "telefono": "+39 349 8546265",
     "web": "https://www.chaletnicoletti.it",
     "note": "Strada Provinciale 371 · Cilento",
-    "mappa": "Chalet Nicoletti, Laurino, Salerno, Italia"
+    "mappa": "Chalet Nicoletti, Laurino, SA"
   },
   {
     "nome": "Casa degli Spiriti",
@@ -1081,7 +1081,7 @@ var GUIDA=[
   },
   {
     "nome": "Da Alvise",
-    "indirizzo": "Via  1º Maggio 5",
+    "indirizzo": "Via 1º Maggio 5",
     "citta": "Sutrio",
     "provincia": "UD",
     "prov": "UD",
@@ -1091,7 +1091,7 @@ var GUIDA=[
     "telefono": "+39 0433 778692",
     "web": "https://www.osteriadaalvise.it",
     "note": "Chiuso il mercoledì",
-    "mappa": "Via  1º Maggio 5, Sutrio, UD"
+    "mappa": "Via 1º Maggio 5, Sutrio, UD"
   },
   {
     "nome": "da Bassano",
@@ -1165,7 +1165,7 @@ var GUIDA=[
   },
   {
     "nome": "Da Silvio",
-    "indirizzo": "Spiaggia San Michele Sassi Neri · Via Salett",
+    "indirizzo": "Spiaggia San Michele Sassi Neri",
     "citta": "Sirolo",
     "provincia": "AN",
     "prov": "AN",
@@ -1175,7 +1175,7 @@ var GUIDA=[
     "telefono": "+39 071 7360507",
     "web": "",
     "note": "🌳 🌅",
-    "mappa": "Spiaggia San Michele Sassi Neri · Via Salett, Sirolo, AN"
+    "mappa": "Spiaggia San Michele Sassi Neri, Sirolo, AN"
   },
   {
     "nome": "Dabass",
@@ -1231,7 +1231,7 @@ var GUIDA=[
     "telefono": "+39 02 63793837",
     "web": "https://www.danielcanzian.it",
     "note": "",
-    "mappa": "Via San Marco, angolo Castelfidardo 7, Milano, Mi"
+    "mappa": "Via San Marco, angolo Castelfidardo 7, Milano, MI"
   },
   {
     "nome": "Lo Scudiero",
@@ -1287,7 +1287,7 @@ var GUIDA=[
     "telefono": "+39 081 8081989",
     "web": "",
     "note": "",
-    "mappa": "Via Roncato 9, Massa Lubrense"
+    "mappa": "Via Roncato 9, Massa Lubrense, NA"
   },
   {
     "nome": "Degusteria Forlino",
@@ -1455,7 +1455,7 @@ var GUIDA=[
     "telefono": "+39 081 8715779",
     "web": "https://www.piazzettamilu.it",
     "note": "",
-    "mappa": "Via Schito 42, Castellammare di Stabia (già Corso A. De Gasperi 23), Castellammare di Stabia"
+    "mappa": "Via Schito 42, Castellammare di Stabia, NA"
   },
   {
     "nome": "Enoteca della Valpollicella",
@@ -1791,7 +1791,7 @@ var GUIDA=[
     "telefono": "+39 081 8782354",
     "web": "https://www.ilbucoristorante.it",
     "note": "",
-    "mappa": "2ª Rampa Marina Piccola 5 (Piazza S. Antonino), Sorrento"
+    "mappa": "2ª Rampa Marina Piccola 5 (Piazza S. Antonino), Sorrento, NA"
   },
   {
     "nome": "Casa Gasperoni",
@@ -2351,7 +2351,7 @@ var GUIDA=[
     "telefono": "+39 081 5263733",
     "web": "",
     "note": "Selezione carni pregiate",
-    "mappa": "Via Vicinale Campana 2, Pozzuoli"
+    "mappa": "Via Vicinale Campana 2, Pozzuoli, NA"
   },
   {
     "nome": "La Fiaschetteria",
@@ -2603,7 +2603,7 @@ var GUIDA=[
     "telefono": "+39 366 3398895",
     "web": "http://www.palazzopetrucci.it",
     "note": "",
-    "mappa": "Via Posillipo 16/C, Napoli"
+    "mappa": "Via Posillipo 16/C, Napoli, NA"
   },
   {
     "nome": "La Lampara",
@@ -3065,7 +3065,7 @@ var GUIDA=[
     "telefono": "+39 081 5330010",
     "web": "https://www.ristorantelostuzzichino.it",
     "note": "Premiate trattorie italiane",
-    "mappa": "Via Deserto 1/A, Sant'Agata sui Due Golfi, Massa Lubrense"
+    "mappa": "Via Deserto 1/A, Sant'Agata sui Due Golfi, Massa Lubrense, NA"
   },
   {
     "nome": "More e Macine",
@@ -3335,7 +3335,7 @@ var GUIDA=[
   },
   {
     "nome": "Osteria della Villetta",
-    "indirizzo": "Via Guglielmo Marconi 104,",
+    "indirizzo": "Via Guglielmo Marconi 104",
     "citta": "Palazzolo sull'Oglio",
     "provincia": "BS",
     "prov": "BS",
@@ -3345,7 +3345,7 @@ var GUIDA=[
     "telefono": "+39 030 7401899",
     "web": "https://www.osteriadellavilletta.it",
     "note": "",
-    "mappa": "Via Guglielmo Marconi 104,, Palazzolo sull'Oglio, BS"
+    "mappa": "Via Guglielmo Marconi 104, Palazzolo sull'Oglio, BS"
   },
   {
     "nome": "Osteria delle Vigne",
@@ -3643,7 +3643,7 @@ var GUIDA=[
   },
   {
     "nome": "Podere Belvedere",
-    "indirizzo": "Via San Piero a Strada 23 -",
+    "indirizzo": "Via San Piero a Strada 23",
     "citta": "Pontassieve",
     "provincia": "FI",
     "prov": "FI",
@@ -3653,7 +3653,7 @@ var GUIDA=[
     "telefono": "+39 333 8693448",
     "web": "https://poderebelvederetuscany.it",
     "note": "Con camere · Toscana · (DP) · Telefono:  | 329/0115099 ·",
-    "mappa": "Via San Piero a Strada 23 -, Pontassieve, FI"
+    "mappa": "Via San Piero a Strada 23, Pontassieve, FI"
   },
   {
     "nome": "Poliform Cafè",
@@ -4483,7 +4483,7 @@ var GUIDA=[
   },
   {
     "nome": "Trattoria Bianca",
-    "indirizzo": "Via G.B. Spaccini  24",
+    "indirizzo": "Via G.B. Spaccini 24",
     "citta": "Modena",
     "provincia": "MO",
     "prov": "MO",
@@ -4493,7 +4493,7 @@ var GUIDA=[
     "telefono": "+39 059 311524",
     "web": "http://www.trattoriabianca.it",
     "note": "",
-    "mappa": "Via G.B. Spaccini  24, Modena, MO"
+    "mappa": "Via G.B. Spaccini 24, Modena, MO"
   },
   {
     "nome": "Trattoria Corona",
@@ -4679,7 +4679,7 @@ var GUIDA=[
   },
   {
     "nome": "Trattoria Mario",
-    "indirizzo": "Via Rosina 2/R · Angolo Piazza Mercato centr",
+    "indirizzo": "Via Rosina 2/R · Angolo Piazza del Mercato Centrale",
     "citta": "Firenze",
     "provincia": "FI",
     "prov": "FI",
@@ -4689,7 +4689,7 @@ var GUIDA=[
     "telefono": "+39 055 218550",
     "web": "http://www.trattoriamario.com/",
     "note": "Domenica e festivi chiusi.",
-    "mappa": "Via Rosina 2/R · Angolo Piazza Mercato centr, Firenze, FI"
+    "mappa": "Via Rosina 2/R, Firenze, FI"
   },
   {
     "nome": "Trattoria Mirta",
