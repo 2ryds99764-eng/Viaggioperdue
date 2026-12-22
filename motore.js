@@ -74,10 +74,11 @@ function romano(n) {
 /* link mappa universale (Google Maps): funziona su iPhone, Android e PC.
    Usa le coordinate se presenti, altrimenti la query testuale.
    Su iPhone/iPad/Mac apre Apple Mappe; altrove Google Maps.
-   "etichetta" (facoltativa) serve solo ad Apple Mappe con coordinate: con un
+   "etichetta" (facoltativa) serve quando ci sono le coordinate: con un
    indirizzo vago la q del campo mappa non apre la scheda della struttura,
-   il suo nome invece sì. mappa-fix.js ne ha una copia identica (caricata
-   dopo, è quella attiva): controlla-dati verifica che restino uguali. */
+   il suo nome invece sì (Apple la usa come q, Google come query).
+   mappa-fix.js ne ha una copia identica (caricata dopo, è quella attiva):
+   controlla-dati verifica che restino uguali. */
 function urlMappa(q, lat, lng, etichetta) {
   const ua = navigator.userAgent || navigator.vendor || "";
   const isApple = /iPhone|iPad|iPod|Macintosh/.test(ua) && !window.MSStream;
@@ -88,7 +89,9 @@ function urlMappa(q, lat, lng, etichetta) {
     if (haCoord) return "https://maps.apple.com/?ll=" + lat + "," + lng + "&q=" + encodeURIComponent(etichetta || q || (lat + "," + lng));
     return "https://maps.apple.com/?q=" + encodeURIComponent(q || "");
   }
-  /* Google Maps */
+  /* Google Maps: con le coordinate mostra il locale più vicino al punto,
+     che può essere un altro; con l'etichetta apre la struttura giusta */
+  if (haCoord && etichetta) return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(etichetta);
   if (haCoord) return "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lng;
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q || "");
 }
