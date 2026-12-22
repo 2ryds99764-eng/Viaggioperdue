@@ -2364,7 +2364,7 @@ var GUIDA=[
     "tel": "+39 0523 830444",
     "telefono": "+39 0523 830444",
     "web": "https://www.la-fiaschetteria.com",
-    "note": "Con camere · Parma · ♥️",
+    "note": "Con camere · ♥️",
     "mappa": "Via Bersano 59 bis, Besenzone, PC"
   },
   {
@@ -2630,7 +2630,7 @@ var GUIDA=[
     "tel": "+39 0872 948441",
     "telefono": "+39 0872 948441",
     "web": "",
-    "note": "Molise",
+    "note": "",
     "mappa": "Contrada Fonte dei Ginepri 5, Rosello, CH"
   },
   {
@@ -3238,16 +3238,16 @@ var GUIDA=[
   {
     "nome": "Osteria Bar Sport",
     "indirizzo": "Strada Statale Alessandria 85",
-    "citta": "San Germano Casale Monferrato",
+    "citta": "Casale Monferrato",
     "provincia": "AL",
     "prov": "AL",
     "regione": "Piemonte",
-    "luogo": "San Germano Casale Monferrato (AL)",
+    "luogo": "San Germano, Casale Monferrato (AL)",
     "tel": "+39014250686",
     "telefono": "+39014250686",
     "web": "https://osteriabarsport.wordpress.com",
-    "note": "Casale Monferrato",
-    "mappa": "Strada Statale Alessandria 85, San Germano Casale Monferrato, AL"
+    "note": "",
+    "mappa": "Strada Statale Alessandria 85, San Germano, Casale Monferrato, AL"
   },
   {
     "nome": "Osteria Bottega",
@@ -4114,7 +4114,7 @@ var GUIDA=[
     "tel": "+39 340 4053006",
     "telefono": "+39 340 4053006",
     "web": "https://www.simoneollari.it",
-    "note": "Savarin di riso con la ricetta di Mirella Cantarelli · Emilia Ro",
+    "note": "Savarin di riso con la ricetta di Mirella Cantarelli",
     "mappa": "Strada per Parma Crocizia 3, Pilastro, PR"
   },
   {
