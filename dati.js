@@ -115,7 +115,8 @@ const T42 = {
           "Abbiamo scelto alberghi dove l’ospitalità ha il tono di una casa. Rifugi dove il paesaggio entra dentro le stanze. Dimore storiche dove il tempo si è fermato nel modo giusto, perché certe cose non hanno bisogno di essere cambiate.",
           "Sono posti che si raggiungono con intenzione, spesso fuori dai percorsi più battuti. E che si lasciano, di solito, con qualche rimpianto."
         ]
-      }
+      },
+      hotelLink: true
     },
     {
       id: "trattorie", titolo: "Un tavolo per due", sottotitolo: "La cucina come destinazione",

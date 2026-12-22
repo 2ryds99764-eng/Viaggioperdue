@@ -1092,6 +1092,21 @@ HOTEL.forEach((h, i) => {
   luogoConSigla(HOTEL, "HOTEL");
 }
 
+// 26) Una categoria con guidaLink o hotelLink true mostra in testa alla sua
+//     pagina un link a guida.html o a hotel.html (costruisciCategoria in
+//     motore.js): il file di destinazione deve esistere nel repository.
+{
+  const DESTINAZIONI = { guidaLink: "guida.html", hotelLink: "hotel.html" };
+  (sandbox.T42.categorie || []).forEach((cat) => {
+    Object.keys(DESTINAZIONI).forEach((campo) => {
+      if (cat[campo] === true && !fs.existsSync(DESTINAZIONI[campo])) {
+        errore("categoria " + (cat.id || "(senza id)"),
+          campo + " porta a " + DESTINAZIONI[campo] + ", che non esiste nel repository");
+      }
+    });
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------
