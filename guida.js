@@ -1153,15 +1153,15 @@ var GUIDA=[
     "nome": "Da Maria",
     "indirizzo": "Via IV Novembre 86",
     "citta": "Fano",
-    "provincia": "PS",
-    "prov": "PS",
+    "provincia": "PU",
+    "prov": "PU",
     "regione": "Marche",
-    "luogo": "Fano (PS)",
+    "luogo": "Fano (PU)",
     "tel": "+39 0721 808962",
     "telefono": "+39 0721 808962",
     "web": "",
     "note": "",
-    "mappa": "Via IV Novembre 86, Fano, PS"
+    "mappa": "Via IV Novembre 86, Fano, PU"
   },
   {
     "nome": "Da Silvio",
@@ -7495,7 +7495,6 @@ var GUIDA_REGPROV={
   "Marche": [
     "AN",
     "AP",
-    "PS",
     "PU"
   ],
   "Emilia-Romagna": [
