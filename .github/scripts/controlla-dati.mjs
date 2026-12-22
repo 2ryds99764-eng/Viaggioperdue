@@ -1073,6 +1073,25 @@ HOTEL.forEach((h, i) => {
   siglaSottoPiuRegioni(sandbox.HOTEL_PROVCITTA, "HOTEL_PROVCITTA");
 }
 
+// 25) Nelle schede italiane (ristoranti e alberghi) il luogo, che è il testo
+//     visibile sulla scheda, finisce con la sigla della provincia tra
+//     parentesi, uguale al campo prov: «Forio d'Ischia (NA)». Le regioni
+//     estere sono escluse, perché lì luogo segue altre forme.
+{
+  const luogoConSigla = (elenco, etichetta) => {
+    elenco.forEach((r, i) => {
+      if (!REGIONI_ITALIANE.has(r.regione)) return;
+      const attesa = "(" + r.prov + ")";
+      if (!(r.luogo || "").endsWith(attesa)) {
+        errore(etichetta + " #" + i + " " + (r.nome || "(senza nome)"),
+          "luogo " + JSON.stringify(r.luogo || "") + " non finisce con " + attesa);
+      }
+    });
+  };
+  luogoConSigla(GUIDA, "GUIDA");
+  luogoConSigla(HOTEL, "HOTEL");
+}
+
 // ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------
