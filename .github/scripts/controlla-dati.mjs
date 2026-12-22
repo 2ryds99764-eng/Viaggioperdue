@@ -1126,6 +1126,35 @@ HOTEL.forEach((h, i) => {
   });
 }
 
+// 28) La sigla «(DP)», residuo di un elenco incollato, non deve comparire in
+//     nessun campo di ristoranti e alberghi (anche «( dp )» e simili); e il
+//     campo mappa di un ristorante non ripete due volte di seguito lo stesso
+//     pezzo tra le virgole (es. "Milano, Milano"), che finirebbe nel testo
+//     cercato dal link «Mappa».
+{
+  const controllaDP = (elenco, etichetta) => {
+    elenco.forEach((r, i) => {
+      Object.keys(r).forEach((campo) => {
+        const v = r[campo];
+        if (typeof v === "string" && /\(\s*dp\s*\)/i.test(v)) {
+          errore(etichetta + " #" + i + " " + (r.nome || "(senza nome)"), "campo " + campo + " contiene la sigla (DP): " + JSON.stringify(v));
+        }
+      });
+    });
+  };
+  controllaDP(GUIDA, "GUIDA");
+  controllaDP(HOTEL, "HOTEL");
+  GUIDA.forEach((r, i) => {
+    const pezzi = String(r.mappa || "").split(",").map((s) => s.trim().toLowerCase());
+    for (let k = 1; k < pezzi.length; k++) {
+      if (pezzi[k] && pezzi[k] === pezzi[k - 1]) {
+        errore("GUIDA #" + i + " " + (r.nome || "(senza nome)"), "mappa " + JSON.stringify(r.mappa) + " ripete due volte di seguito \"" + pezzi[k] + "\"");
+        break;
+      }
+    }
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------

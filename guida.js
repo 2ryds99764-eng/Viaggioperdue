@@ -489,7 +489,7 @@ var GUIDA=[
     "telefono": "+39 0719720971",
     "web": "https://www.viewnumana.it/ristorante-view",
     "note": "",
-    "mappa": "Via Flaminia 109, Numana, Numana, AN"
+    "mappa": "Via Flaminia 109, Numana, AN"
   },
   {
     "nome": "Aquila Edelweiss",
@@ -1329,7 +1329,7 @@ var GUIDA=[
     "telefono": "+39 02 9085125",
     "web": "https://osteriamagenes.com/",
     "note": "",
-    "mappa": "Via Cavour 7, Barate di Gaggiano, Barate di Gaggiano, MI"
+    "mappa": "Via Cavour 7, Barate di Gaggiano, MI"
   },
   {
     "nome": "Horto",
@@ -1595,7 +1595,7 @@ var GUIDA=[
     "telefono": "+39 02 55190020",
     "web": "http://www.pastamadremilano.it",
     "note": "",
-    "mappa": "Via Bernardino Corio 8, Milano, Milano, MI"
+    "mappa": "Via Bernardino Corio 8, Milano, MI"
   },
   {
     "nome": "Il Bucaniere",
@@ -1609,7 +1609,7 @@ var GUIDA=[
     "telefono": "+39 335 8001695",
     "web": "http://www.ristoranteilbucaniere.com",
     "note": "🌅",
-    "mappa": "Viale Guglielmo Marconi 22, San Vincenzo, San Vincenzo, LI"
+    "mappa": "Viale Guglielmo Marconi 22, San Vincenzo, LI"
   },
   {
     "nome": "Crotto Belvedere",
@@ -1650,7 +1650,7 @@ var GUIDA=[
     "tel": "+39 0584 743696",
     "telefono": "+39 0584 743696",
     "web": "https://www.pozzodibugia.it",
-    "note": "Inverno: chiuso il lunedì · Estate: sempre aperto · Lucca · Toscana · (DP)",
+    "note": "Inverno: chiuso il lunedì · Estate: sempre aperto",
     "mappa": "Via Federigi 544, Querceta, LU"
   },
   {
@@ -1679,7 +1679,7 @@ var GUIDA=[
     "telefono": "+39 334 3031953",
     "web": "https://www.cantina-piemontese.it",
     "note": "",
-    "mappa": "Via Laghetto 2, Milano, Milano, MI"
+    "mappa": "Via Laghetto 2, Milano, MI"
   },
   {
     "nome": "Pomiroeu",
@@ -2588,7 +2588,7 @@ var GUIDA=[
     "tel": "+39 055 570222",
     "telefono": "+39 055 570222",
     "web": "https://www.lelunefirenze.it/home-1",
-    "note": "Ristorante e Vivaio · Firenze · Toscana",
+    "note": "Ristorante e Vivaio",
     "mappa": "Via San Domenico 36, Firenze, FI"
   },
   {
@@ -2616,7 +2616,7 @@ var GUIDA=[
     "tel": "+39 342 0736590",
     "telefono": "+39 342 0736590",
     "web": "https://lalamparacampiglia.com",
-    "note": "Liguria · Camere vista mare · 🌳🌅♥️ · (DP)",
+    "note": "Camere vista mare · 🌳🌅♥️",
     "mappa": "Via Tramonti 4, Campiglia, SP"
   },
   {
@@ -2630,7 +2630,7 @@ var GUIDA=[
     "tel": "+39 0872 948441",
     "telefono": "+39 0872 948441",
     "web": "",
-    "note": "Abruzzo · Molise ·",
+    "note": "Molise",
     "mappa": "Contrada Fonte dei Ginepri 5, Rosello, CH"
   },
   {
@@ -2742,7 +2742,7 @@ var GUIDA=[
     "tel": "+393356445032",
     "telefono": "+393356445032",
     "web": "",
-    "note": "Ex Simposyum · Pesaro Urbino · Marche",
+    "note": "Ex Simposyum",
     "mappa": "Via Cartoceto 36, Cartoceto, PU"
   },
   {
@@ -2756,7 +2756,7 @@ var GUIDA=[
     "tel": "+39 0874 799230",
     "telefono": "+39 0874 799230",
     "web": "https://www.contrastoristorante.it",
-    "note": "Molise",
+    "note": "",
     "mappa": "Via Roma 55, Cercemaggiore, CB"
   },
   {
@@ -2784,7 +2784,7 @@ var GUIDA=[
     "tel": "+39 055 882352",
     "telefono": "+39 055 882352",
     "web": "",
-    "note": "Firenze · Toscana · (DP) ·",
+    "note": "",
     "mappa": "Via Di Capalle 28b, Calenzano, FI"
   },
   {
@@ -2812,7 +2812,7 @@ var GUIDA=[
     "tel": "+39 370 3112387",
     "telefono": "+39 370 3112387",
     "web": "https://www.m4restaurant.it",
-    "note": "Venezia · Veneto",
+    "note": "",
     "mappa": "Via S.Felice 3, Chioggia, VE"
   },
   {
@@ -2826,7 +2826,7 @@ var GUIDA=[
     "tel": "+39 0571 1723546",
     "telefono": "+39 0571 1723546",
     "web": "https://www.ristorantemaggese.it",
-    "note": "Pisa · Toscana · (DP)",
+    "note": "",
     "mappa": "Via IV Novembre 29, San Miniato, PI"
   },
   {
@@ -2896,7 +2896,7 @@ var GUIDA=[
     "tel": "+39 0974 984186",
     "telefono": "+39 0974 984186",
     "web": "",
-    "note": "Cilento · Campania",
+    "note": "Cilento",
     "mappa": "Via Nazionale 42, Policastro Bussentino, SA"
   },
   {
@@ -2966,7 +2966,7 @@ var GUIDA=[
     "tel": "+39 331 1476563",
     "telefono": "+39 331 1476563",
     "web": "https://mareconlaccento.it",
-    "note": "Spiaggia: attivo 9-12 e 15-18 · Emilia Romagna · 🌳 ·  ·",
+    "note": "Spiaggia: attivo 9-12 e 15-18 · 🌳",
     "mappa": "Molo di Levante 74, Cesenatico, FC"
   },
   {
@@ -3078,7 +3078,7 @@ var GUIDA=[
     "tel": "+39 0173 500395",
     "telefono": "+39 0173 500395",
     "web": "",
-    "note": "Langhe · Piemonte",
+    "note": "Langhe",
     "mappa": "Via XX Settembre 18, La Morra, CN"
   },
   {
@@ -3092,7 +3092,7 @@ var GUIDA=[
     "tel": "+39 339 3199648",
     "telefono": "+39 339 3199648",
     "web": "",
-    "note": "Chiuso il lunedì · Aperto soltanto la sera · Savona · Liguria",
+    "note": "Chiuso il lunedì · Aperto soltanto la sera",
     "mappa": "Via Garibaldi 7, Calizzano, SV"
   },
   {
@@ -3148,7 +3148,7 @@ var GUIDA=[
     "tel": "+39 0184 842580",
     "telefono": "+39 0184 842580",
     "web": "https://www.novantiquabordighera.it",
-    "note": "Imperia · Liguria",
+    "note": "",
     "mappa": "Via Lunga 2, Bordighera, IM"
   },
   {
@@ -3232,7 +3232,7 @@ var GUIDA=[
     "tel": "+39 0142 781281",
     "telefono": "+39 0142 781281",
     "web": "https://www.osteriaamarottocasale.it/",
-    "note": "Chiuso lunedì e martedì · Piemonte",
+    "note": "Chiuso lunedì e martedì",
     "mappa": "Via Camillo Benso Cavour 53, Casale Monferrato, AL"
   },
   {
@@ -3246,7 +3246,7 @@ var GUIDA=[
     "tel": "+39014250686",
     "telefono": "+39014250686",
     "web": "https://osteriabarsport.wordpress.com",
-    "note": "Casale Monferrato · Piemonte",
+    "note": "Casale Monferrato",
     "mappa": "Strada Statale Alessandria 85, San Germano Casale Monferrato, AL"
   },
   {
@@ -3260,7 +3260,7 @@ var GUIDA=[
     "tel": "+39 051 585111",
     "telefono": "+39 051 585111",
     "web": "https://www.osteriabottega.it",
-    "note": "Tortellini in brodo · Emilia Romagna",
+    "note": "Tortellini in brodo",
     "mappa": "Via Santa Caterina 51, Bologna, BO"
   },
   {
@@ -3274,7 +3274,7 @@ var GUIDA=[
     "tel": "+39 091 322378",
     "telefono": "+39 091 322378",
     "web": "http://www.buattapalermo.it",
-    "note": "Chiuso il mercoledì · Palermo · Sicilia",
+    "note": "Chiuso il mercoledì",
     "mappa": "Corso Vittorio Emanuele 176, Palermo, PA"
   },
   {
@@ -3316,7 +3316,7 @@ var GUIDA=[
     "tel": "+39 0575 630556",
     "telefono": "+39 0575 630556",
     "web": "http://www.osteria-del-teatro.it",
-    "note": "Chiuso il mercoledì · Arezzo · Toscana",
+    "note": "Chiuso il mercoledì",
     "mappa": "Via Maffei 2, Cortona, AR"
   },
   {
@@ -3400,7 +3400,7 @@ var GUIDA=[
     "tel": "+39 0535 780202",
     "telefono": "+39 0535 780202",
     "web": "https://www.osterialafefa.it",
-    "note": "Modena · Emilia Romagna · (DP)",
+    "note": "",
     "mappa": "Via Trento e Trieste 9/C, Finale Emilia, MO"
   },
   {
@@ -3442,7 +3442,7 @@ var GUIDA=[
     "tel": "+39 089 856144",
     "telefono": "+39 089 856144",
     "web": "http://www.osteriareale.it",
-    "note": "Chiuso il mercoledì, mai in agosto · Salerno · Campania · 🌳 ·",
+    "note": "Chiuso il mercoledì, mai in agosto · 🌳",
     "mappa": "Via Cardamone 75, Tramonti, SA"
   },
   {
@@ -3694,7 +3694,7 @@ var GUIDA=[
     "tel": "+39 0541 953373",
     "telefono": "+39 0541 953373",
     "web": "https://www.ristoranteposillipo.com",
-    "note": "Marche",
+    "note": "",
     "mappa": "Via dell’Orizzonte 1, Gabicce Monte, PU"
   },
   {
@@ -3806,7 +3806,7 @@ var GUIDA=[
     "tel": "+39 335 315631",
     "telefono": "+39 335 315631",
     "web": "http://www.ristorantealresu.it/ristorante/",
-    "note": "Vista Valle Camonica · Lombardia · 🌳",
+    "note": "Vista Valle Camonica · 🌳",
     "mappa": "Via Armando Diaz 25, Villa di Lozio, BS"
   },
   {
@@ -3834,7 +3834,7 @@ var GUIDA=[
     "tel": "+39 0185 450909",
     "telefono": "+39 0185 450909",
     "web": "https://rezzanocucinaevino.it",
-    "note": "Ex Fiammenghilla Fieschi · Liguria",
+    "note": "Ex Fiammenghilla Fieschi",
     "mappa": "Via Asilo Maria Teresa 34, Sestri Levante, GE"
   },
   {
@@ -3862,7 +3862,7 @@ var GUIDA=[
     "tel": "+39 0586 620519",
     "telefono": "+39 0586 620519",
     "web": "http://ristopescheria.com",
-    "note": "Livorno · Toscana · (DP) ·",
+    "note": "",
     "mappa": "Viale Galliano, Cecina Mare, LI"
   },
   {
@@ -4044,7 +4044,7 @@ var GUIDA=[
     "tel": "+39 055 8358985",
     "telefono": "+39 055 8358985",
     "web": "https://www.santabarbarafirenze.com",
-    "note": "Aperto a cena dal lunedì al sabato 19:00/22:30 · Toscana · (DP)",
+    "note": "Aperto a cena dal lunedì al sabato 19:00/22:30",
     "mappa": "Via Pier Capponi 72/A, Firenze, FI"
   },
   {
@@ -4114,7 +4114,7 @@ var GUIDA=[
     "tel": "+39 340 4053006",
     "telefono": "+39 340 4053006",
     "web": "https://www.simoneollari.it",
-    "note": "Savarin di riso con la ricetta di Mirella Cantarelli · Parma · Emilia Ro",
+    "note": "Savarin di riso con la ricetta di Mirella Cantarelli · Emilia Ro",
     "mappa": "Strada per Parma Crocizia 3, Pilastro, PR"
   },
   {
@@ -4464,7 +4464,7 @@ var GUIDA=[
     "tel": "+39 0187 674410",
     "telefono": "+39 0187 674410",
     "web": "",
-    "note": "La Spezia · Liguria",
+    "note": "",
     "mappa": "Piazza Garibaldi 6, Castelnuovo Magra, SP"
   },
   {
@@ -4478,7 +4478,7 @@ var GUIDA=[
     "tel": "+39 055 8317240",
     "telefono": "+39 055 8317240",
     "web": "https://artemideristorante.wixsite.com/artemide",
-    "note": "Firenze · Toscana · DP",
+    "note": "",
     "mappa": "Via di Galiga 21, Molino del Piano, FI"
   },
   {
@@ -4506,7 +4506,7 @@ var GUIDA=[
     "tel": "+39 091 335139",
     "telefono": "+39 091 335139",
     "web": "http://www.coronatrattoria.it",
-    "note": "Chiuso domenica sera e lunedì · Palermo · Sicilia",
+    "note": "Chiuso domenica sera e lunedì",
     "mappa": "Via Marconi 9, Palermo, PA"
   },
   {
@@ -4520,7 +4520,7 @@ var GUIDA=[
     "tel": "+39 0974 985669",
     "telefono": "+39 0974 985669",
     "web": "",
-    "note": "Cilento · Campania",
+    "note": "Cilento",
     "mappa": "Via Pulsaria 16, Torre Orsaia, SA"
   },
   {
@@ -4534,7 +4534,7 @@ var GUIDA=[
     "tel": "+39 055 317206",
     "telefono": "+39 055 317206",
     "web": "https://landing.vinodaburde.eu",
-    "note": "Firenze · Toscana · (DP)",
+    "note": "",
     "mappa": "Via Pistoiese 154, Firenze, FI"
   },
   {
@@ -4604,7 +4604,7 @@ var GUIDA=[
     "tel": "+39 0761 646173",
     "telefono": "+39 0761 646173",
     "web": "https://www.trattoriadelciminodal1895.it",
-    "note": "Chiuso il lunedì · Tuscia · Viterbo",
+    "note": "Chiuso il lunedì · Tuscia",
     "mappa": "Via Filippo Nicolai 44, Caprarola, VT"
   },
   {
@@ -4618,7 +4618,7 @@ var GUIDA=[
     "tel": "+39 0541 727082",
     "telefono": "+39 0541 727082",
     "web": "",
-    "note": "Cucina tipica romagnola · Emilia Romagna",
+    "note": "Cucina tipica romagnola",
     "mappa": "Via Marecchiese 345, Rimini, RN"
   },
   {
@@ -4632,7 +4632,7 @@ var GUIDA=[
     "tel": "+39 051 6312330",
     "telefono": "+39 051 6312330",
     "web": "https://www.trattoriadiviaserra.it",
-    "note": "Chiuso domenica, lunedi e martedì a pranzo · Emilia Romagna",
+    "note": "Chiuso domenica, lunedi e martedì a pranzo",
     "mappa": "Via Luigi Serra 9, Bologna, BO"
   },
   {
@@ -4716,7 +4716,7 @@ var GUIDA=[
     "tel": "+39 0584 791200",
     "telefono": "+39 0584 791200",
     "web": "",
-    "note": "Lucca · Toscana · DP",
+    "note": "",
     "mappa": "Via Arginello 24, Pietrasanta, LU"
   },
   {
@@ -4786,7 +4786,7 @@ var GUIDA=[
     "tel": "+41 91 682 01 75",
     "telefono": "+41 91 682 01 75",
     "web": "https://www.ul-furmighin.ch",
-    "note": "Ticino · Svizzera · 🌳",
+    "note": "Ticino · 🌳",
     "mappa": "Via Treval 26, Sagno, TI"
   },
   {
@@ -4857,7 +4857,7 @@ var GUIDA=[
     "tel": "+390865955215",
     "telefono": "+390865955215",
     "web": "http://www.albergovolturno.com/",
-    "note": "Isernia · Molise",
+    "note": "",
     "mappa": "Via Fonticelle 16, Colli al Volturno, IS"
   },
   {
