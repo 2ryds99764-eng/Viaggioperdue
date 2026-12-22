@@ -3769,7 +3769,7 @@ var GUIDA=[
   },
   {
     "nome": "Relais Castello di Morcote",
-    "indirizzo": "Portich de Sura",
+    "indirizzo": "Portich da Sura 18",
     "citta": "Vico Morcote",
     "provincia": "TI",
     "prov": "TI",
@@ -3779,7 +3779,7 @@ var GUIDA=[
     "telefono": "+41 91 980 22 52",
     "web": "https://www.relaiscastellodimorcote.ch",
     "note": "Ticino · ♥️🌳",
-    "mappa": "Portich de Sura, Vico Morcote, TI"
+    "mappa": "Portich da Sura 18, Vico Morcote, TI"
   },
   {
     "nome": "Vairo del Volturno",
