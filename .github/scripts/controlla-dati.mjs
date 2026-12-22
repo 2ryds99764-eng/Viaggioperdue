@@ -966,6 +966,45 @@ if (STORIE_IN_DATI) {
   }
 }
 
+// 21) Coordinate degli alberghi: chi ha lat o lng deve averli entrambi, numerici
+//     e nei limiti (lat fra -90 e 90, lng fra -180 e 180), con nome e citta non
+//     vuoti, perché il link di Apple Mappe usa "nome, citta" come etichetta.
+HOTEL.forEach((h, i) => {
+  if (!("lat" in h) && !("lng" in h)) return;
+  const scheda = "HOTEL #" + i + " " + (h.nome || "(senza nome)");
+  const numero = (v) => typeof v === "number" && Number.isFinite(v);
+  if (!numero(h.lat) || !numero(h.lng)) {
+    errore(scheda, "lat e lng devono esserci entrambi e come numeri (trovati lat=" + JSON.stringify(h.lat) + ", lng=" + JSON.stringify(h.lng) + ")");
+  } else {
+    if (h.lat < -90 || h.lat > 90) errore(scheda, "lat fuori dall'intervallo -90..90: " + h.lat);
+    if (h.lng < -180 || h.lng > 180) errore(scheda, "lng fuori dall'intervallo -180..180: " + h.lng);
+  }
+  if (!(h.nome || "").trim()) errore(scheda, "albergo con coordinate ma senza nome");
+  if (!(h.citta || "").trim()) errore(scheda, "albergo con coordinate ma senza citta");
+});
+
+// 22) urlMappa esiste in due copie: motore.js e mappa-fix.js. Le pagine caricano
+//     mappa-fix.js dopo motore.js, quindi la copia attiva è quella di mappa-fix.js:
+//     le due funzioni (firma e corpo) devono restare identiche, a meno di spazi e a capo.
+{
+  const estraiUrlMappa = (file) => {
+    let src = "";
+    try { src = fs.readFileSync(file, "utf8"); } catch (e) { return null; }
+    const m = src.match(/function urlMappa\s*\([^)]*\)\s*\{[\s\S]*?\n\}/);
+    return m ? m[0].replace(/\s+/g, " ").trim() : null;
+  };
+  const inMotore = estraiUrlMappa("motore.js");
+  const inFix = estraiUrlMappa("mappa-fix.js");
+  if (!inMotore) errore("urlMappa", "funzione urlMappa non trovata in motore.js");
+  if (!inFix) errore("urlMappa", "funzione urlMappa non trovata in mappa-fix.js");
+  if (inMotore && inFix && inMotore !== inFix) {
+    let k = 0;
+    while (k < inMotore.length && inMotore[k] === inFix[k]) k++;
+    errore("urlMappa", "le funzioni urlMappa di motore.js e mappa-fix.js sono diverse (prima differenza: motore.js «…" +
+      inMotore.slice(Math.max(0, k - 30), k + 30) + "…», mappa-fix.js «…" + inFix.slice(Math.max(0, k - 30), k + 30) + "…»)");
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------

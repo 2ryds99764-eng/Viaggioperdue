@@ -1452,7 +1452,7 @@ var HOTEL=[
   },
   {
     "nome": "Relais Castello di Morcote",
-    "indirizzo": "Portich de Sura",
+    "indirizzo": "Portich da Sura",
     "citta": "Vico Morcote",
     "provincia": "TI",
     "prov": "TI",
@@ -1464,7 +1464,7 @@ var HOTEL=[
     "email": "relais@castellodimorcote.ch",
     "web": "https://www.relaiscastellodimorcote.ch",
     "note": "♥️🌳",
-    "mappa": "Portich de Sura 18, Vico Morcote, TI"
+    "mappa": "Portich da Sura 18, Vico Morcote, TI"
   },
   {
     "nome": "Relais Maso di Villa",
