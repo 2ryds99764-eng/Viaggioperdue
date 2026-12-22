@@ -1155,6 +1155,27 @@ HOTEL.forEach((h, i) => {
   });
 }
 
+// 29) Il campo tel diventa il link «Chiama» (tel: con le sole cifre e il +),
+//     quindi deve contenere un solo numero: niente «·» e non più di 15 cifre
+//     (il massimo di un numero internazionale). Più numeri vanno nel campo
+//     telefono, che è solo testo. Il valore non viene stampato: può essere un
+//     cellulare.
+{
+  const unSoloNumero = (elenco, etichetta) => {
+    elenco.forEach((r, i) => {
+      const tel = r.tel || "";
+      if (!tel) return;
+      const cifre = tel.replace(/\D/g, "").length;
+      if (tel.indexOf("·") !== -1 || cifre > 15) {
+        errore(etichetta + " #" + i + " " + (r.nome || "(senza nome)"),
+          "tel contiene più di un numero (" + cifre + " cifre" + (tel.indexOf("·") !== -1 ? ", separatore «·»" : "") + "): il link tel: li fonderebbe");
+      }
+    });
+  };
+  unSoloNumero(GUIDA, "GUIDA");
+  unSoloNumero(HOTEL, "HOTEL");
+}
+
 // ---------------------------------------------------------------------------
 // Riepilogo
 // ---------------------------------------------------------------------------
