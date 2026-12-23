@@ -168,7 +168,7 @@ altrove): si perderebbero le correzioni fatte nel frattempo.
 Gli Excel d'archivio sono in ~/Documents/archivio-viaggioperdue, fuori dal
 repository: sono solo materiale d'archivio, fermi all'estate 2026. Una
 rigenerazione da essi cancellerebbe centinaia di schede: a dicembre 2026
-`guida.js` ha 533 ristoranti contro le 364 righe dell'Excel, `hotel.js` 297
+`guida.js` ha 528 ristoranti contro le 364 righe dell'Excel, `hotel.js` 297
 alberghi contro 121. Non esiste più nessuna conversione automatica dalla rubrica
 (.vcf) o dagli Excel.
 

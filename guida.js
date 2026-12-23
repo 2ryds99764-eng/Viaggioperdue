@@ -2410,20 +2410,6 @@ var GUIDA=[
     "mappa": "Piano delle Noci 22, Pellio Intelvi, CO"
   },
   {
-    "nome": "La Maniera di Carlo",
-    "indirizzo": "Via Giovanni Rasori 12",
-    "citta": "Milano",
-    "provincia": "MI",
-    "prov": "MI",
-    "regione": "Lombardia",
-    "luogo": "Milano (MI)",
-    "tel": "+39 02 76024261",
-    "telefono": "+39 02 76024261",
-    "web": "https://www.lamanieradicarlo.it",
-    "note": "",
-    "mappa": "Via Giovanni Rasori 12, Milano, MI"
-  },
-  {
     "nome": "La Pergola",
     "indirizzo": "Via Magna Graecia 50",
     "citta": "Capaccio",
@@ -4805,20 +4791,6 @@ var GUIDA=[
     "storia": "umberto-a-mare"
   },
   {
-    "nome": "Unico",
-    "indirizzo": "Via Achille Papa 30",
-    "citta": "Milano",
-    "provincia": "MI",
-    "prov": "MI",
-    "regione": "Lombardia",
-    "luogo": "Milano (MI)",
-    "tel": "+39 02 39261025",
-    "telefono": "+39 02 39261025",
-    "web": "https://www.unicorestaurant.it",
-    "note": "",
-    "mappa": "Via Achille Papa 30, Milano, MI"
-  },
-  {
     "nome": "Vecchia Marina",
     "indirizzo": "Lungomare Trento 37",
     "citta": "Roseto degli Abruzzi",
@@ -5758,20 +5730,6 @@ var GUIDA=[
     "mappa": "Promenadeplatz 2-6, München, M"
   },
   {
-    "nome": "Aqua",
-    "indirizzo": "Parkstrasse 1",
-    "citta": "Wolfsburg",
-    "provincia": "WOB",
-    "prov": "WOB",
-    "regione": "Germania",
-    "luogo": "Wolfsburg (WOB)",
-    "tel": "+49 5361 60 60 56",
-    "telefono": "+49 5361 60 60 56",
-    "web": "https://www.restaurant-aqua.com/",
-    "note": "Nel Ritz-Carlton Wolfsburg, composizioni fresche ed essenziali dello chef Sven Elverfeld, cucina tedesco-europea reinventata 💎 👑",
-    "mappa": "Parkstrasse 1, Wolfsburg, WOB"
-  },
-  {
     "nome": "Bareiss",
     "indirizzo": "Hermine-Bareiss-Weg",
     "citta": "Baiersbronn-Mitteltal",
@@ -5784,20 +5742,6 @@ var GUIDA=[
     "web": "https://www.bareiss.com/",
     "note": "Resort di lusso nel cuore della Foresta Nera da tre generazioni, cucina fresca e raffinata dello chef Claus-Peter Lumpp 💎 👑",
     "mappa": "Hermine-Bareiss-Weg, Baiersbronn-Mitteltal, FDS"
-  },
-  {
-    "nome": "Esszimmer by Käfer",
-    "indirizzo": "Am Olympiapark 1",
-    "citta": "München",
-    "provincia": "M",
-    "prov": "M",
-    "regione": "Germania",
-    "luogo": "München (M)",
-    "tel": "+49 89 358 991 814",
-    "telefono": "+49 89 358 991 814",
-    "web": "https://www.esszimmer-muenchen.de/",
-    "note": "In cima al BMW Welt, una delle architetture più moderne al mondo, due Stelle Michelin dello chef Bobby Bräuer 💎 👑",
-    "mappa": "Am Olympiapark 1, München, M"
   },
   {
     "nome": "Gästehaus Klaus Erfort",
@@ -6246,20 +6190,6 @@ var GUIDA=[
     "web": "https://www.resto-nuance.be/",
     "note": "Un tocco di Parigi in Belgio, gli chef Sofie e Thierry Theys lavorano ogni giorno insieme, in cucina e in sala, per offrire il meglio 💎 👑",
     "mappa": "Kiliaanstraat 6-8, Duffel, BEL"
-  },
-  {
-    "nome": "Ralf Berendsen",
-    "indirizzo": "Paalsteenlaan 90",
-    "citta": "Lanaken",
-    "provincia": "BEL",
-    "prov": "BEL",
-    "regione": "Belgio",
-    "luogo": "Lanaken (BEL)",
-    "tel": "+32 89 73 97 70",
-    "telefono": "+32 89 73 97 70",
-    "web": "https://www.ralfberendsen.be/",
-    "note": "Nella Butte aux Bois, lo chef Ralf Berendsen è celebre per il suo senso unico dei tempi di cottura perfetti, in una ricerca senza fine della perfezione 💎 👑",
-    "mappa": "Paalsteenlaan 90, Lanaken, BEL"
   },
   {
     "nome": "Slagmolen",
@@ -7632,8 +7562,7 @@ var GUIDA_REGPROV={
     "NF",
     "SB",
     "VS",
-    "WIL",
-    "WOB"
+    "WIL"
   ],
   "Belgio": [
     "BEL"
