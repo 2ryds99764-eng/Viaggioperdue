@@ -189,8 +189,8 @@ T42.escape = Object.assign({}, T42.escape, {
           "L'ultima mattina è per il Museo del Corallo, dentro Villa Costantino - una villa liberty del 1927 sul lungomare. Il corallium rubrum, pescato lungo la Riviera del Corallo, ha reso Alghero un centro internazionale di lavorazione: la Scuola del Corallo, fondata negli anni Cinquanta, è oggi una delle sole due in Italia, insieme a Torre del Greco.",
           "Si riparte dopo un'ultima passeggiata tra le botteghe di corallo del centro storico, poi la strada verso l'aeroporto, lo stesso scalo di Fertilia dove atterrò Saint-Exupéry nel maggio del 1944."
         ],
-        note: ["Pranzo - Al Tuguri, prima di ripartire."],
-        ristoranti: ["Al Tuguri"]
+        note: [],
+        ristoranti: []
       }
     ],
 

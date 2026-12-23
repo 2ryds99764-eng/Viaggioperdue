@@ -133,7 +133,7 @@ async function accettaCookie(pagina) {
     const valoreDopoEsc = await pagina.locator("#cerca-nome").inputValue();
     const conteggioDopoEsc = (await pagina.locator("#guida-conteggio").textContent()).trim();
     verifica("2) Esc svuota il campo", valoreDopoEsc === "", "trovato: " + JSON.stringify(valoreDopoEsc));
-    verifica("2) dopo Esc il conteggio torna a tutti i risultati", conteggioDopoEsc === "519 ristoranti", "trovato: " + conteggioDopoEsc);
+    verifica("2) dopo Esc il conteggio torna a tutti i risultati", conteggioDopoEsc === "518 ristoranti", "trovato: " + conteggioDopoEsc);
 
     // focus-visible: outline presente e a contrasto sufficiente
     await pagina.locator("#cerca-nome").focus();

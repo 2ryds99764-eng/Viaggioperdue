@@ -5490,20 +5490,6 @@ var GUIDA=[
     "mappa": "Via Stazione 17, Tel/Parcines, BZ"
   },
   {
-    "nome": "Al Tuguri",
-    "indirizzo": "Via Majorca 113",
-    "citta": "Alghero",
-    "provincia": "SS",
-    "prov": "SS",
-    "regione": "Sardegna",
-    "luogo": "Alghero (SS)",
-    "tel": "+39 375 873 2810",
-    "telefono": "+39 375 873 2810",
-    "web": "https://altuguri.com",
-    "note": "Cucina catalano-mediterranea nel centro storico, orto biodinamico proprio ♥️",
-    "mappa": "Via Majorca 113, Alghero, SS"
-  },
-  {
     "nome": "Rafel",
     "indirizzo": "Via Lido 20",
     "citta": "Alghero",
