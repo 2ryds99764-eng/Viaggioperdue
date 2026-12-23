@@ -22,7 +22,7 @@ const fabbrica = new Function("window", codiceCLD + "\nreturn { cld, cldLarghezz
 const { cld, cldLarghezza, cldSrcset } = fabbrica({ devicePixelRatio: 2 });
 
 // ---------------------------------------------------------------------------
-// Asserzioni a-g
+// Asserzioni a-h
 // ---------------------------------------------------------------------------
 
 let ok = 0, falliti = 0;
@@ -117,8 +117,25 @@ verifica("g) cldLarghezza(390) con dpr 2", cldLarghezza(390), 800);
 verifica("g) cldLarghezza(1300)", cldLarghezza(1300), 2400);
 verifica("g) cldLarghezza(1300, 1600)", cldLarghezza(1300, 1600), 1600);
 
+// h) gallerie delle storie: ritaglio 3:4 al centro lato server (blocco GALLERIA di
+//    motore.js), senza ingrandire gli originali piccoli, trasformazioni proprie prima
+const iniG = motoreSrc.indexOf("/* GALLERIA-INIZIO"), fineG = motoreSrc.indexOf("/* GALLERIA-FINE */");
+verifica("h) blocco GALLERIA-INIZIO/GALLERIA-FINE presente in motore.js", iniG !== -1 && fineG > iniG, true);
+const corpoStoria = (motoreSrc.match(/storia-griglia[\s\S]{0,400}/) || [""])[0];
+verifica("h) la galleria delle storie usa cldGalleria(src)", /cldGalleria\(src\)/.test(corpoStoria), true);
+if (iniG !== -1 && fineG > iniG) {
+  const { cldGalleria } = new Function("window", codiceCLD + "\n" + motoreSrc.slice(iniG, fineG) + "\nreturn { cldGalleria };")({ devicePixelRatio: 2 });
+  verifica("h) galleria IMG_4382_dfqlyr ritagliata 3:4",
+    cldGalleria(BASE + "IMG_4382_dfqlyr"), BASE + "c_lfill,g_center,ar_0.75,w_480,q_auto,f_auto/IMG_4382_dfqlyr");
+  verifica("h) galleria con rotazione propria: la rotazione resta prima del ritaglio",
+    cldGalleria(BASE + "a_-90,f_jpg/IMG_1788_mftxg6"), BASE + "a_-90/c_lfill,g_center,ar_0.75,w_480,q_auto,f_auto/IMG_1788_mftxg6");
+  verifica("h) galleria con larghezza già piccola (w_400,q_auto,f_auto) resta identica",
+    cldGalleria(BASE + "w_400,q_auto,f_auto/IMG_X"), BASE + "w_400,q_auto,f_auto/IMG_X");
+  verifica("h) galleria non Cloudinary resta identica", cldGalleria("https://example.com/a.jpg"), "https://example.com/a.jpg");
+}
+
 console.log("");
-console.log(`Asserzioni a-g: ${ok} superate, ${falliti} fallite.`);
+console.log(`Asserzioni a-h: ${ok} superate, ${falliti} fallite.`);
 
 // ---------------------------------------------------------------------------
 // Verifica su tutti gli indirizzi Cloudinary distinti nei dati

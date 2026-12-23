@@ -55,6 +55,19 @@ function cldRitaglioSrcset(url, larghezze) {
 }
 /* RITAGLIO-FINE */
 
+/* GALLERIA-INIZIO: foto delle gallerie delle storie ritagliate lato server nella
+   proporzione del riquadro (figure 3:4 con object-fit: cover e object-position al
+   centro): stessa inquadratura di oggi, ma il file ha l'altezza piena invece di
+   480 px di larghezza e basta. c_lfill non ingrandisce gli originali più piccoli
+   del ritaglio (resta lo stesso centro, il resto lo taglia object-fit). Le
+   trasformazioni proprie dell'indirizzo (rotazione e simili) restano prima. */
+function cldGalleria(url) {
+  const u = cld(url, 480), da = "c_limit,w_480,q_auto,f_auto/";
+  if (typeof u !== "string" || u.indexOf(da) === -1) return u;
+  return u.replace(da, "c_lfill,g_center,ar_0.75,w_480,q_auto,f_auto/");
+}
+/* GALLERIA-FINE */
+
 /* piccola utilità: mette in sicurezza i testi */
 function esc(t) {
   return String(t == null ? "" : t)
@@ -887,7 +900,7 @@ function costruisciStoria() {
     gal.innerHTML =
       '<h2 class="storia-h2">Le immagini</h2><div class="storia-griglia">' +
       scheda.galleria.map(function (src, i) {
-        return '<figure><img src="' + esc(cld(src, 480)) + '" loading="lazy" decoding="async" alt="' + esc(altNumerato(i, scheda.galleria.length)) + '"></figure>';
+        return '<figure><img src="' + esc(cldGalleria(src)) + '" loading="lazy" decoding="async" alt="' + esc(altNumerato(i, scheda.galleria.length)) + '"></figure>';
       }).join("") + '</div>';
   }
 
