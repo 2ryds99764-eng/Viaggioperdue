@@ -4286,7 +4286,7 @@ var GUIDA=[
     "mappa": "Via Lorenzini 14, Milano, MI"
   },
   {
-    "nome": "Tosca & Nino",
+    "nome": "ToscaNino",
     "indirizzo": "Via Melzo 15",
     "citta": "Milano",
     "provincia": "MI",
@@ -4295,7 +4295,7 @@ var GUIDA=[
     "luogo": "Milano (MI)",
     "tel": "+39 02 74281 354",
     "telefono": "+39 02 74281 354",
-    "web": "",
+    "web": "https://www.toscanino.com/ristorante-milano/",
     "note": "",
     "mappa": "Via Melzo 15, Milano, MI"
   },
@@ -4461,9 +4461,9 @@ var GUIDA=[
     "prov": "MI",
     "regione": "Lombardia",
     "luogo": "Milano (MI)",
-    "tel": "+39 02 72093 709",
-    "telefono": "+39 02 72093 709",
-    "web": "",
+    "tel": "+39 02 3826 0809",
+    "telefono": "+39 02 3826 0809",
+    "web": "https://trattoriadapanciroli.it/",
     "note": "",
     "mappa": "Via Gaudenzio Ferrari 1, Milano, MI"
   },
@@ -4589,7 +4589,7 @@ var GUIDA=[
     "luogo": "Milano (MI)",
     "tel": "+39 02 91180496",
     "telefono": "+39 02 91180496",
-    "web": "",
+    "web": "https://www.trattoriamirta.it/",
     "note": "",
     "mappa": "Piazza San Materno 12, Milano, MI"
   },
@@ -4912,7 +4912,7 @@ var GUIDA=[
     "luogo": "San-Martino-di-Lota (F)",
     "tel": "+33 4 95 31 40 98",
     "telefono": "+33 4 95 31 40 98",
-    "web": "",
+    "web": "https://www.hotel-lacorniche.com/",
     "note": "Cucina mediterranea, chef Quentin Sanchez, sopra Bastia",
     "mappa": "San-Martino-di-Lota, F"
   },
@@ -4946,7 +4946,7 @@ var GUIDA=[
   },
   {
     "nome": "La Loggia",
-    "indirizzo": "Cittadella",
+    "indirizzo": "2 Rue de la Loggia",
     "citta": "Bonifacio",
     "provincia": "F",
     "prov": "F",
@@ -4956,7 +4956,7 @@ var GUIDA=[
     "telefono": "+33 4 95 22 47 39",
     "web": "",
     "note": "Tipica trattoria bonifaciana, accanto a Sainte-Marie-Majeure",
-    "mappa": "Cittadella, Bonifacio, F"
+    "mappa": "2 Rue de la Loggia, Bonifacio, F"
   },
   {
     "nome": "Playa Baggia",
@@ -4968,7 +4968,7 @@ var GUIDA=[
     "luogo": "Porto-Vecchio (F)",
     "tel": "+33 6 23 43 27 63",
     "telefono": "+33 6 23 43 27 63",
-    "web": "",
+    "web": "https://playabaggia.com/",
     "note": "Ristorante sulla spiaggia di Palombaggia",
     "mappa": "Plage de Palombaggia, Tamaricciu, Porto-Vecchio, F"
   },
