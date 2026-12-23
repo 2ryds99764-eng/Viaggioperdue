@@ -281,20 +281,6 @@ var GUIDA=[
     "mappa": "Grotticelle 1, Caggiano, SA"
   },
   {
-    "nome": "Angelo",
-    "indirizzo": "Via Moroni 88",
-    "citta": "Bergamo",
-    "provincia": "BG",
-    "prov": "BG",
-    "regione": "Lombardia",
-    "luogo": "Bergamo (BG)",
-    "tel": "+39 035 0787497",
-    "telefono": "+39 035 0787497",
-    "web": "",
-    "note": "Vini naturali · Chiuso il lunedì e domenica sera",
-    "mappa": "Via Moroni 88, Bergamo, BG"
-  },
-  {
     "nome": "Anima & Cuore",
     "indirizzo": "Corso Garibaldi 7",
     "citta": "Galatina",
@@ -504,20 +490,6 @@ var GUIDA=[
     "web": "https://www.hotelaquilaedelweiss.com",
     "note": "",
     "mappa": "Viale Stazione 13/15, Camigliatello Silano, CS"
-  },
-  {
-    "nome": "Arcangelo",
-    "indirizzo": "Borgo San Rocco",
-    "citta": "Sant'Angelo dei Lombardi",
-    "provincia": "AV",
-    "prov": "AV",
-    "regione": "Campania",
-    "luogo": "Sant'Angelo dei Lombardi (AV)",
-    "tel": "+39 0827 23888",
-    "telefono": "+39 0827 23888",
-    "web": "",
-    "note": "",
-    "mappa": "Borgo San Rocco, Sant'Angelo dei Lombardi, AV"
   },
   {
     "nome": "Archivolto Osteria Nostrale",
@@ -1836,7 +1808,7 @@ var GUIDA=[
     "mappa": "Via Teresio Olivelli 1, Bellagio, CO"
   },
   {
-    "nome": "Grotta",
+    "nome": "La Grotta",
     "indirizzo": "Via Nonantolana 406",
     "citta": "Modena",
     "provincia": "MO",
@@ -2158,32 +2130,18 @@ var GUIDA=[
     "mappa": "Traversa via 18 Settembre 11, Vastogirardi, IS"
   },
   {
-    "nome": "Ittiturismo",
+    "nome": "Ittiturismo Fraquelli's Fishery",
     "indirizzo": "Via Statale 774",
-    "citta": "Ossuccio",
+    "citta": "Tremezzina",
     "provincia": "CO",
     "prov": "CO",
     "regione": "Lombardia",
-    "luogo": "Ossuccio (CO)",
-    "tel": "+39 338 5690049",
-    "telefono": "+39 338 5690049",
+    "luogo": "Ossuccio, Tremezzina (CO)",
+    "tel": "+39 351 380 6910",
+    "telefono": "+39 351 380 6910",
     "web": "",
     "note": "",
-    "mappa": "Via Statale 774, Ossuccio, CO"
-  },
-  {
-    "nome": "Japan Bistro",
-    "indirizzo": "Via Marco Polo 5",
-    "citta": "Milano",
-    "provincia": "MI",
-    "prov": "MI",
-    "regione": "Lombardia",
-    "luogo": "Milano (MI)",
-    "tel": "+39 02 3664 2181",
-    "telefono": "+39 02 3664 2181",
-    "web": "",
-    "note": "Sushi",
-    "mappa": "Via Marco Polo 5, Milano, MI"
+    "mappa": "Via Statale 774, Ossuccio, Tremezzina, CO"
   },
   {
     "nome": "Japo Restaurant",
