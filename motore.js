@@ -42,12 +42,17 @@ function cldSrcset(url, larghezze) {
    browser non cambiano: nessun cambio di sorgente (e secondo download) quando
    la barra si ritira. Il riquadro (100vw - 56px per max(46vh, 280px)) resta entro
    1,2 sui telefoni (fino a 1,21 a 412×640, 1,34 solo sotto 609 px d'altezza a
-   430 px di larghezza): lì object-fit: cover mostra la stessa porzione di oggi. */
+   430 px di larghezza): lì object-fit: cover mostra la stessa porzione di oggi.
+   Eccezione per i panorami oltre 2:1 (dopo rotazione e altre trasformazioni
+   proprie, che restano prima): ridurre e poi ritagliare lascerebbe meno di metà
+   dell'altezza (paponi, 3928x1684 ruotata: 617x514 a 1200), quindi lì si ritaglia
+   prima, stessa parte centrale, e si riduce dopo. Sotto 2:1 il primo passaggio
+   non scatta e il file resta identico. */
 const RITAGLIO_MEDIA = "(max-width: 430px) and (orientation: portrait)";
 function cldRitaglio(url, w) {
   const u = cld(url, w), da = "c_limit,w_" + w + ",q_auto,f_auto/";
   if (typeof u !== "string" || u.indexOf(da) === -1) return null;
-  return u.replace(da, "c_limit,w_" + w + "/if_ar_gt_1.2/c_fill,g_center,ar_1.2/if_end/q_auto,f_auto/");
+  return u.replace(da, "if_ar_gt_2/c_fill,g_center,ar_1.2/if_end/c_limit,w_" + w + "/if_ar_gt_1.2/c_fill,g_center,ar_1.2/if_end/q_auto,f_auto/");
 }
 function cldRitaglioSrcset(url, larghezze) {
   const parti = larghezze.map(function (w) { const r = cldRitaglio(url, w); return r ? r + " " + w + "w" : null; });

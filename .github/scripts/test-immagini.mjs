@@ -22,7 +22,7 @@ const fabbrica = new Function("window", codiceCLD + "\nreturn { cld, cldLarghezz
 const { cld, cldLarghezza, cldSrcset } = fabbrica({ devicePixelRatio: 2 });
 
 // ---------------------------------------------------------------------------
-// Asserzioni a-h
+// Asserzioni a-i
 // ---------------------------------------------------------------------------
 
 let ok = 0, falliti = 0;
@@ -134,8 +134,23 @@ if (iniG !== -1 && fineG > iniG) {
   verifica("h) galleria non Cloudinary resta identica", cldGalleria("https://example.com/a.jpg"), "https://example.com/a.jpg");
 }
 
+// i) copertina delle storie ritagliata per i telefoni (blocco RITAGLIO): rotazione propria
+//    prima; per i panorami oltre 2:1 ritaglio centrale 1,2 prima della riduzione (paponi),
+//    per gli altri riduzione e poi ritaglio come prima (file identico)
+const iniR = motoreSrc.indexOf("/* RITAGLIO-INIZIO"), fineR = motoreSrc.indexOf("/* RITAGLIO-FINE */");
+verifica("i) blocco RITAGLIO-INIZIO/RITAGLIO-FINE presente in motore.js", iniR !== -1 && fineR > iniR, true);
+if (iniR !== -1 && fineR > iniR) {
+  const { cldRitaglio } = new Function("window", codiceCLD + "\n" + motoreSrc.slice(iniR, fineR) + "\nreturn { cldRitaglio };")({ devicePixelRatio: 2 });
+  const passi = (w) => "if_ar_gt_2/c_fill,g_center,ar_1.2/if_end/c_limit,w_" + w + "/if_ar_gt_1.2/c_fill,g_center,ar_1.2/if_end/q_auto,f_auto/";
+  verifica("i) paponi (a_-90): rotazione, poi ritaglio dei panorami oltre 2:1, poi riduzione",
+    cldRitaglio(BASE + "a_-90,f_jpg/IMG_5771_bsqkns", 1200), BASE + "a_-90/" + passi(1200) + "IMG_5771_bsqkns");
+  verifica("i) copertina senza trasformazioni proprie",
+    cldRitaglio(BASE + "IMG_4381_u74xvg", 800), BASE + passi(800) + "IMG_4381_u74xvg");
+  verifica("i) indirizzo non Cloudinary: nessun ritaglio", cldRitaglio("https://example.com/a.jpg", 800), null);
+}
+
 console.log("");
-console.log(`Asserzioni a-h: ${ok} superate, ${falliti} fallite.`);
+console.log(`Asserzioni a-i: ${ok} superate, ${falliti} fallite.`);
 
 // ---------------------------------------------------------------------------
 // Verifica su tutti gli indirizzi Cloudinary distinti nei dati
