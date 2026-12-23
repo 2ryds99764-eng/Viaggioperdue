@@ -276,7 +276,7 @@ var GUIDA=[
     "luogo": "Caggiano (SA)",
     "tel": "+39 0975 1966171",
     "telefono": "+39 0975 1966171",
-    "web": "https://www.legrotticelle.it",
+    "web": "https://www.rumoloexperience.com/",
     "note": "",
     "mappa": "Grotticelle 1, Caggiano, SA"
   },
@@ -360,7 +360,7 @@ var GUIDA=[
     "luogo": "Mantova (MN)",
     "tel": "+390376328431",
     "telefono": "+390376328431",
-    "web": "https://www.ranari.it",
+    "web": "http://www.ranari.it",
     "note": "Chiuso il lunedì",
     "mappa": "Via Trieste 11, Mantova, MN"
   },
@@ -1607,7 +1607,7 @@ var GUIDA=[
     "luogo": "San Vincenzo (LI)",
     "tel": "+39 335 8001695",
     "telefono": "+39 335 8001695",
-    "web": "http://www.ristoranteilbucaniere.com",
+    "web": "",
     "note": "🌅",
     "mappa": "Viale Guglielmo Marconi 22, San Vincenzo, LI"
   },
@@ -2405,7 +2405,7 @@ var GUIDA=[
     "luogo": "Pellio Intelvi (CO)",
     "tel": "+39 031 8427016",
     "telefono": "+39 031 8427016",
-    "web": "http://www.lalocandadelnotaio.com",
+    "web": "",
     "note": "",
     "mappa": "Piano delle Noci 22, Pellio Intelvi, CO"
   },
@@ -3049,7 +3049,7 @@ var GUIDA=[
     "luogo": "Piacenza (PC)",
     "tel": "+39 331 8439035",
     "telefono": "+39 331 8439035",
-    "web": "https://www.ladispensadeibalocchi.it",
+    "web": "",
     "note": "Chiuso il lunedì",
     "mappa": "Largo Pietro Gioia 3, Piacenza, PC"
   },
@@ -3945,7 +3945,7 @@ var GUIDA=[
     "luogo": "Rapallo (GE)",
     "tel": "+39 0185 694058",
     "telefono": "+39 0185 694058",
-    "web": "http://www.ristorantebark2.it",
+    "web": "",
     "note": "",
     "mappa": "Vico Saline 5, Rapallo, GE"
   },
@@ -4225,7 +4225,7 @@ var GUIDA=[
     "luogo": "Sorio di Gambellara (VI)",
     "tel": "+39 0444 444085",
     "telefono": "+39 0444 444085",
-    "web": "https://www.anticaosteriaalcastello.com",
+    "web": "",
     "note": "1 Km dall'uscita di Montebello Vicentino, direzione Gambellara Locali",
     "mappa": "Via Castello 23, Sorio di Gambellara, VI"
   },
@@ -4267,7 +4267,7 @@ var GUIDA=[
     "luogo": "Barcellona (ES)",
     "tel": "+34 934 880 977",
     "telefono": "+34 934 880 977",
-    "web": "https://www.carlesabellan.com",
+    "web": "https://tapas24.es/",
     "note": "Chef: Carles Abellán · Orari: 9-24, chiuso domenica",
     "mappa": "Carrer de la Diputació 269, Barcellona, ES"
   },
@@ -4729,7 +4729,7 @@ var GUIDA=[
     "luogo": "Muggia (TS)",
     "tel": "+39 040 271219",
     "telefono": "+39 040 271219",
-    "web": "http://www.trattoriarisorta.it",
+    "web": "",
     "note": "",
     "mappa": "Riva de Amicis 1, Muggia, TS"
   },
@@ -4968,7 +4968,7 @@ var GUIDA=[
     "luogo": "Olmo Gentile (AT)",
     "tel": "+39 0144 953613",
     "telefono": "+39 0144 953613",
-    "web": "https://www.ristorantedellaposta.it",
+    "web": "http://www.ristorantedellaposta.it",
     "note": "E-mail: info@ristorantedellaposta.it",
     "mappa": "Via Roma 4, Olmo Gentile, AT"
   },
@@ -5625,7 +5625,7 @@ var GUIDA=[
     "luogo": "Labro (RI)",
     "tel": "+39 0746 636086",
     "telefono": "+39 0746 636086",
-    "web": "https://www.boccondivino.biz",
+    "web": "",
     "note": "Enoteca-osteria intima nel borgo di pietra, meno di venti coperti, cantina di circa 500 etichette ♥️ 🌳",
     "mappa": "Via Giuseppe Garibaldi 9, Labro, RI"
   },
@@ -6313,7 +6313,7 @@ var GUIDA=[
     "luogo": "Cervere (CN)",
     "tel": "+39 0172 474132",
     "telefono": "+39 0172 474132",
-    "web": "https://www.anticacoronareale.it/",
+    "web": "https://anticacoronareale.com/",
     "note": "Nato nel 1815 come stazione di posta, gestito dalla famiglia Vivalda dal 1855, oggi alla quinta generazione con lo chef Gian Piero Vivalda 💎 👑",
     "mappa": "Via Fossano 13, Cervere, CN"
   },
@@ -6789,7 +6789,7 @@ var GUIDA=[
     "luogo": "Hong Kong (HK)",
     "tel": "+852 2132 0066",
     "telefono": "+852 2132 0066",
-    "web": "https://www.mandarinoriental.com/en/hong-kong/landmark/dine/amber",
+    "web": "https://www.mandarinoriental.com/en/hong-kong/the-landmark/dine/amber",
     "note": "Tre Stelle Michelin e Stella Verde, chef Richard Ekkebus, cucina dairy-free con sourcing giapponese e programma di sostenibilità, cantina di 11.000 bottiglie 💎 👑",
     "mappa": "15 Queen's Road Central, Hong Kong, HK"
   },
@@ -6943,7 +6943,7 @@ var GUIDA=[
     "luogo": "Basilea (BS)",
     "tel": "+41 61 361 82 22",
     "telefono": "+41 61 361 82 22",
-    "web": "https://stuckibasel.ch/",
+    "web": "https://tanjagrandits.ch/",
     "note": "Chef Tanja Grandits, alla guida dello Stucki dal 2008 dopo la morte del leggendario predecessore Hans Stucki, cucina costruita attorno a un colore dominante per ogni piatto 💎 👑",
     "mappa": "Bruderholzallee 42, Basilea, BS"
   },
@@ -6971,7 +6971,7 @@ var GUIDA=[
     "luogo": "Tokyo (JP)",
     "tel": "+81 3 5222 5810",
     "telefono": "+81 3 5222 5810",
-    "web": "https://www.sezanne.jp/",
+    "web": "https://www.fourseasons.com/tokyo/dining/restaurants/sezanne/",
     "note": "Chef Daniel Calvert, cucina francese classica moderna nel Four Seasons, cucina a vista disegnata da André Fu, ingredienti selezionati da tutto il Giappone 💎 👑",
     "mappa": "1-11-1 Marunouchi, Chiyoda-ku, Tokyo, JP"
   },
@@ -7013,7 +7013,7 @@ var GUIDA=[
     "luogo": "Osaka (JP)",
     "tel": "+81 6 4707 0070",
     "telefono": "+81 6 4707 0070",
-    "web": "https://www.labecasse.co.jp/",
+    "web": "",
     "note": "Chef Yoshinori Shibuya, formatosi con il maestro francese Alain Chapel, cucina franco-giapponese, piatto iconico l'insalata di aragosta al coriandolo 💎 👑",
     "mappa": "3-3-9 Hiranomachi, Chuo Ward, Osaka, JP"
   },

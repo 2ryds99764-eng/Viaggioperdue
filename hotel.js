@@ -379,8 +379,8 @@ var HOTEL=[
     "tel": "+39 0433 778692",
     "telefono": "+39 0433 778692",
     "cellulare": "",
-    "email": "prenotazioni@osteriaalvise.it",
-    "web": "https://www.osteriaalvise.it",
+    "email": "prenotazioni@osteriadaalvise.it",
+    "web": "https://www.osteriadaalvise.it/",
     "note": "♥️",
     "mappa": "Via 1° Maggio 5, Sutrio, UD"
   },
@@ -588,7 +588,7 @@ var HOTEL=[
     "telefono": "+39 327 163 1980",
     "cellulare": "+39 340 317 3939",
     "email": "trento.loftrooms@gmail.com",
-    "web": "https://trentoloftroom.it",
+    "web": "",
     "note": "",
     "mappa": "Vicolo del Vò 27 Interno 24-23, Trento, TN"
   },
@@ -884,7 +884,7 @@ var HOTEL=[
     "telefono": "+39 071 6610052",
     "cellulare": "",
     "email": "",
-    "web": "https://www.bblaparisienne.it/",
+    "web": "",
     "note": "",
     "mappa": "Via Enrico Mattei, 28, Senigallia, AN"
   },
@@ -1332,7 +1332,7 @@ var HOTEL=[
     "telefono": "+39 335 676 1257",
     "cellulare": "+39 335 6761257",
     "email": "",
-    "web": "https://www.pipposlittleresort.com",
+    "web": "",
     "note": "🌳♥️",
     "mappa": "Via Becarino 37, Poppi, AR"
   },
@@ -2212,7 +2212,7 @@ var HOTEL=[
     "telefono": "+39 0923 941344",
     "cellulare": "",
     "email": "",
-    "web": "https://www.palazzogatto.it",
+    "web": "https://www.bestwestern.com/it_IT/book/hotels-in-trapani/palazzo-gatto-art-hotel-spa-bw-premier-collection/propertyCode.98417.html",
     "note": "Palazzo del Settecento, design di Simone Micheli, ceramiche di Santo Stefano di Camastra ♥️",
     "mappa": "Via della Cuba 9-11, Trapani, TP"
   },
@@ -3384,7 +3384,7 @@ var HOTEL=[
     "telefono": "+41 33 826 70 07",
     "cellulare": "",
     "email": "",
-    "web": "https://www.grandhotelbeaurivage.ch/",
+    "web": "https://www.grandbeaurivage.ch/",
     "note": "Costruito nel 1874 dall'architetto Édouard Davinet, ricostruito dopo un incendio nel 1895, servì come quartier generale dell'esercito svizzero durante la guerra 👑",
     "mappa": "Höheweg 211, Interlaken, BE"
   },
@@ -4252,7 +4252,7 @@ var HOTEL=[
     "telefono": "+32 50 60 11 34",
     "cellulare": "",
     "email": "",
-    "web": "https://thememlinc.be/",
+    "web": "",
     "note": "Costruito nel 1923, rinnovato nel 2019, a pochi passi dalla spiaggia di Zoute sul Mare del Nord 🏖️",
     "mappa": "Elizabetlaan 2, Knokke-Heist, BEL"
   },
