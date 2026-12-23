@@ -230,7 +230,7 @@ async function accettaCookie(pagina) {
     await contesto.close();
   }
 
-  // --- 8) link storico guida.html?regione=Toscana: stesso conteggio di prima della modifica (38, misurato sul pubblicato) ---
+  // --- 8) link storico guida.html?regione=Toscana: conteggio dei ristoranti toscani (38 quando il test è nato; 37 da dicembre 2026, tolta L'Oste di Calenzano) ---
   {
     const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
     await pagina.goto(BASE + "/guida.html?regione=Toscana", { waitUntil: "domcontentloaded" });
@@ -240,8 +240,8 @@ async function accettaCookie(pagina) {
     const numero = await pagina.locator("#guida-lista .rist").count();
     const conteggio = (await pagina.locator("#guida-conteggio").textContent()).trim();
     verifica('8) link storico: select regione="Toscana"', selRegione === "Toscana", "trovato: " + selRegione);
-    verifica("8) link storico: 38 risultati (come sul pubblicato prima della modifica)", numero === 38, "trovati: " + numero);
-    verifica('8) link storico: conteggio "38 ristoranti trovati"', conteggio === "38 ristoranti trovati", "trovato: " + conteggio);
+    verifica("8) link storico: 37 risultati (i ristoranti toscani della guida)", numero === 37, "trovati: " + numero);
+    verifica('8) link storico: conteggio "37 ristoranti trovati"', conteggio === "37 ristoranti trovati", "trovato: " + conteggio);
     verifica("8) link storico: nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
     await contesto.close();
   }

@@ -2704,20 +2704,6 @@ var GUIDA=[
     "mappa": "Viale Regina Margherita 18, Cagliari, CA"
   },
   {
-    "nome": "L’Oste",
-    "indirizzo": "Via Di Capalle 28b",
-    "citta": "Calenzano",
-    "provincia": "FI",
-    "prov": "FI",
-    "regione": "Toscana",
-    "luogo": "Calenzano (FI)",
-    "tel": "+39 055 882352",
-    "telefono": "+39 055 882352",
-    "web": "",
-    "note": "",
-    "mappa": "Via Di Capalle 28b, Calenzano, FI"
-  },
-  {
     "nome": "L’Osteria dell’Orologio",
     "indirizzo": "Via Torre Clementina 114",
     "citta": "Fiumicino",
@@ -3217,7 +3203,7 @@ var GUIDA=[
     "luogo": "Folzano (BS)",
     "tel": "+39 320 0163147",
     "telefono": "+39 320 0163147",
-    "web": "",
+    "web": "https://www.osteriacominelli.it/",
     "note": "",
     "mappa": "Via della Palla 4, Folzano, BS"
   },
@@ -3503,7 +3489,7 @@ var GUIDA=[
   },
   {
     "nome": "Pap'Acorda",
-    "indirizzo": "Rua da Atalaia 57 · Bairro Alto",
+    "indirizzo": "Avenida 24 de Julho 49, 1.º",
     "citta": "Lisbon",
     "provincia": "P",
     "prov": "P",
@@ -3511,9 +3497,9 @@ var GUIDA=[
     "luogo": "Lisbon (P)",
     "tel": "+351 213 464 811",
     "telefono": "+351 213 464 811",
-    "web": "",
+    "web": "https://papacorda.com/",
     "note": "",
-    "mappa": "Rua da Atalaia 57 · Bairro Alto, Lisbon, P"
+    "mappa": "Avenida 24 de Julho 49, Lisbon, P"
   },
   {
     "nome": "Papillon",
@@ -3889,7 +3875,7 @@ var GUIDA=[
     "luogo": "Viareggio (LU)",
     "tel": "+39 0584 31382",
     "telefono": "+39 0584 31382",
-    "web": "",
+    "web": "https://www.romanoristorante.it/",
     "note": "",
     "mappa": "Via Mazzini 120, Viareggio, LU"
   },
@@ -3978,20 +3964,6 @@ var GUIDA=[
     "mappa": "Via Pier Capponi 72/A, Firenze, FI"
   },
   {
-    "nome": "Saraghino",
-    "indirizzo": "Via Litoranea 209",
-    "citta": "Marcelli",
-    "provincia": "AN",
-    "prov": "AN",
-    "regione": "Marche",
-    "luogo": "Marcelli (AN)",
-    "tel": "+39 071 7391596",
-    "telefono": "+39 071 7391596",
-    "web": "",
-    "note": "",
-    "mappa": "Via Litoranea 209, Marcelli, AN"
-  },
-  {
     "nome": "Sci d’oro",
     "indirizzo": "Via San Fedele 29",
     "citta": "Colico",
@@ -4046,20 +4018,6 @@ var GUIDA=[
     "web": "https://www.simoneollari.it",
     "note": "Savarin di riso con la ricetta di Mirella Cantarelli",
     "mappa": "Strada per Parma Crocizia 3, Pilastro, PR"
-  },
-  {
-    "nome": "Sol Levante",
-    "indirizzo": "Via Lambro 11",
-    "citta": "Milano",
-    "provincia": "MI",
-    "prov": "MI",
-    "regione": "Lombardia",
-    "luogo": "Milano (MI)",
-    "tel": "+39 02 45476502",
-    "telefono": "+39 02 45476502",
-    "web": "",
-    "note": "Sushi",
-    "mappa": "Via Lambro 11, Milano, MI"
   },
   {
     "nome": "Sora Maria e Arcangelo",
