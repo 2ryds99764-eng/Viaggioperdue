@@ -842,20 +842,6 @@ var GUIDA=[
     "mappa": "Via Roma 296, Recco, GE"
   },
   {
-    "nome": "Filippo Oste",
-    "indirizzo": "Via Umberto I 9",
-    "citta": "Albareto Torre",
-    "provincia": "CN",
-    "prov": "CN",
-    "regione": "Piemonte",
-    "luogo": "Albareto Torre (CN)",
-    "tel": "+39 0173 520141",
-    "telefono": "+39 0173 520141",
-    "web": "https://www.filippogiaccone.com/",
-    "note": "",
-    "mappa": "Via Umberto I 9, Albareto Torre, CN"
-  },
-  {
     "nome": "Cesarino",
     "indirizzo": "Via Labiena 1861",
     "citta": "Comabbio",
@@ -3371,7 +3357,7 @@ var GUIDA=[
     "luogo": "Magione (PG)",
     "tel": "+39 075 8476277",
     "telefono": "+39 075 8476277",
-    "web": "https://osteriarossodisera.net/",
+    "web": "",
     "note": "Chiuso martedì e mercoledì",
     "mappa": "Via Fratelli Papini 81, Magione, PG"
   },
@@ -4116,20 +4102,6 @@ var GUIDA=[
     "web": "",
     "note": "1 Km dall'uscita di Montebello Vicentino, direzione Gambellara Locali",
     "mappa": "Via Castello 23, Sorio di Gambellara, VI"
-  },
-  {
-    "nome": "Il Giardino delle Esperidi",
-    "indirizzo": "Via G. Mameli 1",
-    "citta": "Bardolino",
-    "provincia": "VR",
-    "prov": "VR",
-    "regione": "Veneto",
-    "luogo": "Bardolino (VR)",
-    "tel": "+39 045 6210477",
-    "telefono": "+39 045 6210477",
-    "web": "https://www.giardinodelleesperidi.it",
-    "note": "Chiuso il martedì",
-    "mappa": "Via G. Mameli 1, Bardolino, VR"
   },
   {
     "nome": "Tamarind",
