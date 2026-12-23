@@ -332,7 +332,7 @@ var GUIDA=[
     "luogo": "Bianzone (SO)",
     "tel": "+39 0342 720355",
     "telefono": "+39 0342 720355",
-    "web": "",
+    "web": "http://www.altavilla.info/",
     "note": "",
     "mappa": "Via Monti 46, Bianzone, SO"
   },
@@ -374,7 +374,7 @@ var GUIDA=[
     "luogo": "Lughetto (VE)",
     "tel": "+39 041 5185009",
     "telefono": "+39 041 5185009",
-    "web": "",
+    "web": "https://www.osteriacera.it/",
     "note": "",
     "mappa": "Via Marghera 24, Lughetto, VE"
   },
@@ -647,17 +647,17 @@ var GUIDA=[
   },
   {
     "nome": "Belrespiro",
-    "indirizzo": "Via Pablo Neruda 18",
+    "indirizzo": "Via Centrale 18, Sarturano",
     "citta": "Agazzano",
     "provincia": "PC",
     "prov": "PC",
     "regione": "Emilia-Romagna",
-    "luogo": "Agazzano (PC)",
+    "luogo": "Sarturano, Agazzano (PC)",
     "tel": "+39 328 3157448",
     "telefono": "+39 328 3157448",
     "web": "",
     "note": "Chiuso: lunedì, martedì",
-    "mappa": "Via Pablo Neruda 18, Agazzano, PC"
+    "mappa": "Via Centrale 18, Sarturano, Agazzano, PC"
   },
   {
     "nome": "Bis Osteria Contemporanea",
@@ -725,7 +725,7 @@ var GUIDA=[
     "luogo": "Varzi (PV)",
     "tel": "+39 0383 52224",
     "telefono": "+39 0383 52224",
-    "web": "",
+    "web": "https://ristorantebuscone.it/",
     "note": "",
     "mappa": "Località Bosmenso Superiore 41, Varzi, PV"
   },
@@ -767,7 +767,7 @@ var GUIDA=[
     "luogo": "Trapani (TP)",
     "tel": "+39 0923 28673",
     "telefono": "+39 0923 28673",
-    "web": "",
+    "web": "https://www.cantinasiciliana.it/",
     "note": "Chiuso il mercoledì, mai d'estate · Aperto a mezzogiorno e alla sera ·",
     "mappa": "Via Giudecca 36, Trapani, TP"
   },
@@ -879,7 +879,7 @@ var GUIDA=[
     "luogo": "Albareto Torre (CN)",
     "tel": "+39 0173 520141",
     "telefono": "+39 0173 520141",
-    "web": "",
+    "web": "https://www.filippogiaccone.com/",
     "note": "",
     "mappa": "Via Umberto I 9, Albareto Torre, CN"
   },
@@ -1173,7 +1173,7 @@ var GUIDA=[
     "luogo": "Sirolo (AN)",
     "tel": "+39 071 7360507",
     "telefono": "+39 071 7360507",
-    "web": "",
+    "web": "https://dasilviosirolo.it/",
     "note": "🌳 🌅",
     "mappa": "Spiaggia San Michele Sassi Neri, Sirolo, AN"
   },
@@ -2279,7 +2279,7 @@ var GUIDA=[
     "luogo": "Milano (MI)",
     "tel": "+39 02 76016221",
     "telefono": "+39 02 76016221",
-    "web": "",
+    "web": "https://www.angolodicasa.it/",
     "note": "",
     "mappa": "Viale Piave 17, Milano, MI"
   },
@@ -2396,20 +2396,6 @@ var GUIDA=[
     "mappa": "Regione Selvapiana 7, Fabbrica Curone, AL"
   },
   {
-    "nome": "La Locanda del Notaio",
-    "indirizzo": "Piano delle Noci 22",
-    "citta": "Pellio Intelvi",
-    "provincia": "CO",
-    "prov": "CO",
-    "regione": "Lombardia",
-    "luogo": "Pellio Intelvi (CO)",
-    "tel": "+39 031 8427016",
-    "telefono": "+39 031 8427016",
-    "web": "",
-    "note": "",
-    "mappa": "Piano delle Noci 22, Pellio Intelvi, CO"
-  },
-  {
     "nome": "La Pergola",
     "indirizzo": "Via Magna Graecia 50",
     "citta": "Capaccio",
@@ -2425,7 +2411,7 @@ var GUIDA=[
   },
   {
     "nome": "La Piazzetta",
-    "indirizzo": "Piazza Canonico Iannuzzi, 2",
+    "indirizzo": "Largo Maria Gaetana Agnesi",
     "citta": "Montevecchia",
     "provincia": "LC",
     "prov": "LC",
@@ -2435,7 +2421,7 @@ var GUIDA=[
     "telefono": "+39 039 9930106",
     "web": "",
     "note": "🥪 🌳 🌄 ♥️",
-    "mappa": "Piazza Canonico Iannuzzi, 2, Montevecchia, LC"
+    "mappa": "Largo Maria Gaetana Agnesi, Montevecchia, LC"
   },
   {
     "nome": "La Piazzetta di Valle dell'Angelo",
