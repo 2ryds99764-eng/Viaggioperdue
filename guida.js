@@ -7407,7 +7407,7 @@ var GUIDA=[
     "telefono": "+33 1 44 14 41 14",
     "web": "https://leprecatelan.paris/le-restaurant-du-precatelan",
     "note": "In un edificio in stile Napoleone III nel Bois de Boulogne, chef Frédéric Anton 💎",
-    "mappa": "Bois de Boulogne, Parigi, F"
+    "mappa": "Parigi, F"
   },
   {
     "nome": "Les Morainières",
@@ -7452,7 +7452,7 @@ var GUIDA=[
     "mappa": "42 avenue Gabriel, Parigi, F"
   },
   {
-    "nome": "La Marine",
+    "nome": "La Marine Alexandre Couillon",
     "indirizzo": "3 rue Marie Lemonnier",
     "citta": "Noirmoutier-en-l'Île",
     "provincia": "F",
@@ -7463,7 +7463,7 @@ var GUIDA=[
     "telefono": "+33 2 51 39 23 09",
     "web": "https://www.alexandrecouillon.com/fr/",
     "note": "Sul porto dell'Herbaudière, la casa di Céline e Alexandre Couillon 💎",
-    "mappa": "3 rue Marie Lemonnier, Noirmoutier-en-l'Île, F"
+    "mappa": "Noirmoutier-en-l'Île, F"
   },
   {
     "nome": "Guy Savoy",
