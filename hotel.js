@@ -970,35 +970,35 @@ var HOTEL=[
   },
   {
     "nome": "Le Bristol",
-    "indirizzo": "112 rue Di Faubourg Saint-Honoré",
-    "citta": "Paris",
+    "indirizzo": "112 rue du Faubourg Saint-Honoré",
+    "citta": "Parigi",
     "provincia": "F",
     "prov": "F",
     "regione": "Francia",
-    "luogo": "Paris (F)",
+    "luogo": "Parigi (F)",
     "tel": "+33 1 53 43 43 00",
     "telefono": "+33 1 53 43 43 00",
     "cellulare": "",
     "email": "reservations.lebristolparis@oetkerhotels.com",
     "web": "https://www.oetkerhotels.com/hotels/le-bristol-paris/",
     "note": "👑 ♥️",
-    "mappa": "112 rue Di Faubourg Saint-Honoré, Paris, F"
+    "mappa": "112 rue du Faubourg Saint-Honoré, Parigi, F"
   },
   {
     "nome": "Le Comptoir du Relais Saint Germain",
     "indirizzo": "9, Carrefour de l'Odéon",
-    "citta": "Paris",
+    "citta": "Parigi",
     "provincia": "F",
     "prov": "F",
     "regione": "Francia",
-    "luogo": "Paris (F)",
+    "luogo": "Parigi (F)",
     "tel": "+33 1 44 27 07 97",
     "telefono": "+33 1 44 27 07 97",
     "cellulare": "",
     "email": "hotel@le-relais-saint-germain.com",
     "web": "https://www.hotel-paris-relais-saint-germain.com/en/",
     "note": "",
-    "mappa": "9, Carrefour de l'Odéon, Paris, F"
+    "mappa": "9, Carrefour de l'Odéon, Parigi, F"
   },
   {
     "nome": "Les Trois Rois",
@@ -3617,18 +3617,18 @@ var HOTEL=[
   {
     "nome": "InterContinental Paris Le Grand",
     "indirizzo": "2 Rue Scribe",
-    "citta": "Paris",
+    "citta": "Parigi",
     "provincia": "F",
     "prov": "F",
     "regione": "Francia",
-    "luogo": "Paris (F)",
+    "luogo": "Parigi (F)",
     "tel": "+33 1 40 07 32 32",
     "telefono": "+33 1 40 07 32 32",
     "cellulare": "",
     "email": "",
     "web": "https://parislegrand.intercontinental.com/",
     "note": "Inaugurato nel 1862 sotto il regno di Napoleone III, di fronte all'Opéra Garnier, il suo Café de la Paix è monumento storico dal 1862, frequentato da Maria Callas e Nureyev 👑",
-    "mappa": "2 Rue Scribe, Paris, F"
+    "mappa": "2 Rue Scribe, Parigi, F"
   },
   {
     "nome": "Brenners Park-Hotel & Spa",
@@ -4547,18 +4547,18 @@ var HOTEL=[
   {
     "nome": "Cheval Blanc Paris",
     "indirizzo": "8 Quai du Louvre",
-    "citta": "Paris",
+    "citta": "Parigi",
     "provincia": "F",
     "prov": "F",
     "regione": "Francia",
-    "luogo": "Paris (F)",
+    "luogo": "Parigi (F)",
     "tel": "+33 1 40 28 00 00",
     "telefono": "+33 1 40 28 00 00",
     "cellulare": "",
     "email": "info.paris@chevalblanc.com",
     "web": "https://www.chevalblanc.com/en/maison/paris/",
     "note": "Aperto nel 2021 nell'ex Samaritaine, affacciato sulla Senna, 72 camere e suite con interni di Peter Marino, Plénitude di Arnaud Donckele con tre Stelle Michelin, Palace dal 2026",
-    "mappa": "8 Quai du Louvre, Paris, F"
+    "mappa": "8 Quai du Louvre, Parigi, F"
   },
   {
     "nome": "Le Coccole",
