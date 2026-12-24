@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import vm from "node:vm";
 import { execFileSync } from "node:child_process";
-import { costruisciBloccoHero, estraiBloccoAttuale } from "./genera-hero.mjs";
+import { costruisciBloccoHero, estraiBloccoAttuale, costruisciPreloadHero, estraiPreloadAttuale } from "./genera-hero.mjs";
 import {
   PAGINE as PAGINE_COPERTINA,
   estraiBloccoCld,
@@ -519,6 +519,10 @@ controllaFormaEmail(GUIDA, "GUIDA");
   const bloccoAttuale = estraiBloccoAttuale(contenutoIndex);
   if (bloccoAttuale !== bloccoAtteso) {
     errore("home", "intestazione di index.html non coerente con dati.js: lancia node .github/scripts/genera-hero.mjs");
+  }
+  /* preload della prima foto della copertina: stesso indirizzo dello sfondo (blocchi CLD e COPERTINAHOME di motore.js) */
+  if (estraiPreloadAttuale(contenutoIndex) !== costruisciPreloadHero(T42.sito)) {
+    errore("home", "preload della copertina di index.html non coerente con dati.js e motore.js: lancia node .github/scripts/genera-hero.mjs");
   }
 }
 

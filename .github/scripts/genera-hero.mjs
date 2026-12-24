@@ -9,6 +9,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { estraiBloccoCld } from "./genera-copertine.mjs";
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, "..", "..");
@@ -90,30 +91,109 @@ export function applicaBlocco(contenutoHtml, bloccoNuovo) {
   return contenutoHtml.replace(re, "$1\n  " + bloccoNuovo + "\n$3");
 }
 
+/* ---------------------------------------------------------------------------
+   Preload della prima foto della copertina, nell'head di index.html.
+   Computer, tablet e telefono in orizzontale: lo stesso <link> statico di
+   sempre (href e imagesrcset), con la media complementare a HOME_MEDIA.
+   Telefoni in verticale: un piccolo script crea il preload con cldHome(), la
+   stessa funzione che motore.js usa per lo sfondo (blocchi CLD e COPERTINAHOME
+   copiati da motore.js), così preload e sfondo chiedono lo stesso indirizzo.
+--------------------------------------------------------------------------- */
+const FILE_MOTORE = path.join(RADICE, "motore.js");
+export const MARCATORE_PRELOAD_INIZIO =
+  "<!-- HEROPRELOAD-INIZIO (generato da .github/scripts/genera-hero.mjs da dati.js e motore.js: non modificare a mano) -->";
+export const MARCATORE_PRELOAD_FINE = "<!-- HEROPRELOAD-FINE -->";
+
+export function estraiBloccoCopertinaHome(fileMotore = FILE_MOTORE) {
+  const testo = fs.readFileSync(fileMotore, "utf8");
+  const inizio = testo.indexOf("/* COPERTINAHOME-INIZIO");
+  const fine = testo.indexOf("/* COPERTINAHOME-FINE */");
+  if (inizio === -1 || fine === -1) throw new Error("Blocco COPERTINAHOME-INIZIO/COPERTINAHOME-FINE non trovato in motore.js");
+  const fineCommento = testo.indexOf("*/", inizio) + 2;
+  return testo.slice(testo.indexOf("\n", fineCommento) + 1, fine).trimEnd();
+}
+
+export function costruisciPreloadHero(s, fileMotore = FILE_MOTORE) {
+  const galleria = (s.heroGalleria && s.heroGalleria.length) ? s.heroGalleria : (s.hero ? [s.hero] : []);
+  if (!galleria.length) return MARCATORE_PRELOAD_INIZIO + "\n  " + MARCATORE_PRELOAD_FINE;
+  const u = galleria[0];
+  const bloccoCld = estraiBloccoCld(fileMotore);
+  const bloccoHome = estraiBloccoCopertinaHome(fileMotore);
+  const sb = { window: { devicePixelRatio: 2 } };
+  vm.createContext(sb);
+  const f = new vm.Script(bloccoCld + "\n" + bloccoHome + "\n;({ cld, cldSrcset, HOME_MEDIA });").runInContext(sb);
+  const href = f.cld(u, 800);
+  const srcset = f.cldSrcset(u, [480, 800, 1200, 1600, 2000, 2400]);
+  const rientra = (blocco) => blocco.split("\n").map(function (r) { return "    " + r; }).join("\n");
+  return (
+    MARCATORE_PRELOAD_INIZIO + "\n" +
+    '  <link rel="preload" as="image" fetchpriority="high" media="not all and ' + f.HOME_MEDIA + '" href="' + href +
+      '" imagesrcset="' + srcset + '" imagesizes="100vw">\n' +
+    "  <script>\n" +
+    "  (function () {\n" +
+    '    "use strict";\n' +
+    rientra(bloccoCld) + "\n" +
+    rientra(bloccoHome) + "\n" +
+    "    try {\n" +
+    "      if (window.matchMedia && window.matchMedia(HOME_MEDIA).matches) {\n" +
+    '        var l = document.createElement("link");\n' +
+    '        l.rel = "preload";\n' +
+    '        l.as = "image";\n' +
+    "        l.href = cldHome(" + JSON.stringify(u) + ");\n" +
+    '        l.setAttribute("fetchpriority", "high");\n' +
+    "        document.head.appendChild(l);\n" +
+    "      }\n" +
+    "    } catch (e) {}\n" +
+    "  })();\n" +
+    "  </script>\n" +
+    "  " + MARCATORE_PRELOAD_FINE
+  );
+}
+
+export function estraiPreloadAttuale(contenutoHtml) {
+  const i = contenutoHtml.indexOf(MARCATORE_PRELOAD_INIZIO);
+  const f = contenutoHtml.indexOf(MARCATORE_PRELOAD_FINE);
+  if (i === -1 || f === -1 || f < i) return null;
+  return contenutoHtml.slice(i, f + MARCATORE_PRELOAD_FINE.length);
+}
+
+/* sostituisce il blocco tra i marcatori; la prima volta prende il posto del
+   vecchio <link rel="preload" as="image"> scritto a mano nell'head */
+export function applicaPreload(contenutoHtml, bloccoNuovo) {
+  const esistente = estraiPreloadAttuale(contenutoHtml);
+  if (esistente !== null) return contenutoHtml.replace(esistente, bloccoNuovo);
+  const re = /<link rel="preload" as="image"[^>]*>/;
+  if (!re.test(contenutoHtml)) throw new Error("Non trovo il preload della copertina nell'head di index.html");
+  return contenutoHtml.replace(re, bloccoNuovo);
+}
+
 function main() {
   const CONTROLLA = process.argv.includes("--controlla");
   const s = leggiSitoDaFile();
   const bloccoNuovo = costruisciBloccoHero(s);
+  const preloadNuovo = costruisciPreloadHero(s);
   const contenutoAttuale = fs.readFileSync(FILE_INDEX, "utf8");
   const bloccoAttuale = estraiBloccoAttuale(contenutoAttuale);
+  const preloadAttuale = estraiPreloadAttuale(contenutoAttuale);
 
   if (CONTROLLA) {
-    if (bloccoAttuale === bloccoNuovo) {
-      console.log("OK: l'intestazione di index.html coincide con dati.js.");
+    if (bloccoAttuale === bloccoNuovo && preloadAttuale === preloadNuovo) {
+      console.log("OK: l'intestazione e il preload della copertina di index.html coincidono con dati.js e motore.js.");
       process.exit(0);
     }
-    console.log("ERRORE: l'intestazione di index.html NON coincide con dati.js.");
+    if (bloccoAttuale !== bloccoNuovo) console.log("ERRORE: l'intestazione di index.html NON coincide con dati.js.");
+    if (preloadAttuale !== preloadNuovo) console.log("ERRORE: il preload della copertina di index.html NON coincide con dati.js e motore.js.");
     console.log("Lancia: node .github/scripts/genera-hero.mjs");
     process.exit(1);
   }
 
-  const contenutoNuovo = applicaBlocco(contenutoAttuale, bloccoNuovo);
+  const contenutoNuovo = applicaPreload(applicaBlocco(contenutoAttuale, bloccoNuovo), preloadNuovo);
   if (contenutoNuovo === contenutoAttuale) {
-    console.log("index.html già allineato a dati.js: nessuna modifica.");
+    console.log("index.html già allineato a dati.js e motore.js: nessuna modifica.");
     process.exit(0);
   }
   fs.writeFileSync(FILE_INDEX, contenutoNuovo);
-  console.log("index.html aggiornato con l'intestazione generata da dati.js.");
+  console.log("index.html aggiornato con l'intestazione e il preload generati da dati.js e motore.js.");
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

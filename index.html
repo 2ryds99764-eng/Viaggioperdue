@@ -6,7 +6,62 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" as="image" fetchpriority="high" href="https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_800,q_auto,f_auto/Hero.jpg_ffkmdy" imagesrcset="https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_480,q_auto,f_auto/Hero.jpg_ffkmdy 480w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_800,q_auto,f_auto/Hero.jpg_ffkmdy 800w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_1200,q_auto,f_auto/Hero.jpg_ffkmdy 1200w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_1600,q_auto,f_auto/Hero.jpg_ffkmdy 1600w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_2000,q_auto,f_auto/Hero.jpg_ffkmdy 2000w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_2400,q_auto,f_auto/Hero.jpg_ffkmdy 2400w" imagesizes="100vw">
+  <!-- HEROPRELOAD-INIZIO (generato da .github/scripts/genera-hero.mjs da dati.js e motore.js: non modificare a mano) -->
+  <link rel="preload" as="image" fetchpriority="high" media="not all and (max-width: 500px) and (orientation: portrait)" href="https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_800,q_auto,f_auto/Hero.jpg_ffkmdy" imagesrcset="https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_480,q_auto,f_auto/Hero.jpg_ffkmdy 480w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_800,q_auto,f_auto/Hero.jpg_ffkmdy 800w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_1200,q_auto,f_auto/Hero.jpg_ffkmdy 1200w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_1600,q_auto,f_auto/Hero.jpg_ffkmdy 1600w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_2000,q_auto,f_auto/Hero.jpg_ffkmdy 2000w, https://res.cloudinary.com/dspgc41gt/image/upload/c_limit,w_2400,q_auto,f_auto/Hero.jpg_ffkmdy 2400w" imagesizes="100vw">
+  <script>
+  (function () {
+    "use strict";
+    const CLD_LARGHEZZE = [480, 800, 1200, 1600, 2000, 2400];
+    function cldLarghezza(cssPx, massimo) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const serve = cssPx * dpr, tetto = massimo || 2400;
+      for (const w of CLD_LARGHEZZE) { if (w >= serve || w >= tetto) return Math.min(w, tetto); }
+      return Math.min(CLD_LARGHEZZE[CLD_LARGHEZZE.length - 1], tetto);
+    }
+    function cld(url, w) {
+      if (typeof url !== "string") return url;
+      const m = url.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.+)$/);
+      if (!m) return url;
+      const segs = m[2].split("/"), trasf = [];
+      while (segs.length > 1 && /^[a-z]{1,3}_[^,/]+(,[a-z]{1,3}_[^,/]+)*$/.test(segs[0])) trasf.push(segs.shift());
+      const gia = trasf.join(",");
+      const soloLarghezza = gia.match(/^w_(\d+),q_auto,f_auto$/);
+      if (soloLarghezza) {
+        const n = Number(soloLarghezza[1]);
+        if (w < n) return m[1] + "c_limit,w_" + w + ",q_auto,f_auto/" + segs.join("/");
+        return url;
+      }
+      if (/(^|,)(w_|q_auto|f_auto)/.test(gia)) return url;
+      const vecchie = gia.split(",").filter(function (t) { return t && t !== "f_jpg"; }).join(",");
+      return m[1] + (vecchie ? vecchie + "/" : "") + "c_limit,w_" + w + ",q_auto,f_auto/" + segs.join("/");
+    }
+    function cldSrcset(url, larghezze) {
+      return larghezze.map(function (w) { return cld(url, w) + " " + w + "w"; }).join(", ");
+    }
+    const HOME_MEDIA = "(max-width: 500px) and (orientation: portrait)";
+    function cldHome(url) {
+      if (window.matchMedia && window.matchMedia(HOME_MEDIA).matches) {
+        const u = cld(url, 800), da = "c_limit,w_800,q_auto,f_auto/";
+        if (typeof u === "string" && u.indexOf(da) !== -1) {
+          const ar = Math.ceil(window.innerWidth / Math.max(window.innerHeight, 560) * 50) / 50;
+          return u.replace(da, "c_lfill,g_center,ar_" + ar.toFixed(2) + ",w_800,q_auto,f_auto/");
+        }
+      }
+      return cld(url, cldLarghezza(window.innerWidth, 2400));
+    }
+    try {
+      if (window.matchMedia && window.matchMedia(HOME_MEDIA).matches) {
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "image";
+        l.href = cldHome("https://res.cloudinary.com/dspgc41gt/image/upload/f_jpg/Hero.jpg_ffkmdy");
+        l.setAttribute("fetchpriority", "high");
+        document.head.appendChild(l);
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <!-- HEROPRELOAD-FINE -->
   <title>Viaggioperdue · T42</title>
   <meta name="description" content="Esistono luoghi dove il tempo sembra essersi fermato. Locande, ristoranti, luoghi, artigiani e vignaioli oltre i luoghi comuni.">
   <link rel="canonical" href="https://www.viaggioperdue.com/index.html">

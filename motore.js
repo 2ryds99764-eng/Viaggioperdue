@@ -73,6 +73,27 @@ function cldGalleria(url) {
 }
 /* GALLERIA-FINE */
 
+/* COPERTINAHOME-INIZIO: foto della copertina della home (genera-hero.mjs copia
+   questo blocco nel preload di index.html). Sui telefoni in verticale
+   (HOME_MEDIA) ritaglio lato server largo 800 px, al centro, con la proporzione
+   dello schermo arrotondata per eccesso a 0,02 (larghezza / altezza della
+   finestra, almeno 560 come il min-height di .hero): mai più stretta del
+   riquadro, quindi background-size: cover taglia solo i lati e si vede la stessa
+   parte centrale, ad altezza piena, di oggi. c_lfill non ingrandisce. Altrove
+   (computer, tablet, telefono in orizzontale) lo stesso indirizzo di prima. */
+const HOME_MEDIA = "(max-width: 500px) and (orientation: portrait)";
+function cldHome(url) {
+  if (window.matchMedia && window.matchMedia(HOME_MEDIA).matches) {
+    const u = cld(url, 800), da = "c_limit,w_800,q_auto,f_auto/";
+    if (typeof u === "string" && u.indexOf(da) !== -1) {
+      const ar = Math.ceil(window.innerWidth / Math.max(window.innerHeight, 560) * 50) / 50;
+      return u.replace(da, "c_lfill,g_center,ar_" + ar.toFixed(2) + ",w_800,q_auto,f_auto/");
+    }
+  }
+  return cld(url, cldLarghezza(window.innerWidth, 2400));
+}
+/* COPERTINAHOME-FINE */
+
 /* piccola utilità: mette in sicurezza i testi */
 function esc(t) {
   return String(t == null ? "" : t)
@@ -215,9 +236,8 @@ function costruisciHome() {
   const hero = document.getElementById("hero");
   if (hero) {
     const galleria = (s.heroGalleria && s.heroGalleria.length) ? s.heroGalleria : (s.hero ? [s.hero] : []);
-    const larghezzaHero = cldLarghezza(window.innerWidth, 2400);
     const immaginiHero = galleria.map(function (url, i) {
-      const trasformato = cld(url, larghezzaHero);
+      const trasformato = cldHome(url);
       if (i === 0) {
         return '<div class="hero-img attiva" style="background-image:url(\'' + esc(trasformato) + '\')"></div>';
       }
@@ -241,6 +261,28 @@ function costruisciHome() {
           (s.heroSotto ? '<p class="hero-sotto anima d3">' + esc(s.heroSotto) + '</p>' : '') +
         '</div>' +
         '<a class="hero-scroll" href="#sezioni" aria-label="Scorri"><span>scorri</span><span class="hero-freccia">↓</span></a>';
+    }
+
+    /* ruotando il telefono a pagina aperta (si entra o si esce da HOME_MEDIA)
+       si ricalcolano gli indirizzi: la foto visibile resta finché la nuova non è
+       arrivata, le altre si riscaricano solo quando servono */
+    if (window.matchMedia) {
+      const mqHome = window.matchMedia(HOME_MEDIA);
+      const cambiaOrientamento = function () {
+        hero.querySelectorAll(".hero-img").forEach(function (el, i) {
+          const nuovo = cldHome(galleria[i]);
+          if (el.classList.contains("attiva")) {
+            const im = new Image();
+            im.onload = function () { el.style.backgroundImage = "url('" + nuovo + "')"; };
+            im.src = nuovo;
+          } else {
+            el.style.backgroundImage = "";
+            el.setAttribute("data-bg", nuovo);
+          }
+        });
+      };
+      if (mqHome.addEventListener) mqHome.addEventListener("change", cambiaOrientamento);
+      else if (mqHome.addListener) mqHome.addListener(cambiaOrientamento);
     }
 
     if (galleria.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
