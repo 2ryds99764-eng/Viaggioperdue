@@ -7547,7 +7547,7 @@ var GUIDA=[
     "telefono": "+33 3 80 90 53 53",
     "web": "https://www.bernard-loiseau.com/fr/",
     "note": "Storica tappa della Borgogna, chef Louis-Philippe Vigilant 💎 👑",
-    "mappa": "2 avenue Bernard Loiseau, Saulieu, F"
+    "mappa": "Saulieu, F"
   },
   {
     "nome": "Le Clos des Sens",
