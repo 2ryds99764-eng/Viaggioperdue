@@ -412,6 +412,21 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
   text-transform: uppercase; color: #5d6b82; margin-bottom: 22px;
 }
 .cerca-campo--largo { flex: 2 1 320px; }
+/* filtro per città attivo in hotel.html (?citta=), con il bottone per toglierlo */
+.filtro-citta {
+  display: flex; justify-content: center; margin: 0 0 14px;
+}
+.filtro-citta-testo, .filtro-citta-togli {
+  font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+  border: 1px solid var(--blu); background: var(--blu); color: var(--bianco);
+}
+.filtro-citta-testo { padding: 9px 14px; display: inline-flex; align-items: center; }
+.filtro-citta-togli {
+  min-width: 40px; min-height: 36px; padding: 0 12px; font-size: 1.1rem; letter-spacing: 0;
+  border-left-color: rgba(255,255,255,0.35); cursor: pointer; transition: all .3s ease;
+}
+.filtro-citta-togli:hover { background: var(--blu-notte); border-color: var(--blu-notte); }
+.filtro-citta-togli:focus-visible { outline: 2px solid var(--blu); outline-offset: 2px; }
 .guida-legenda {
   display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center;
   margin: 4px 0 18px;

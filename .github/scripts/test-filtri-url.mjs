@@ -323,6 +323,175 @@ async function accettaCookie(pagina) {
     }
   }
 
+  // --- 11) «Dove dormire»: bottone nelle schede dei ristoranti solo se in
+  //     hotel.js c'e' un albergo della stessa citta' (citta' intera, senza
+  //     maiuscole e accenti); hotel.html?citta= filtra sulla citta' esatta,
+  //     mostra «Alberghi a <citta'>», si somma agli altri filtri e si toglie.
+  //     Banner dei cookie nascosto con uno stile, senza cliccare. ---
+  {
+    const chiave = (c) => String(c || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+      .replace(/[’‘`´]/g, "'").replace(/\s+/g, " ").trim();
+    const cittaHotel = new Set(DATI_HOTEL.map((h) => chiave(h.citta)));
+    const conLink = DATI_GUIDA.filter((r) => cittaHotel.has(chiave(r.citta)));
+    const nascondiCookie = (contesto) => contesto.addInitScript(() => {
+      document.addEventListener("DOMContentLoaded", () => {
+        const s = document.createElement("style");
+        s.textContent = "#iubenda-cs-banner,.iubenda-cs-container,[id^=iubenda]{display:none!important}";
+        document.head.appendChild(s);
+      });
+    });
+
+    // 11a) guida.html: dopo l'arrivo di hotel.js il bottone e' in tutte e sole
+    //      le schede con un albergo in citta'
+    {
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await nascondiCookie(contesto);
+      await pagina.goto(BASE + "/guida.html", { waitUntil: "networkidle" });
+      await pagina.waitForFunction(() => !!window.HOTEL, null, { timeout: 15000 });
+      await pagina.waitForTimeout(300);
+      const r = await pagina.evaluate(() => {
+        const schede = Array.from(document.querySelectorAll("#guida-lista article.rist"));
+        return {
+          schede: schede.length,
+          conLink: schede.filter((a) => a.querySelector(".btn-dormire")).map((a) => a.querySelector(".rist-nome").childNodes[0].textContent.trim()),
+          doppi: schede.filter((a) => a.querySelectorAll(".btn-dormire").length > 1).length,
+          testi: Array.from(new Set(Array.from(document.querySelectorAll("#guida-lista .btn-dormire")).map((b) => b.textContent))),
+        };
+      });
+      const attesi = conLink.map((x) => x.nome);
+      verifica("11a) guida.html: " + r.conLink.length + " schede con «Dove dormire» = " + attesi.length + " contate dai dati",
+        r.conLink.length === attesi.length && attesi.every((n) => r.conLink.includes(n)), "mostrate: " + r.conLink.length);
+      verifica("11a) guida.html: mai due bottoni nella stessa scheda", r.doppi === 0, "doppi: " + r.doppi);
+      verifica('11a) guida.html: testo del bottone «Dove dormire»', r.testi.length === 1 && r.testi[0] === "Dove dormire", JSON.stringify(r.testi));
+      verifica("11a) guida.html: nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
+
+    // 11b) un ristorante con alberghi in citta' ha il bottone verso hotel.html?citta=,
+    //      uno senza alberghi in citta' non ce l'ha (filtrati per nome con ?q=)
+    {
+      const conH = DATI_GUIDA.find((r) => chiave(r.citta) === "venezia");
+      const senzaH = DATI_GUIDA.find((r) => !cittaHotel.has(chiave(r.citta)) && DATI_GUIDA.filter((x) => x.nome === r.nome).length === 1);
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await nascondiCookie(contesto);
+      for (const [r, deveAverlo] of [[conH, true], [senzaH, false]]) {
+        await pagina.goto(BASE + "/guida.html?q=" + encodeURIComponent(r.nome), { waitUntil: "networkidle" });
+        await pagina.waitForFunction(() => !!window.HOTEL, null, { timeout: 15000 });
+        await pagina.waitForTimeout(300);
+        const href = await pagina.evaluate((nome) => {
+          const a = Array.from(document.querySelectorAll("#guida-lista article.rist")).find((x) => x.querySelector(".rist-nome").childNodes[0].textContent.trim() === nome);
+          if (!a) return "SCHEDA NON TROVATA";
+          const b = a.querySelector(".btn-dormire");
+          return b ? b.getAttribute("href") : null;
+        }, r.nome);
+        if (deveAverlo) verifica("11b) " + r.nome + " (" + r.citta + "): bottone verso hotel.html?citta=Venezia", href === "hotel.html?citta=Venezia", "href: " + href);
+        else verifica("11b) " + r.nome + " (" + r.citta + ", nessun albergo in citta'): nessun bottone", href === null, "href: " + href);
+      }
+      verifica("11b) nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
+
+    // 11c) hotel.html?citta=Venezia e ?citta=Roma: solo alberghi di quella citta',
+    //      tanti quanti nei dati; filtro visibile; maiuscole e accenti indifferenti
+    {
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await nascondiCookie(contesto);
+      for (const [param, citta] of [["Venezia", "Venezia"], ["Roma", "Roma"], ["venezia", "Venezia"], ["ROMA", "Roma"]]) {
+        await pagina.goto(BASE + "/hotel.html?citta=" + encodeURIComponent(param), { waitUntil: "networkidle" });
+        const daiDati = DATI_HOTEL.filter((h) => h.citta === citta);
+        const r = await pagina.evaluate(() => ({
+          nomi: Array.from(document.querySelectorAll("#guida-lista article.rist .rist-nome")).map((x) => x.childNodes[0].textContent.trim()),
+          filtro: ((document.querySelector("#filtro-citta .filtro-citta-testo") || {}).textContent || ""),
+          conteggio: document.getElementById("guida-conteggio").textContent.trim(),
+        }));
+        const soloQuella = r.nomi.length > 0 && r.nomi.every((n) => daiDati.some((h) => h.nome === n));
+        verifica("11c) citta=" + param + ": solo alberghi di " + citta + " (" + r.nomi.length + " = " + daiDati.length + " dai dati)",
+          soloQuella && r.nomi.length === daiDati.length, JSON.stringify(r.nomi));
+        verifica("11c) citta=" + param + ': filtro visibile «Alberghi a ' + citta + '»', r.filtro === "Alberghi a " + citta, "trovato: " + JSON.stringify(r.filtro));
+      }
+      // q=Venezia, invece, trova anche alberghi di altre citta' (per la regione):
+      // e' il motivo del parametro nuovo
+      await pagina.goto(BASE + "/hotel.html?q=Venezia", { waitUntil: "networkidle" });
+      const conQ = await pagina.locator("#guida-lista article.rist").count();
+      verifica("11c) q=Venezia trova piu' alberghi di citta=Venezia (" + conQ + ")", conQ > DATI_HOTEL.filter((h) => h.citta === "Venezia").length, "q: " + conQ);
+      verifica("11c) nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
+
+    // 11d) convivenza con gli altri filtri, citta' sconosciuta ignorata, filtro tolto col ×
+    {
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await nascondiCookie(contesto);
+      const re = "👑";
+      await pagina.goto(BASE + "/hotel.html?citta=Venezia&simbolo=" + encodeURIComponent(re), { waitUntil: "networkidle" });
+      const attesiRe = DATI_HOTEL.filter((h) => h.citta === "Venezia" && (h.note || "").includes(re)).length;
+      const n1 = await pagina.locator("#guida-lista article.rist").count();
+      verifica("11d) citta=Venezia + simbolo 👑: " + n1 + " = " + attesiRe + " dai dati", n1 === attesiRe && attesiRe > 0, "mostrati: " + n1);
+      await pagina.selectOption("#cerca-simbolo-h", "");
+      await pagina.waitForTimeout(450);
+      const n2 = await pagina.locator("#guida-lista article.rist").count();
+      const url2 = new URL(pagina.url());
+      verifica("11d) togliendo il simbolo resta il filtro per citta' (3 alberghi, citta=Venezia nell'indirizzo)",
+        n2 === DATI_HOTEL.filter((h) => h.citta === "Venezia").length && url2.searchParams.get("citta") === "Venezia" && !url2.searchParams.get("simbolo"), "n=" + n2 + " url=" + pagina.url());
+      await pagina.click(".filtro-citta-togli");
+      await pagina.waitForTimeout(100);
+      const dopo = await pagina.evaluate(() => ({ filtro: !!document.getElementById("filtro-citta"), n: document.querySelectorAll("#guida-lista article.rist").length, url: location.href }));
+      verifica("11d) col × il filtro sparisce, tornano tutti gli alberghi e l'indirizzo perde citta",
+        !dopo.filtro && dopo.n === DATI_HOTEL.length && !new URL(dopo.url).searchParams.get("citta"), JSON.stringify(dopo));
+      await pagina.goto(BASE + "/hotel.html?citta=Atlantide", { waitUntil: "networkidle" });
+      const ign = await pagina.evaluate(() => ({ filtro: !!document.getElementById("filtro-citta"), n: document.querySelectorAll("#guida-lista article.rist").length }));
+      verifica("11d) citta senza alberghi (Atlantide) ignorata in silenzio", !ign.filtro && ign.n === DATI_HOTEL.length, JSON.stringify(ign));
+      await pagina.goto(BASE + "/hotel.html?citta=Vene", { waitUntil: "networkidle" });
+      const parte = await pagina.evaluate(() => ({ filtro: !!document.getElementById("filtro-citta"), n: document.querySelectorAll("#guida-lista article.rist").length }));
+      verifica("11d) parte di parola (citta=Vene) non filtra", !parte.filtro && parte.n === DATI_HOTEL.length, JSON.stringify(parte));
+      verifica("11d) nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
+
+    // 11e) hotel.html, riquadro «Ristoranti nella stessa zona»: stesso bottone
+    {
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await nascondiCookie(contesto);
+      await pagina.goto(BASE + "/hotel.html?citta=Venezia", { waitUntil: "networkidle" });
+      await pagina.waitForFunction(() => !!window.GUIDA, null, { timeout: 15000 });
+      await pagina.waitForTimeout(300);
+      const r = await pagina.evaluate(() => Array.from(document.querySelectorAll("#guida-ristoranti-zona article.rist")).map((a) => ({
+        nome: a.querySelector(".rist-nome").textContent.trim(), citta: a.getAttribute("data-citta-rist"), href: (a.querySelector(".btn-dormire") || {}).getAttribute ? a.querySelector(".btn-dormire").getAttribute("href") : null })));
+      const giusti = r.length > 0 && r.every((x) => (cittaHotel.has(chiave(x.citta)) ? x.href === "hotel.html?citta=" + encodeURIComponent(DATI_HOTEL.find((h) => chiave(h.citta) === chiave(x.citta)).citta) : x.href === null));
+      verifica("11e) hotel.html?citta=Venezia: i " + r.length + " ristoranti nella stessa zona hanno il bottone solo se c'e' un albergo in citta'", giusti, JSON.stringify(r));
+      verifica("11e) nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
+
+    // 11f) concierge su index.html (pagina senza guida.js ne' hotel.js):
+    //      ristoranti del Veneto, simbolo «Qualsiasi»; hotel.js arriva dopo i
+    //      suggerimenti e il bottone si aggiunge alle schede gia' mostrate
+    {
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await nascondiCookie(contesto);
+      await pagina.goto(BASE + "/index.html", { waitUntil: "networkidle" });
+      const hotelAllApertura = await pagina.evaluate(() => !!window.HOTEL);
+      await pagina.click("#conc-bottone");
+      await pagina.click('.conc-opzione[data-tipo="ristorante"]');
+      await pagina.waitForSelector("#conc-regione");
+      await pagina.selectOption("#conc-regione", "Veneto");
+      await pagina.click("#conc-avanti-2");
+      await pagina.click('.conc-opzione--simbolo[data-simbolo=""]');
+      await pagina.waitForFunction(() => !!window.HOTEL, null, { timeout: 15000 });
+      await pagina.waitForTimeout(300);
+      const r = await pagina.evaluate(() => Array.from(document.querySelectorAll("#conc-corpo article.conc-card")).map((a) => ({
+        citta: a.getAttribute("data-citta-rist"), n: a.querySelectorAll(".btn-dormire").length,
+        href: a.querySelector(".btn-dormire") ? a.querySelector(".btn-dormire").getAttribute("href") : null })));
+      const conB = r.filter((x) => x.n === 1).length;
+      const giusti = r.length > 0 && r.every((x) => x.n <= 1 && (cittaHotel.has(chiave(x.citta)) ? x.href === "hotel.html?citta=" + encodeURIComponent(DATI_HOTEL.find((h) => chiave(h.citta) === chiave(x.citta)).citta) : x.href === null));
+      verifica("11f) index.html: hotel.js non caricato all'apertura", !hotelAllApertura, "");
+      verifica("11f) concierge, ristoranti del Veneto: " + conB + " su " + r.length + " col bottone, tutte e sole quelle con un albergo in citta'",
+        giusti && conB > 0 && conB < r.length, JSON.stringify(r));
+      verifica("11f) nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
+  }
+
   await browser.close();
   console.log("");
   console.log("Asserzioni: " + ok + " superate, " + falliti + " fallite.");

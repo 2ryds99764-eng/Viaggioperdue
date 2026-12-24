@@ -1863,6 +1863,57 @@ function zonaUnica(items) {
   return items.every(function (r) { return r.prov === prov && r.regione === regione; });
 }
 
+/* «Dove dormire»: bottone nelle schede dei ristoranti verso hotel.html?citta=,
+   solo se in hotel.js c'e' almeno un albergo della stessa citta'. Il confronto
+   e' sulla citta' intera, senza badare a maiuscole, accenti, apostrofi
+   tipografici e spazi doppi; mai su parti di parola. hotel.js non si carica
+   apposta: dove manca (guida.html, concierge) il bottone si aggiunge alle
+   schede gia' disegnate quando arriva (aggiungiDoveDormire). */
+function chiaveCitta(c) {
+  return String(c || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    .replace(/[’‘`´]/g, "'").replace(/\s+/g, " ").trim();
+}
+let _cittaAlberghi = null, _cittaAlberghiDa = null;
+function cittaConAlberghi() {
+  const hotel = window.HOTEL;
+  if (!hotel) return null;
+  if (_cittaAlberghiDa !== hotel) {
+    _cittaAlberghi = new Map();
+    hotel.forEach(function (h) {
+      const k = chiaveCitta(h.citta);
+      if (k && !_cittaAlberghi.has(k)) _cittaAlberghi.set(k, h.citta);
+    });
+    _cittaAlberghiDa = hotel;
+  }
+  return _cittaAlberghi;
+}
+function btnDoveDormire(citta) {
+  const mappa = cittaConAlberghi();
+  if (!mappa || !citta) return "";
+  const trovata = mappa.get(chiaveCitta(citta));
+  return trovata ? '<a class="btn btn-dormire" href="hotel.html?citta=' + encodeURIComponent(trovata) + '">Dove dormire</a>' : "";
+}
+/* attributo da mettere sull'<article> della scheda di un ristorante */
+function attrCittaRistorante(r) {
+  return r.citta ? ' data-citta-rist="' + esc(r.citta) + '"' : "";
+}
+/* aggiunge il bottone alle schede disegnate prima che hotel.js fosse pronto */
+function aggiungiDoveDormire(contenitore) {
+  if (!contenitore || !cittaConAlberghi()) return;
+  contenitore.querySelectorAll("article[data-citta-rist]").forEach(function (a) {
+    if (a.querySelector(".btn-dormire")) return;
+    const btn = btnDoveDormire(a.getAttribute("data-citta-rist"));
+    if (!btn) return;
+    let azioni = a.querySelector(".rist-azioni");
+    if (!azioni) {
+      azioni = document.createElement("div");
+      azioni.className = "azioni rist-azioni";
+      (a.querySelector(".conc-card-testo") || a).appendChild(azioni);
+    }
+    azioni.insertAdjacentHTML("beforeend", btn);
+  });
+}
+
 /* ----------- COSTRUZIONE DELLA PAGINA GUIDA (archivio ricercabile) ----------- */
 function costruisciGuida() {
   document.title = "Guida ai ristoranti · " + T42.sito.nome;
@@ -1937,8 +1988,9 @@ function costruisciGuida() {
       if (r.tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(r.tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
       if (r.mappa) btn += '<a class="btn" href="' + urlMappa(etichettaRistorante(r)) + '" target="_blank" rel="noopener">Apri la mappa</a>';
       if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
+      btn += btnDoveDormire(r.citta);
       const simboli = r.simboli ? '<span class="rist-simboli">' + r.simboli + '</span>' : "";
-      return '<article class="rist">' +
+      return '<article class="rist"' + attrCittaRistorante(r) + '>' +
         '<div class="rist-nome">' + esc(r.nome) + simboli + '</div>' +
         (r.luogo ? '<div class="rist-luogo">' + esc(r.luogo) + '</div>' : '<div class="rist-luogo rist-luogo--vuoto">zona non indicata</div>') +
         '<div class="azioni rist-azioni">' + btn + '</div>' +
@@ -2083,6 +2135,7 @@ function costruisciGuida() {
      si ridisegna con i filtri del momento */
   avviaSecondoTempo(window.HOTEL ? [] : ["hotel.js"], null, function () {
     disegnaAlberghiZona(zonaCorrente[0], zonaCorrente[1]);
+    aggiungiDoveDormire(lista);
   });
 }
 
@@ -2107,6 +2160,7 @@ function costruisciHotel() {
   document.title = "Guida agli alberghi · " + T42.sito.nome;
   const dati = (window.HOTEL || []).slice();
   const regprov = window.HOTEL_PROVCITTA || {};
+  let cittaFiltro = "";
   const intest = document.getElementById("guida-intestazione");
   if (intest) {
     intest.innerHTML =
@@ -2188,7 +2242,8 @@ function costruisciHotel() {
         if (r.tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(r.tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
         if (r.mappa) btn += '<a class="btn" href="' + urlMappa(etichettaRistorante(r)) + '" target="_blank" rel="noopener">Mappa</a>';
         if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
-        return '<article class="rist">' +
+        btn += btnDoveDormire(r.citta);
+        return '<article class="rist"' + attrCittaRistorante(r) + '>' +
           '<div class="rist-nome">' + esc(r.nome) + '</div>' +
           (r.citta ? '<div class="rist-luogo">' + esc(r.citta) + '</div>' : '') +
           (btn ? '<div class="azioni rist-azioni">' + btn + '</div>' : '') +
@@ -2218,6 +2273,10 @@ function costruisciHotel() {
     const prov = (document.getElementById("cerca-provincia-h") || {}).value || "";
     const simbolo = (document.getElementById("cerca-simbolo-h") || {}).value || "";
     let items = dati;
+    if (cittaFiltro) {
+      const kc = chiaveCitta(cittaFiltro);
+      items = items.filter(function (r) { return chiaveCitta(r.citta) === kc; });
+    }
     if (reg) items = items.filter(function (r) { return r.regione === reg; });
     if (prov) items = items.filter(function (r) { return r.prov === prov; });
     if (simbolo) items = items.filter(function (r) {
@@ -2238,12 +2297,45 @@ function costruisciHotel() {
 
   const scriviUrlRitardato = creaScrittoreUrlRitardato(function () {
     return {
+      citta: cittaFiltro,
       q: (inputNome || {}).value || "",
       regione: (selReg || {}).value || "",
       provincia: (selProv || {}).value || "",
       simbolo: (selSimbolo || {}).value || "",
     };
   });
+
+  /* filtro per citta' (?citta=, dal bottone «Dove dormire» dei ristoranti):
+     citta' esatta, confrontata con chiaveCitta; si somma agli altri filtri ed
+     e' mostrato come «Alberghi a <citta'>» con il bottone per toglierlo. Una
+     citta' senza alberghi e' ignorata in silenzio, come gli altri parametri. */
+  function disegnaFiltroCitta() {
+    let box = document.getElementById("filtro-citta");
+    if (!cittaFiltro) {
+      if (box) box.remove();
+      return;
+    }
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "filtro-citta";
+      box.className = "filtro-citta";
+      if (conteggio && conteggio.parentNode) conteggio.parentNode.insertBefore(box, conteggio);
+      else if (lista && lista.parentNode) lista.parentNode.insertBefore(box, lista);
+    }
+    box.innerHTML = '<span class="filtro-citta-testo">Alberghi a ' + esc(cittaFiltro) + '</span>' +
+      '<button type="button" class="filtro-citta-togli" aria-label="Togli il filtro: alberghi a ' + esc(cittaFiltro) + '">×</button>';
+    box.querySelector(".filtro-citta-togli").addEventListener("click", function () {
+      cittaFiltro = "";
+      disegnaFiltroCitta();
+      filtra();
+      scriviIndirizzo({
+        q: (inputNome || {}).value || "",
+        regione: (selReg || {}).value || "",
+        provincia: (selProv || {}).value || "",
+        simbolo: (selSimbolo || {}).value || "",
+      });
+    });
+  }
 
   if (inputNome) {
     inputNome.addEventListener("input", function () { filtra(); scriviUrlRitardato(); });
@@ -2285,6 +2377,14 @@ function costruisciHotel() {
 
   const qUrl = parametriUrl.get("q");
   if (qUrl && inputNome) inputNome.value = qUrl;
+
+  const cittaUrl = parametriUrl.get("citta");
+  if (cittaUrl) {
+    const kc = chiaveCitta(cittaUrl);
+    const trovato = dati.find(function (h) { return chiaveCitta(h.citta) === kc; });
+    if (trovato) cittaFiltro = trovato.citta;
+  }
+  disegnaFiltroCitta();
 
   filtra();
   /* aria-live aggiunto DOPO il primo disegno: chi usa uno screen reader non
@@ -2598,7 +2698,8 @@ function costruisciConcierge() {
         if (tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
         if (r.mappa) btn += '<a class="btn" href="' + (stato.tipo === "albergo" ? urlMappa(r.mappa, r.lat, r.lng, etichettaHotel(r)) : urlMappa(etichettaRistorante(r))) + '" target="_blank" rel="noopener">Mappa</a>';
         if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
-        return '<article class="conc-card">' +
+        if (stato.tipo === "ristorante") btn += btnDoveDormire(r.citta);
+        return '<article class="conc-card"' + (stato.tipo === "ristorante" ? attrCittaRistorante(r) : "") + '>' +
           (r.immagine ? '<img class="conc-card-foto" src="' + esc(cld(r.immagine, 160)) + '" alt="' + esc(r.nome) + '" loading="lazy" decoding="async">' : '') +
           '<div class="conc-card-testo">' +
             '<div class="conc-card-nome">' + esc(r.nome) + '</div>' +
@@ -2614,6 +2715,14 @@ function costruisciConcierge() {
     }
     html += '<div class="conc-azioni-step"><button class="conc-rifai" type="button">↺ Nuova ricerca</button></div>';
     corpo.innerHTML = html;
+    /* «Dove dormire» nei suggerimenti di ristoranti: hotel.js si chiede solo ora
+       (se la pagina non l'ha gia') e il bottone si aggiunge alle schede gia'
+       mostrate, senza ridisegnarle (l'ordine e' casuale) */
+    if (stato.tipo === "ristorante" && items.length && !window.HOTEL) {
+      assicuraDati("albergo").then(function () {
+        if (stato.step > 3 && stato.tipo === "ristorante") aggiungiDoveDormire(corpo);
+      }, function () {});
+    }
   }
 
   function render() {
