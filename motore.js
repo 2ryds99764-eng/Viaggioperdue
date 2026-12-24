@@ -2582,6 +2582,7 @@ function costruisciConcierge() {
   function renderStep1() {
     corpo.innerHTML =
       '<div class="conc-titolo">Non sai dove andare? Il nostro concierge digitale ti offre un suggerimento.</div>' +
+      '<button class="conc-opzione conc-opzione--ispira" type="button" data-tipo="ispira">✨<span>Lasciati ispirare</span></button>' +
       '<div class="conc-opzioni">' +
         '<button class="conc-opzione" type="button" data-tipo="ristorante">🍽️<span>Ristorante</span></button>' +
         '<button class="conc-opzione" type="button" data-tipo="albergo">🛏️<span>Albergo</span></button>' +
@@ -2662,6 +2663,151 @@ function costruisciConcierge() {
     return risultato;
   }
 
+  /* «Lasciati ispirare»: una sola domanda (fine settimana o settimana), poi una
+     proposta a caso. Fine settimana: una localita' con almeno un ristorante e
+     almeno un albergo nella stessa citta' (chiaveCitta, come «Dove dormire»)
+     oppure un Escape, tutti con la stessa probabilita'. Settimana o piu': un
+     itinerario. «Un'altra proposta» non ripete quella appena mostrata. I file
+     di dati si chiedono solo dopo la risposta. */
+  const REGIONI_ITALIA = ["Abruzzo", "Basilicata", "Calabria", "Campania", "Emilia-Romagna", "Friuli-Venezia Giulia",
+    "Lazio", "Liguria", "Lombardia", "Marche", "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana",
+    "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto"];
+  let poolIspira = { weekend: null, settimana: null };
+  let ultimaIspira = { weekend: null, settimana: null };
+  function mescola(a) {
+    const m = a.slice();
+    for (let i = m.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = m[i]; m[i] = m[j]; m[j] = tmp;
+    }
+    return m;
+  }
+  function localitaWeekend() {
+    const alberghi = new Map();
+    (window.HOTEL || []).forEach(function (h) {
+      const k = chiaveCitta(h.citta);
+      if (!k) return;
+      if (!alberghi.has(k)) alberghi.set(k, []);
+      alberghi.get(k).push(h);
+    });
+    const luoghi = new Map();
+    (window.GUIDA || []).forEach(function (r) {
+      const k = chiaveCitta(r.citta);
+      if (!k || !alberghi.has(k)) return;
+      if (!luoghi.has(k)) luoghi.set(k, { tipo: "luogo", chiave: "luogo:" + k, citta: alberghi.get(k)[0].citta, regione: r.regione, ristoranti: [], alberghi: alberghi.get(k) });
+      luoghi.get(k).ristoranti.push(r);
+    });
+    return Array.from(luoghi.values());
+  }
+  function poolWeekend() {
+    if (!poolIspira.weekend) {
+      const escape = Object.keys(T42.escape || {}).map(function (k) {
+        return { tipo: "escape", chiave: "escape:" + k, escape: Object.assign({ chiave: k }, T42.escape[k]) };
+      });
+      poolIspira.weekend = localitaWeekend().concat(escape);
+    }
+    return poolIspira.weekend;
+  }
+  function poolSettimana() {
+    if (!poolIspira.settimana) {
+      poolIspira.settimana = Object.keys(T42.itinerari || {}).map(function (k) {
+        return { tipo: "itinerario", chiave: "itinerario:" + k, itinerario: Object.assign({ chiave: k }, T42.itinerari[k]) };
+      });
+    }
+    return poolIspira.settimana;
+  }
+  function estraiIspira(durata) {
+    const pool = durata === "weekend" ? poolWeekend() : poolSettimana();
+    const ultima = ultimaIspira[durata];
+    const scelta = pool.length > 1 ? pool.filter(function (p) { return p.chiave !== ultima; }) : pool;
+    const p = scelta.length ? scelta[Math.floor(Math.random() * scelta.length)] : null;
+    ultimaIspira[durata] = p ? p.chiave : null;
+    return p;
+  }
+  function renderDomandaIspira() {
+    corpo.innerHTML =
+      '<div class="conc-titolo">Quanto tempo hai?</div>' +
+      '<div class="conc-opzioni">' +
+        '<button class="conc-opzione" type="button" data-durata="weekend">🧳<span>Un fine settimana</span></button>' +
+        '<button class="conc-opzione" type="button" data-durata="settimana">🗺️<span>Più giorni</span></button>' +
+      '</div>' +
+      '<div class="conc-azioni-step"><button class="conc-indietro" type="button">← Indietro</button></div>';
+  }
+  function renderPropostaIspira() {
+    const p = stato.proposta;
+    let html = '<div class="conc-titolo">' + (stato.durata === "weekend" ? "Per un fine settimana" : "Per una settimana o più") + '</div>';
+    if (!p) {
+      html += '<div class="conc-vuoto">Nessuna proposta disponibile. Riprova più tardi.</div>';
+    } else if (p.tipo === "luogo") {
+      const nAlberghi = p.alberghi.length;
+      html += '<div class="conc-luogo" data-chiave-ispira="' + esc(p.chiave) + '">' +
+          '<div class="conc-luogo-nome">' + esc(p.citta) + '</div>' +
+          '<div class="conc-luogo-zona">' + esc(p.regione) + '</div>' +
+        '</div>' +
+        '<div class="conc-sezione">Ristoranti</div>' +
+        '<div class="conc-risultati">' + mescola(p.ristoranti).slice(0, 3).map(function (r) { return schedaConcIndirizzo(r, "ristorante"); }).join("") + '</div>' +
+        '<div class="conc-sezione">Alberghi</div>' +
+        '<div class="conc-risultati">' + mescola(p.alberghi).slice(0, 3).map(function (h) { return schedaConcIndirizzo(h, "albergo"); }).join("") + '</div>' +
+        (nAlberghi > 3 ? '<a class="conc-tutti" href="hotel.html?citta=' + encodeURIComponent(p.citta) + '">Tutti i ' + nAlberghi + ' alberghi a ' + esc(p.citta) + ' →</a>' : '');
+    } else if (p.tipo === "escape") {
+      html += '<div class="conc-luogo" data-chiave-ispira="' + esc(p.chiave) + '">' +
+          '<div class="conc-luogo-nome">Un Escape</div>' +
+          '<div class="conc-luogo-zona">' + esc(p.escape.regione || "") + '</div>' +
+        '</div>' +
+        '<div class="conc-risultati">' + schedaConcEscape(p.escape) + '</div>';
+    } else {
+      html += '<div class="conc-luogo" data-chiave-ispira="' + esc(p.chiave) + '">' +
+          '<div class="conc-luogo-nome">Un itinerario</div>' +
+          '<div class="conc-luogo-zona">' + esc(p.itinerario.regione || "") + '</div>' +
+        '</div>' +
+        '<div class="conc-risultati">' + schedaConcItinerario(p.itinerario) + '</div>';
+    }
+    html += '<div class="conc-azioni-step conc-azioni-step--ispira">' +
+        '<button class="conc-indietro" type="button">← Indietro</button>' +
+        (p ? '<button class="conc-avanti conc-altra" type="button">Un\'altra proposta</button>' : '') +
+      '</div>';
+    corpo.innerHTML = html;
+  }
+
+  /* schede del concierge, condivise da «I miei suggerimenti» e «Lasciati ispirare» */
+  function schedaConcEscape(es) {
+    return '<article class="conc-card">' +
+      (es.copertina ? '<img class="conc-card-foto" src="' + esc(cld(es.copertina, 160)) + '" alt="' + esc(es.titolo) + '" loading="lazy" decoding="async">' : '') +
+      '<div class="conc-card-testo">' +
+        '<div class="conc-card-nome">' + esc(es.titolo) + '</div>' +
+        (es.sottotitolo ? '<div class="conc-card-citta">' + esc(es.sottotitolo) + '</div>' : '') +
+        '<div class="azioni rist-azioni"><a class="btn btn--pieno" href="escape.html?e=' + encodeURIComponent(es.chiave) + '">Parti →</a></div>' +
+      '</div>' +
+    '</article>';
+  }
+  function schedaConcItinerario(it) {
+    return '<article class="conc-card">' +
+      (it.copertina ? '<img class="conc-card-foto" src="' + esc(cld(it.copertina, 160)) + '" alt="' + esc(it.titolo) + '" loading="lazy" decoding="async">' : '') +
+      '<div class="conc-card-testo">' +
+        '<div class="conc-card-nome">' + esc(it.titolo) + '</div>' +
+        (it.sottotitolo ? '<div class="conc-card-citta">' + esc(it.sottotitolo) + '</div>' : '') +
+        '<div class="azioni rist-azioni"><a class="btn btn--pieno" href="itinerario.html?i=' + encodeURIComponent(it.chiave) + '">Vedi l\'itinerario →</a></div>' +
+      '</div>' +
+    '</article>';
+  }
+  /* tipo: "ristorante" o "albergo" */
+  function schedaConcIndirizzo(r, tipo) {
+    const tel = r.tel || r.telefono;
+    let btn = "";
+    if (tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
+    if (r.mappa) btn += '<a class="btn" href="' + (tipo === "albergo" ? urlMappa(r.mappa, r.lat, r.lng, etichettaHotel(r)) : urlMappa(etichettaRistorante(r))) + '" target="_blank" rel="noopener">Mappa</a>';
+    if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
+    if (tipo === "ristorante") btn += btnDoveDormire(r.citta);
+    return '<article class="conc-card"' + (tipo === "ristorante" ? attrCittaRistorante(r) : "") + '>' +
+      (r.immagine ? '<img class="conc-card-foto" src="' + esc(cld(r.immagine, 160)) + '" alt="' + esc(r.nome) + '" loading="lazy" decoding="async">' : '') +
+      '<div class="conc-card-testo">' +
+        '<div class="conc-card-nome">' + esc(r.nome) + '</div>' +
+        (r.citta ? '<div class="conc-card-citta">' + esc(r.citta) + '</div>' : '') +
+        (btn ? '<div class="azioni rist-azioni">' + btn + '</div>' : '') +
+      '</div>' +
+    '</article>';
+  }
+
   function renderRisultati() {
     const items = suggerimenti();
     const etichettaTipo = stato.tipo === "ristorante" ? "ristorante" : (stato.tipo === "albergo" ? "albergo" : (stato.tipo === "escape" ? "Escape" : "itinerario"));
@@ -2670,44 +2816,11 @@ function costruisciConcierge() {
       html += '<div class="conc-vuoto">Nessun ' + etichettaTipo +
         ' con questo profilo in ' + esc(stato.regione) + '. Prova un\'altra combinazione.</div>';
     } else if (stato.tipo === "escape") {
-      html += '<div class="conc-risultati">' + items.map(function (es) {
-        return '<article class="conc-card">' +
-          (es.copertina ? '<img class="conc-card-foto" src="' + esc(cld(es.copertina, 160)) + '" alt="' + esc(es.titolo) + '" loading="lazy" decoding="async">' : '') +
-          '<div class="conc-card-testo">' +
-            '<div class="conc-card-nome">' + esc(es.titolo) + '</div>' +
-            (es.sottotitolo ? '<div class="conc-card-citta">' + esc(es.sottotitolo) + '</div>' : '') +
-            '<div class="azioni rist-azioni"><a class="btn btn--pieno" href="escape.html?e=' + encodeURIComponent(es.chiave) + '">Parti →</a></div>' +
-          '</div>' +
-        '</article>';
-      }).join("") + '</div>';
+      html += '<div class="conc-risultati">' + items.map(schedaConcEscape).join("") + '</div>';
     } else if (stato.tipo === "itinerario") {
-      html += '<div class="conc-risultati">' + items.map(function (it) {
-        return '<article class="conc-card">' +
-          (it.copertina ? '<img class="conc-card-foto" src="' + esc(cld(it.copertina, 160)) + '" alt="' + esc(it.titolo) + '" loading="lazy" decoding="async">' : '') +
-          '<div class="conc-card-testo">' +
-            '<div class="conc-card-nome">' + esc(it.titolo) + '</div>' +
-            (it.sottotitolo ? '<div class="conc-card-citta">' + esc(it.sottotitolo) + '</div>' : '') +
-            '<div class="azioni rist-azioni"><a class="btn btn--pieno" href="itinerario.html?i=' + encodeURIComponent(it.chiave) + '">Vedi l\'itinerario →</a></div>' +
-          '</div>' +
-        '</article>';
-      }).join("") + '</div>';
+      html += '<div class="conc-risultati">' + items.map(schedaConcItinerario).join("") + '</div>';
     } else {
-      html += '<div class="conc-risultati">' + items.map(function (r) {
-        const tel = r.tel || r.telefono;
-        let btn = "";
-        if (tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
-        if (r.mappa) btn += '<a class="btn" href="' + (stato.tipo === "albergo" ? urlMappa(r.mappa, r.lat, r.lng, etichettaHotel(r)) : urlMappa(etichettaRistorante(r))) + '" target="_blank" rel="noopener">Mappa</a>';
-        if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
-        if (stato.tipo === "ristorante") btn += btnDoveDormire(r.citta);
-        return '<article class="conc-card"' + (stato.tipo === "ristorante" ? attrCittaRistorante(r) : "") + '>' +
-          (r.immagine ? '<img class="conc-card-foto" src="' + esc(cld(r.immagine, 160)) + '" alt="' + esc(r.nome) + '" loading="lazy" decoding="async">' : '') +
-          '<div class="conc-card-testo">' +
-            '<div class="conc-card-nome">' + esc(r.nome) + '</div>' +
-            (r.citta ? '<div class="conc-card-citta">' + esc(r.citta) + '</div>' : '') +
-            (btn ? '<div class="azioni rist-azioni">' + btn + '</div>' : '') +
-          '</div>' +
-        '</article>';
-      }).join("");
+      html += '<div class="conc-risultati">' + items.map(function (r) { return schedaConcIndirizzo(r, stato.tipo); }).join("");
       if (items.totaleReale && items.totaleReale > items.length) {
         html += '<div class="conc-altri">...e altri ' + (items.totaleReale - items.length) + ' risultati</div>';
       }
@@ -2728,6 +2841,7 @@ function costruisciConcierge() {
   function render() {
     aggiornaPassi();
     if (stato.step === 1) renderStep1();
+    else if (stato.tipo === "ispira") { if (stato.step === 2) renderDomandaIspira(); else renderPropostaIspira(); }
     else if (stato.step === 2) renderStep2();
     else if (stato.step === 3) renderStep3();
     else renderRisultati();
@@ -2780,7 +2894,27 @@ function costruisciConcierge() {
   corpo.addEventListener("click", function (e) {
     const opzione = e.target.closest(".conc-opzione");
     if (opzione) {
-      if (stato.step === 1) {
+      if (stato.step === 1 && opzione.dataset.tipo === "ispira") {
+        stato.tipo = "ispira"; stato.regione = null; stato.simbolo = null; stato.durata = null; stato.proposta = null;
+        vaiA(2);
+      } else if (stato.step === 2 && stato.tipo === "ispira" && opzione.dataset.durata) {
+        const durata = opzione.dataset.durata;
+        stato.durata = durata;
+        corpo.innerHTML = '<div class="conc-titolo">Un momento…</div>';
+        const servono = durata === "weekend" ? ["ristorante", "albergo", "escape"] : ["itinerario"];
+        Promise.all(servono.map(assicuraDati)).then(function () {
+          if (stato.tipo !== "ispira" || stato.durata !== durata) return;
+          stato.proposta = estraiIspira(durata);
+          vaiA(4);
+        }).catch(function (err) {
+          console.error("[Concierge]", err);
+          if (stato.tipo === "ispira" && stato.durata === durata) {
+            corpo.innerHTML = '<div class="conc-vuoto">Non riesco a caricare i dati. Riprova più tardi.</div>' +
+              '<div class="conc-azioni-step"><button class="conc-indietro" type="button">← Indietro</button></div>';
+            stato.step = 3;
+          }
+        });
+      } else if (stato.step === 1) {
         const tipo = opzione.dataset.tipo;
         stato.tipo = tipo;
         stato.regione = null;
@@ -2801,7 +2935,18 @@ function costruisciConcierge() {
       }
       return;
     }
-    if (e.target.closest(".conc-indietro")) { vaiA(Math.max(1, stato.step - 1)); return; }
+    if (e.target.closest(".conc-indietro")) {
+      if (stato.tipo === "ispira") vaiA(stato.step > 2 ? 2 : 1);
+      else vaiA(Math.max(1, stato.step - 1));
+      return;
+    }
+    if (e.target.closest(".conc-altra")) {
+      stato.proposta = estraiIspira(stato.durata);
+      renderPropostaIspira();
+      const modale = corpo.closest(".conc-modale");
+      if (modale) modale.scrollTop = 0;
+      return;
+    }
     const avanti = e.target.closest(".conc-avanti");
     if (avanti) {
       const selRegione = document.getElementById("conc-regione");

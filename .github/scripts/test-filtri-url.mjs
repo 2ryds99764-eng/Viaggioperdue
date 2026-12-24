@@ -492,6 +492,128 @@ async function accettaCookie(pagina) {
     }
   }
 
+  // --- 12) concierge, «Lasciati ispirare»: scelta in evidenza, una domanda,
+  //     proposte a caso con ristorante e albergo nella stessa citta' (o un
+  //     Escape), mai la stessa due volte di fila; itinerari per la settimana;
+  //     indietro; dati chiesti solo dopo la risposta. Banner nascosto, senza clic. ---
+  {
+    const chiave = (c) => String(c || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+      .replace(/[’‘`´]/g, "'").replace(/\s+/g, " ").trim();
+    const ctxDati = { window: {} };
+    vm.createContext(ctxDati);
+    vm.runInContext(["dati.js", "itinerari.js", "escape.js"].map((f) => fs.readFileSync(f, "utf8")).join(";\n") + ";this.__T = T42;", ctxDati);
+    const ITINERARI = Object.keys(ctxDati.__T.itinerari || {}), ESCAPE = Object.keys(ctxDati.__T.escape || {});
+    const albergiPer = new Map();
+    DATI_HOTEL.forEach((h) => { const k = chiave(h.citta); albergiPer.set(k, (albergiPer.get(k) || 0) + 1); });
+    const ristPer = new Map();
+    DATI_GUIDA.forEach((r) => { const k = chiave(r.citta); ristPer.set(k, (ristPer.get(k) || 0) + 1); });
+    const LOCALITA = new Set([...ristPer.keys()].filter((k) => albergiPer.has(k)));
+    const nascondi = (contesto) => contesto.addInitScript(() => {
+      document.addEventListener("DOMContentLoaded", () => {
+        const s = document.createElement("style");
+        s.textContent = "#iubenda-cs-banner,.iubenda-cs-container,[id^=iubenda]{display:none!important}";
+        document.head.appendChild(s);
+      });
+    });
+    const leggiProposta = (pagina) => pagina.evaluate(() => {
+      const l = document.querySelector(".conc-luogo");
+      const sez = Array.from(document.querySelectorAll("#conc-corpo .conc-sezione + .conc-risultati"));
+      return {
+        chiave: l ? l.dataset.chiaveIspira : null,
+        nome: l ? l.querySelector(".conc-luogo-nome").textContent : null,
+        rist: sez[0] ? Array.from(sez[0].querySelectorAll(".conc-card-citta")).map((x) => x.textContent) : [],
+        alb: sez[1] ? Array.from(sez[1].querySelectorAll(".conc-card-citta")).map((x) => x.textContent) : [],
+        tutti: (document.querySelector("#conc-corpo .conc-tutti") || {}).getAttribute ? document.querySelector("#conc-corpo .conc-tutti").getAttribute("href") : null,
+        schede: document.querySelectorAll("#conc-corpo article.conc-card").length,
+        link: Array.from(document.querySelectorAll("#conc-corpo article.conc-card .btn--pieno")).map((a) => a.getAttribute("href")),
+      };
+    });
+
+    // 12a) fine settimana: 150 proposte di fila
+    {
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await nascondi(contesto);
+      const richieste = [];
+      pagina.on("request", (r) => { const m = r.url().match(/\/(guida|hotel|itinerari|escape)\.js(\?|$)/); if (m) richieste.push(m[1]); });
+      await pagina.goto(BASE + "/index.html", { waitUntil: "networkidle" });
+      verifica("12a) index.html: nessun file di dati all'apertura", richieste.length === 0, JSON.stringify(richieste));
+      await pagina.click("#conc-bottone");
+      const primo = await pagina.evaluate(() => {
+        const b = document.querySelector('.conc-opzione[data-tipo="ispira"]');
+        const altri = Array.from(document.querySelectorAll(".conc-opzioni .conc-opzione")).map((x) => x.dataset.tipo);
+        return { c: !!b, testo: b ? b.textContent : "", primo: b && b.compareDocumentPosition(document.querySelector(".conc-opzioni")) & Node.DOCUMENT_POSITION_FOLLOWING, altri };
+      });
+      verifica("12a) primo passo: «Lasciati ispirare» sopra le quattro scelte di sempre", primo.c && primo.testo.includes("Lasciati ispirare") && !!primo.primo && JSON.stringify(primo.altri) === JSON.stringify(["ristorante", "albergo", "itinerario", "escape"]), JSON.stringify(primo));
+      await pagina.click('.conc-opzione[data-tipo="ispira"]');
+      const domanda = await pagina.evaluate(() => Array.from(document.querySelectorAll("#conc-corpo [data-durata]")).map((b) => b.textContent));
+      verifica("12a) una sola domanda con due risposte", JSON.stringify(domanda) === JSON.stringify(["🧳Un fine settimana", "🗺️Più giorni"]), JSON.stringify(domanda));
+      verifica("12a) nessun file di dati prima della risposta", richieste.length === 0, JSON.stringify(richieste));
+      await pagina.click('[data-durata="weekend"]');
+      await pagina.waitForSelector(".conc-luogo", { timeout: 15000 });
+      verifica("12a) dopo «Un fine settimana»: guida.js, hotel.js ed escape.js, non itinerari.js",
+        ["guida", "hotel", "escape"].every((f) => richieste.includes(f)) && !richieste.includes("itinerari"), JSON.stringify(richieste));
+      let prima = null, ripetute = 0, sbagliate = [], luoghi = 0, escape = 0, conTutti = 0, oltre3 = 0;
+      const viste = new Set();
+      for (let i = 0; i < 150; i++) {
+        const p = await leggiProposta(pagina);
+        if (p.chiave === prima) ripetute++;
+        prima = p.chiave; viste.add(p.chiave);
+        if (p.chiave && p.chiave.startsWith("luogo:")) {
+          luoghi++;
+          const k = p.chiave.slice(6), nA = albergiPer.get(k) || 0;
+          const okLuogo = LOCALITA.has(k) && p.rist.length >= 1 && p.rist.length <= 3 && p.alb.length >= 1 && p.alb.length === Math.min(3, nA) &&
+            p.rist.concat(p.alb).every((c) => chiave(c) === k);
+          const okTutti = nA > 3 ? p.tutti === "hotel.html?citta=" + encodeURIComponent(DATI_HOTEL.find((h) => chiave(h.citta) === k).citta) : p.tutti === null;
+          if (nA > 3) { oltre3++; if (okTutti) conTutti++; }
+          if (!okLuogo || !okTutti) sbagliate.push(JSON.stringify(p));
+        } else if (p.chiave && p.chiave.startsWith("escape:")) {
+          escape++;
+          const slug = p.chiave.slice(7);
+          if (!ESCAPE.includes(slug) || p.schede !== 1 || p.link[0] !== "escape.html?e=" + encodeURIComponent(slug)) sbagliate.push(JSON.stringify(p));
+        } else sbagliate.push(JSON.stringify(p));
+        await pagina.click("#conc-corpo .conc-altra");
+      }
+      verifica("12a) 150 proposte: ogni localita' ha da 1 a 3 ristoranti e da 1 a 3 alberghi della stessa citta' (o e' un Escape valido)", sbagliate.length === 0, sbagliate.slice(0, 3).join(" || "));
+      verifica("12a) 150 proposte: nessuna ripetizione immediata", ripetute === 0, "ripetute: " + ripetute);
+      verifica("12a) 150 proposte: escono sia localita' (" + luoghi + ") sia Escape (" + escape + "), " + viste.size + " diverse", luoghi > 0 && escape > 0 && viste.size > 40, "");
+      verifica("12a) con piu' di 3 alberghi c'e' il link a hotel.html?citta= (" + conTutti + " su " + oltre3 + ")", conTutti === oltre3, "");
+      await pagina.click("#conc-corpo .conc-indietro");
+      const t1 = await pagina.textContent("#conc-corpo .conc-titolo");
+      await pagina.click("#conc-corpo .conc-indietro");
+      const t2 = await pagina.evaluate(() => !!document.querySelector('.conc-opzione[data-tipo="ispira"]'));
+      verifica("12a) indietro: dalla proposta alla domanda, poi al primo passo", t1 === "Quanto tempo hai?" && t2, "t1=" + t1);
+      verifica("12a) nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
+
+    // 12b) piu' giorni: solo itinerari.js, un itinerario pubblicato, mai lo stesso due volte di fila
+    {
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await nascondi(contesto);
+      const richieste = [];
+      pagina.on("request", (r) => { const m = r.url().match(/\/(guida|hotel|itinerari|escape)\.js(\?|$)/); if (m) richieste.push(m[1]); });
+      await pagina.goto(BASE + "/index.html", { waitUntil: "networkidle" });
+      await pagina.click("#conc-bottone");
+      await pagina.click('.conc-opzione[data-tipo="ispira"]');
+      await pagina.click('[data-durata="settimana"]');
+      await pagina.waitForSelector(".conc-luogo", { timeout: 15000 });
+      verifica("12b) dopo «Più giorni»: solo itinerari.js", JSON.stringify(richieste) === JSON.stringify(["itinerari"]), JSON.stringify(richieste));
+      let prima = null, ripetute = 0; const sbagliate = []; const viste = new Set();
+      for (let i = 0; i < 40; i++) {
+        const p = await leggiProposta(pagina);
+        if (p.chiave === prima) ripetute++;
+        prima = p.chiave; viste.add(p.chiave);
+        const slug = (p.chiave || "").replace(/^itinerario:/, "");
+        if (!(p.chiave || "").startsWith("itinerario:") || !ITINERARI.includes(slug) || p.schede !== 1 || p.link[0] !== "itinerario.html?i=" + encodeURIComponent(slug)) sbagliate.push(JSON.stringify(p));
+        await pagina.click("#conc-corpo .conc-altra");
+      }
+      verifica("12b) 40 proposte: sempre un itinerario pubblicato con la sua scheda", sbagliate.length === 0, sbagliate.slice(0, 3).join(" || "));
+      verifica("12b) 40 proposte: nessuna ripetizione immediata (" + viste.size + " diversi su " + ITINERARI.length + ")", ripetute === 0 && viste.size > 1, "ripetute: " + ripetute);
+      verifica("12b) nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
+  }
+
   await browser.close();
   console.log("");
   console.log("Asserzioni: " + ok + " superate, " + falliti + " fallite.");

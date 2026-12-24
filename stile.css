@@ -1070,6 +1070,34 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
 .conc-card-citta { font-family: var(--sans); font-size: 0.78rem; color: #5d6b82; }
 .conc-vuoto { text-align: center; color: #5d6b82; font-style: italic; padding: 20px 0 6px; }
 
+/* «Lasciati ispirare»: scelta in evidenza al primo passo e proposta */
+.conc-opzione--ispira {
+  width: 100%; flex-direction: row; justify-content: center; gap: 10px;
+  margin-bottom: 12px; padding: 16px 12px; font-size: 1.2rem;
+  background: var(--blu); border-color: var(--blu); color: var(--bianco);
+}
+.conc-opzione--ispira span { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.conc-opzione--ispira:hover { background: var(--blu-notte); border-color: var(--blu-notte); }
+.conc-luogo { text-align: center; margin: -8px 0 20px; }
+.conc-luogo-nome { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; color: var(--blu-notte); line-height: 1.15; }
+.conc-luogo-zona {
+  font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #5d6b82; margin-top: 6px;
+}
+.conc-sezione {
+  font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--blu); margin: 18px 0 10px;
+}
+.conc-tutti {
+  display: block; margin-top: 12px; text-align: center;
+  font-family: var(--sans); font-size: 0.78rem; color: var(--blu); text-decoration: underline;
+}
+.conc-tutti:hover { color: var(--blu-notte); }
+.conc-azioni-step--ispira .conc-indietro, .conc-azioni-step--ispira .conc-avanti { white-space: nowrap; }
+@media (max-width: 480px) {
+  .conc-azioni-step--ispira .conc-indietro, .conc-azioni-step--ispira .conc-avanti { padding: 11px 12px; letter-spacing: 0.1em; }
+}
+
 @media (max-width: 480px) {
   .conc-bottone { right: 16px; bottom: 16px; width: 52px; height: 52px; font-size: 1.4rem; }
   .conc-modale { padding: 34px 20px 24px; }
