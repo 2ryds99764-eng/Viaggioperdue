@@ -2735,7 +2735,7 @@ function costruisciConcierge() {
   }
   function renderPropostaIspira() {
     const p = stato.proposta;
-    let html = '<div class="conc-titolo">' + (stato.durata === "weekend" ? "Per un fine settimana" : "Per una settimana o più") + '</div>';
+    let html = '<div class="conc-titolo">' + (stato.durata === "weekend" ? "Per un fine settimana" : "Per più giorni") + '</div>';
     if (!p) {
       html += '<div class="conc-vuoto">Nessuna proposta disponibile. Riprova più tardi.</div>';
     } else if (p.tipo === "luogo") {
