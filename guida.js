@@ -5842,20 +5842,6 @@ var GUIDA=[
     "mappa": "Hofmannsthalstrasse 10, Zell am See, ZE"
   },
   {
-    "nome": "Obauer",
-    "indirizzo": "Markt 46",
-    "citta": "Werfen",
-    "provincia": "JO",
-    "prov": "JO",
-    "regione": "Austria",
-    "luogo": "Werfen (JO)",
-    "tel": "+43 6468 5212",
-    "telefono": "+43 6468 5212",
-    "web": "https://www.obauer.com/",
-    "note": "Gestito dalla famiglia Obauer, ai piedi del castello medievale di Hohenwerfen e della grotta di ghiaccio più grande al mondo 💎 👑",
-    "mappa": "Markt 46, Werfen, JO"
-  },
-  {
     "nome": "Silvio Nickol Gourmet Restaurant",
     "indirizzo": "Coburgbastei 4",
     "citta": "Vienna",
@@ -6022,20 +6008,6 @@ var GUIDA=[
     "web": "https://www.lechaletdelaforet.be/",
     "note": "Ai margini della foresta, lo chef Pascal Devalkeneer coltiva il proprio orto per una cucina di verità dai sapori sorprendentemente ricercati 💎 👑",
     "mappa": "Drève de Lorraine 43, Bruxelles, BEL"
-  },
-  {
-    "nome": "Menssa",
-    "indirizzo": "Avenue de Tervueren 453",
-    "citta": "Bruxelles",
-    "provincia": "BEL",
-    "prov": "BEL",
-    "regione": "Belgio",
-    "luogo": "Bruxelles (BEL)",
-    "tel": "+32 2 346 66 15",
-    "telefono": "+32 2 346 66 15",
-    "web": "https://www.menssa.be/",
-    "note": "Lo chef Christophe Hardiquest ha ricostruito un nuovo universo culinario, privilegiando un approccio interattivo con un imponente bancone-cucina 💎 👑",
-    "mappa": "Avenue de Tervueren 453, Bruxelles, BEL"
   },
   {
     "nome": "Nuance",
@@ -6962,20 +6934,6 @@ var GUIDA=[
     "mappa": "Spinhuisplein 1, Zwolle, NL"
   },
   {
-    "nome": "De Groene Lantaarn",
-    "indirizzo": "Gemeenteweg 364",
-    "citta": "Staphorst",
-    "provincia": "NL",
-    "prov": "NL",
-    "regione": "Paesi Bassi",
-    "luogo": "Staphorst (NL)",
-    "tel": "+31 522 463 116",
-    "telefono": "+31 522 463 116",
-    "web": "https://degroenelantaarn.com/",
-    "note": "Chef Jarno Eggen con la moglie Cindy Borger, in sala, due Stelle Michelin, durante la pandemia mantennero tutto lo staff con corsi di formazione settimanali 💎 👑",
-    "mappa": "Gemeenteweg 364, Staphorst, NL"
-  },
-  {
     "nome": "Inter Scaldes",
     "indirizzo": "Zandweg 2",
     "citta": "Kruiningen",
@@ -7044,20 +7002,6 @@ var GUIDA=[
     "web": "https://www.saintpierre.com.sg/",
     "note": "Aperto nel 2000 dallo chef belga Emmanuel Stroobant con la moglie Edina Hong, vista panoramica sul Marina Bay, due Stelle Michelin, unico membro di Singapore di Relais & Châteaux 💎 👑",
     "mappa": "1 Fullerton Road, Singapore, SG"
-  },
-  {
-    "nome": "Operakällaren",
-    "indirizzo": "Operahuset, Karl XII's Torg",
-    "citta": "Stoccolma",
-    "provincia": "SE",
-    "prov": "SE",
-    "regione": "Svezia",
-    "luogo": "Stoccolma (SE)",
-    "tel": "+46 8 676 58 01",
-    "telefono": "+46 8 676 58 01",
-    "web": "https://operakallaren.se/",
-    "note": "Aperto nel 1787 dentro l'Opera Reale, il ristorante nazionale svedese, cantina 'Nobiskällaren' con circa 2500 etichette, istituzione internazionale sotto Tore Wretman dal 1955 💎 👑",
-    "mappa": "Karl XII's Torg, Stoccolma, SE"
   },
   {
     "nome": "Sühring",
@@ -7400,7 +7344,6 @@ var GUIDA_REGPROV={
   ],
   "Austria": [
     "HA",
-    "JO",
     "KR",
     "LA",
     "S",
@@ -7459,9 +7402,6 @@ var GUIDA_REGPROV={
   ],
   "Singapore": [
     "SG"
-  ],
-  "Svezia": [
-    "SE"
   ],
   "Tailandia": [
     "TH"
