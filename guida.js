@@ -8033,9 +8033,9 @@ var GUIDA=[
     "prov": "F",
     "regione": "Francia",
     "luogo": "Parigi (F)",
-    "tel": "",
-    "telefono": "",
-    "web": "",
+    "tel": "+33 1 42 33 14 74",
+    "telefono": "+33 1 42 33 14 74",
+    "web": "https://restaurant-kei.fr/",
     "note": "Nel 1° arrondissement, chef Kei Kobayashi 💎",
     "mappa": "5 rue Coq Héron, Parigi, F"
   }
