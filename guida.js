@@ -5768,7 +5768,7 @@ var GUIDA=[
     "tel": "+49 2204 420",
     "telefono": "+49 2204 420",
     "web": "https://www.schlossbensberg.com/",
-    "note": "Nel castello dello Schloss Bensberg, lo chef Joachim Wissler spazia dai classici del territorio a ricette dal tocco personale 💎 👑",
+    "note": "Nel castello dello Schloss Bensberg, dal novembre 2025 la cucina è guidata da Dennis Kuckuck, a lungo sous chef di Joachim Wissler 💎 👑",
     "mappa": "Kadettenstraße, Bergisch Gladbach, GL"
   },
   {
@@ -5992,7 +5992,7 @@ var GUIDA=[
     "tel": "+32 2 374 31 63",
     "telefono": "+32 2 374 31 63",
     "web": "https://www.lavillalorraine.be/",
-    "note": "Sui bordi del Bois de la Cambre, lo chef Yves Mattagne propone due concept: un lounge bar ispirato ai suoi viaggi e il ristorante gastronomico 💎 👑",
+    "note": "Sui bordi del Bois de la Cambre, dal 2026 in cucina c'è Ruben Christiaens, con una sola carta al posto della doppia proposta lounge e gastronomica 💎 👑",
     "mappa": "Avenue du Vivier d'Oie 75, Bruxelles, BEL"
   },
   {
@@ -7098,7 +7098,7 @@ var GUIDA=[
     "tel": "+39 0435 469070",
     "telefono": "+39 0435 469070",
     "web": "https://www.ristorantelaite.com",
-    "note": "In due antiche stube di legno, chef Fabrizia Meroi con il marito Roberto Brovedani e la figlia Elena in sala, una Stella Michelin, il nome in sappadino significa «un prato al sole» 💎 ⛰️",
+    "note": "In due antiche stube di legno, chef Fabrizia Meroi con la figlia Elena in sala, una Stella Michelin, il nome in sappadino significa «un prato al sole» 💎 ⛰️",
     "mappa": "Borgata Hoffe 10, Sappada, UD"
   },
   {
