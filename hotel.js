@@ -4944,7 +4944,7 @@ var HOTEL=[
     "telefono": "+33 5 58 05 06 07",
     "cellulare": "",
     "email": "reservation@lespresdeugenie.com",
-    "web": "https://lespresdeugenie.com/les-chambres/",
+    "web": "https://lespresdeugenie.com/",
     "note": "La casa della famiglia Guérard, nelle Landes",
     "mappa": "334 rue René Vielle, Eugénie-les-Bains, F"
   },
@@ -4960,7 +4960,7 @@ var HOTEL=[
     "telefono": "+33 5 58 47 70 25",
     "cellulare": "",
     "email": "relaisdelaposte@coussau.com",
-    "web": "https://www.relaisposte.com/fr/chambres-suites-et-appartements.html",
+    "web": "https://www.relaisposte.com/fr/",
     "note": "Nelle Landes, con parco",
     "mappa": "24 avenue de Maremne, Magescq, F"
   },
@@ -4992,7 +4992,7 @@ var HOTEL=[
     "telefono": "+33 4 50 23 07 90",
     "cellulare": "",
     "email": "artisanculinaire@closdessens.com",
-    "web": "https://closdessens.com/rever",
+    "web": "https://closdessens.com/",
     "note": "Sulle alture di Annecy",
     "mappa": "13 rue Jean Mermoz, Annecy, F"
   },
@@ -5008,7 +5008,7 @@ var HOTEL=[
     "telefono": "+33 3 26 84 64 64",
     "cellulare": "",
     "email": "infos@assiettechampenoise.com",
-    "web": "https://www.assiettechampenoise.com/hotel/",
+    "web": "https://www.assiettechampenoise.com/",
     "note": "Alle porte di Reims",
     "mappa": "40 avenue Paul Vaillant Couturier, Tinqueux, F"
   },
@@ -5040,7 +5040,7 @@ var HOTEL=[
     "telefono": "+33 3 88 71 98 98",
     "cellulare": "",
     "email": "reservation@villarenelalique.com",
-    "web": "https://villarenelalique.com/fr/hebergement/hotel-5-etoilesles-suites-de-luxe.html",
+    "web": "https://villarenelalique.com/fr/",
     "note": "La villa di René Lalique, in Alsazia",
     "mappa": "18 rue Bellevue, Wingen-sur-Moder, F"
   },
@@ -5088,7 +5088,7 @@ var HOTEL=[
     "telefono": "+33 2 40 21 54 72",
     "cellulare": "",
     "email": "",
-    "web": "https://www.annedebretagne.com/lhotel/",
+    "web": "https://www.annedebretagne.com/",
     "note": "Affacciato sull'Atlantico",
     "mappa": "163 boulevard de la Tara, La Plaine-sur-Mer, F"
   }
