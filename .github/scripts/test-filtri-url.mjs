@@ -507,7 +507,16 @@ async function accettaCookie(pagina) {
     DATI_HOTEL.forEach((h) => { const k = chiave(h.citta); albergiPer.set(k, (albergiPer.get(k) || 0) + 1); });
     const ristPer = new Map();
     DATI_GUIDA.forEach((r) => { const k = chiave(r.citta); ristPer.set(k, (ristPer.get(k) || 0) + 1); });
-    const LOCALITA = new Set([...ristPer.keys()].filter((k) => albergiPer.has(k)));
+    // classificazione del campo regione, letta da motore.js (fine settimana: solo Europa)
+    const sorgenteMotore = fs.readFileSync("motore.js", "utf8");
+    const elenco = (nome) => vm.runInNewContext(sorgenteMotore.match(new RegExp("const " + nome + " = (\\[[\\s\\S]*?\\]);"))[1]);
+    const ITALIA = elenco("REGIONI_ITALIA"), EUROPA = elenco("PAESI_EUROPA"), FUORI = elenco("PAESI_FUORI_EUROPA");
+    const europea = (reg) => ITALIA.includes(reg) || EUROPA.includes(reg);
+    const regionePer = new Map();
+    DATI_GUIDA.forEach((r) => { const k = chiave(r.citta); if (!regionePer.has(k)) regionePer.set(k, new Set()); regionePer.get(k).add(r.regione); });
+    DATI_HOTEL.forEach((h) => { const k = chiave(h.citta); if (!regionePer.has(k)) regionePer.set(k, new Set()); regionePer.get(k).add(h.regione); });
+    const TUTTE = [...ristPer.keys()].filter((k) => albergiPer.has(k));
+    const LOCALITA = new Set(TUTTE.filter((k) => [...regionePer.get(k)].every(europea)));
     const nascondi = (contesto) => contesto.addInitScript(() => {
       document.addEventListener("DOMContentLoaded", () => {
         const s = document.createElement("style");
@@ -528,6 +537,39 @@ async function accettaCookie(pagina) {
         link: Array.from(document.querySelectorAll("#conc-corpo article.conc-card .btn--pieno")).map((a) => a.getAttribute("href")),
       };
     });
+
+    // 12c) classificazione e elenco completo delle localita' estraibili
+    {
+      const valori = [...new Set(DATI_GUIDA.concat(DATI_HOTEL).map((x) => x.regione).concat(ESCAPE.map((k) => ctxDati.__T.escape[k].regione)))];
+      const nonClassificati = valori.filter((r) => !ITALIA.includes(r) && !EUROPA.includes(r) && !FUORI.includes(r));
+      const doppi = valori.filter((r) => [ITALIA, EUROPA, FUORI].filter((l) => l.includes(r)).length > 1);
+      verifica("12c) ogni valore di regione nei dati (" + valori.length + ") e' classificato europeo o extraeuropeo, una volta sola",
+        nonClassificati.length === 0 && doppi.length === 0, "non classificati: " + JSON.stringify(nonClassificati) + " doppi: " + JSON.stringify(doppi));
+      verifica("12c) gli Escape sono tutti in Europa", ESCAPE.every((k) => europea(ctxDati.__T.escape[k].regione)), "");
+      const { contesto, pagina, erroriConsole } = await nuovoContesto(browser);
+      await nascondi(contesto);
+      await pagina.goto(BASE + "/index.html", { waitUntil: "networkidle" });
+      await pagina.click("#conc-bottone");
+      await pagina.click('.conc-opzione[data-tipo="ispira"]');
+      await pagina.click('[data-durata="weekend"]');
+      await pagina.waitForSelector(".conc-luogo", { timeout: 15000 });
+      const elencoPagina = await pagina.evaluate(() => localitaFineSettimana().map((l) => ({
+        chiave: l.chiave, regione: l.regione, regioni: Array.from(new Set(l.ristoranti.concat(l.alberghi).map((x) => x.regione))),
+        citta: Array.from(new Set(l.ristoranti.concat(l.alberghi).map((x) => chiaveCitta(x.citta)))), r: l.ristoranti.length, a: l.alberghi.length })));
+      const fuori = elencoPagina.filter((l) => !l.regioni.every(europea));
+      const incomplete = elencoPagina.filter((l) => l.r < 1 || l.a < 1 || l.citta.length !== 1 || "luogo:" + l.citta[0] !== l.chiave);
+      const chiaviPagina = elencoPagina.map((l) => l.chiave.slice(6)).sort();
+      const chiaviAttese = [...LOCALITA].sort();
+      verifica("12c) elenco completo: " + elencoPagina.length + " localita' estraibili = " + chiaviAttese.length + " contate dai dati (su " + TUTTE.length + " prima del filtro)",
+        JSON.stringify(chiaviPagina) === JSON.stringify(chiaviAttese), "in piu': " + chiaviPagina.filter((k) => !LOCALITA.has(k)).join(",") + " mancanti: " + chiaviAttese.filter((k) => !chiaviPagina.includes(k)).join(","));
+      verifica("12c) elenco completo: nessuna localita' fuori d'Europa", fuori.length === 0, JSON.stringify(fuori));
+      verifica("12c) elenco completo: ogni localita' ha almeno un ristorante e un albergo della stessa citta'", incomplete.length === 0, JSON.stringify(incomplete));
+      const esclusi = TUTTE.filter((k) => !LOCALITA.has(k));
+      verifica("12c) escluse dal filtro solo localita' con regione extraeuropea (" + esclusi.join(", ") + ")",
+        esclusi.length > 0 && esclusi.every((k) => [...regionePer.get(k)].some((r) => FUORI.includes(r))), "");
+      verifica("12c) nessun errore console", erroriConsole.length === 0, erroriConsole.join(" | "));
+      await contesto.close();
+    }
 
     // 12a) fine settimana: 150 proposte di fila
     {

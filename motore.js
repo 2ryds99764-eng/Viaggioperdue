@@ -1893,6 +1893,42 @@ function btnDoveDormire(citta) {
   const trovata = mappa.get(chiaveCitta(citta));
   return trovata ? '<a class="btn btn-dormire" href="hotel.html?citta=' + encodeURIComponent(trovata) + '">Dove dormire</a>' : "";
 }
+/* «Lasciati ispirare», fine settimana: classificazione del campo regione e
+   localita' estraibili. Ogni valore di regione presente nei dati deve stare in
+   uno dei tre elenchi (lo controlla test-filtri-url); un valore sconosciuto non
+   e' considerato europeo e la localita' resta fuori. */
+const REGIONI_ITALIA = ["Abruzzo", "Basilicata", "Calabria", "Campania", "Emilia-Romagna", "Friuli-Venezia Giulia",
+  "Lazio", "Liguria", "Lombardia", "Marche", "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana",
+  "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto"];
+const PAESI_EUROPA = ["Austria", "Belgio", "Bulgaria", "Croazia", "Francia", "Germania", "Grecia", "Inghilterra",
+  "Lussemburgo", "Monaco", "Paesi Bassi", "Portogallo", "Russia", "Scozia", "Spagna", "Svizzera"];
+const PAESI_FUORI_EUROPA = ["Canada", "Cina", "Giappone", "Hong Kong", "Indonesia", "Marocco", "Perù", "Singapore",
+  "Stati Uniti", "Tailandia"];
+function regioneEuropea(regione) {
+  return REGIONI_ITALIA.indexOf(regione) !== -1 || PAESI_EUROPA.indexOf(regione) !== -1;
+}
+/* localita' con almeno un ristorante e almeno un albergo nella stessa citta'
+   (chiaveCitta), solo in Europa; servono GUIDA e HOTEL gia' caricati */
+function localitaFineSettimana() {
+  const alberghi = new Map();
+  (window.HOTEL || []).forEach(function (h) {
+    const k = chiaveCitta(h.citta);
+    if (!k) return;
+    if (!alberghi.has(k)) alberghi.set(k, []);
+    alberghi.get(k).push(h);
+  });
+  const luoghi = new Map();
+  (window.GUIDA || []).forEach(function (r) {
+    const k = chiaveCitta(r.citta);
+    if (!k || !alberghi.has(k)) return;
+    if (!luoghi.has(k)) luoghi.set(k, { tipo: "luogo", chiave: "luogo:" + k, citta: alberghi.get(k)[0].citta, regione: r.regione, ristoranti: [], alberghi: alberghi.get(k) });
+    luoghi.get(k).ristoranti.push(r);
+  });
+  return Array.from(luoghi.values()).filter(function (l) {
+    return regioneEuropea(l.regione) && l.alberghi.every(function (h) { return regioneEuropea(h.regione); });
+  });
+}
+
 /* attributo da mettere sull'<article> della scheda di un ristorante */
 function attrCittaRistorante(r) {
   return r.citta ? ' data-citta-rist="' + esc(r.citta) + '"' : "";
@@ -2668,10 +2704,8 @@ function costruisciConcierge() {
      almeno un albergo nella stessa citta' (chiaveCitta, come «Dove dormire»)
      oppure un Escape, tutti con la stessa probabilita'. Settimana o piu': un
      itinerario. «Un'altra proposta» non ripete quella appena mostrata. I file
-     di dati si chiedono solo dopo la risposta. */
-  const REGIONI_ITALIA = ["Abruzzo", "Basilicata", "Calabria", "Campania", "Emilia-Romagna", "Friuli-Venezia Giulia",
-    "Lazio", "Liguria", "Lombardia", "Marche", "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana",
-    "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto"];
+     di dati si chiedono solo dopo la risposta. Le localita' del fine
+     settimana sono solo europee (localitaFineSettimana, fuori dal concierge). */
   let poolIspira = { weekend: null, settimana: null };
   let ultimaIspira = { weekend: null, settimana: null };
   function mescola(a) {
@@ -2682,29 +2716,12 @@ function costruisciConcierge() {
     }
     return m;
   }
-  function localitaWeekend() {
-    const alberghi = new Map();
-    (window.HOTEL || []).forEach(function (h) {
-      const k = chiaveCitta(h.citta);
-      if (!k) return;
-      if (!alberghi.has(k)) alberghi.set(k, []);
-      alberghi.get(k).push(h);
-    });
-    const luoghi = new Map();
-    (window.GUIDA || []).forEach(function (r) {
-      const k = chiaveCitta(r.citta);
-      if (!k || !alberghi.has(k)) return;
-      if (!luoghi.has(k)) luoghi.set(k, { tipo: "luogo", chiave: "luogo:" + k, citta: alberghi.get(k)[0].citta, regione: r.regione, ristoranti: [], alberghi: alberghi.get(k) });
-      luoghi.get(k).ristoranti.push(r);
-    });
-    return Array.from(luoghi.values());
-  }
   function poolWeekend() {
     if (!poolIspira.weekend) {
       const escape = Object.keys(T42.escape || {}).map(function (k) {
         return { tipo: "escape", chiave: "escape:" + k, escape: Object.assign({ chiave: k }, T42.escape[k]) };
       });
-      poolIspira.weekend = localitaWeekend().concat(escape);
+      poolIspira.weekend = localitaFineSettimana().concat(escape);
     }
     return poolIspira.weekend;
   }
