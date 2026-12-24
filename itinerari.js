@@ -343,7 +343,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         {
           zona: "Paestum", notti: "due notti",
           strutture: [
-            { nome: "Tenuta Duca Marigliano", contatto: "Via Tavernelle 86, Paestum, tel. 0828 721297", testo: "Dimora nobiliare dell'Ottocento restaurata, di fronte alla Porta Aurea, con il ristorante interno Casa Coloni dello chef Luigi Coppola." },
+            { nome: "Tenuta Duca Marigliano", contatto: "Via Tavernelle 86, Paestum, tel. 0828 721297", testo: "Dimora nobiliare dell'Ottocento restaurata, di fronte alla Porta Aurea, con il ristorante interno Casa Coloni." },
             { nome: "Boutique Hotel Esplanade", contatto: "Via Poseidonia 291, tel. 0828 851005", testo: "Dal 1980, gestione Pagano, giardino e piscina tra la pineta." }
           ]
         },
@@ -357,7 +357,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
           zona: "Aquara e gli Alburni", notti: "due notti",
           strutture: [
             { nome: "Agriturismo Il Marchese", contatto: "Aquara, 3 km dal centro", testo: "Crocevia fra la Valle del Calore e gli Alburni, quattro camere confortevoli." },
-            { nome: "Agriturismo Villa Vea", contatto: "Aquara", testo: "Circondato da giardini, vista sul Parco Nazionale del Cilento, piscina all'aperto." }
+            { nome: "Agriturismo Villa Vea", contatto: "Bellosguardo, vicino ad Aquara", testo: "Circondato da giardini, vista sul Parco Nazionale del Cilento, piscina all'aperto." }
           ]
         }
       ],
@@ -772,7 +772,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         {
           zona: "Vezza d'Alba", notti: "una notte",
           strutture: [
-            { nome: "Le Cicale", contatto: "tel. - · roeroturismo.it", testo: "Tre camere doppie con bagno privato, gestite dalla signora Maria: colazione con marmellate e torte fatte in casa, miele di produzione propria, servita in giardino nella bella stagione." },
+            { nome: "Le Cicale", contatto: "Via Montaldo Roero 46, tel. 0173 65070 · roeroturismo.it", testo: "Tre camere doppie con bagno privato, gestite dalla signora Maria: colazione con marmellate e torte fatte in casa, miele di produzione propria, servita in giardino nella bella stagione." },
             { nome: "Agriturismo Il Pedaggio", contatto: "Strada Pedaggio 7/B, Guarene, tel. 0173 212673", testo: "Cascina secentesca ristrutturata ai piedi della collina di Guarene, con piscina e prodotti dell'azienda agricola a colazione." }
           ]
         },
@@ -780,7 +780,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
           zona: "Bossolasco e Alta Langa", notti: "due notti",
           strutture: [
             { nome: "Cascina Facelli", contatto: "Bossolasco · cascinafacelli.com", testo: "Bed & breakfast raffinato immerso nel silenzio dell'Alta Langa, piscina privata, a 30 minuti dal mare ligure e da Alba." },
-            { nome: "La Panoramica", contatto: "Bossolasco", testo: "Ventitré camere doppie e una suite, gestione della famiglia Albarello da oltre trent'anni, cucina tradizionale in loco." },
+            { nome: "La Panoramica", contatto: "Bossolasco, tel. 0173 793401", testo: "Ventitré camere doppie e una suite, gestione della famiglia Albarello da oltre trent'anni, cucina tradizionale in loco. Aperta da aprile a novembre." },
             { nome: "Casa di Langa", contatto: "Località Talloria 1, Cerretto Langhe · casadilanga.com", testo: "Boutique hotel cinque stelle con spa e piscina panoramica, per chi cerca un soggiorno più curato nella stessa zona." }
           ]
         },
