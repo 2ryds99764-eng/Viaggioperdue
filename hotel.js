@@ -4785,7 +4785,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "reservation@chevredor.com",
     "web": "https://www.chevredor.com/",
-    "note": "Nel borgo medievale di Èze, vista sul Mediterraneo",
+    "note": "Nel borgo medievale di Èze, vista sul Mediterraneo 🌄 ♥️",
     "mappa": "Château de La Chèvre d'Or, Èze, F"
   },
   {
@@ -4801,7 +4801,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@lafauriepeyragueylalique.com",
     "web": "https://www.lafauriepeyragueylalique.com/sejourner/lhotel/",
-    "note": "Nello Château Lafaurie-Peyraguey, tra le vigne di Sauternes",
+    "note": "Nello Château Lafaurie-Peyraguey, tra le vigne di Sauternes 🌳 ♥️",
     "mappa": "1707 route des Gourgues, Bommes, F"
   },
   {
@@ -4817,7 +4817,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@lescrayeres.com",
     "web": "https://lescrayeres.com/fr/",
-    "note": "Dimora in stile classico francese, in Champagne",
+    "note": "Dimora in stile classico francese, in Champagne ♥️",
     "mappa": "64 boulevard Henry Vasnier, Reims, F"
   },
   {
@@ -4833,7 +4833,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@fleurdeloire.com",
     "web": "https://fleurdeloire.com/fr/",
-    "note": "In un edificio del Seicento sulla riva della Loira",
+    "note": "In un edificio del Seicento sulla riva della Loira ♥️",
     "mappa": "26 quai Villebois Mareuil, Blois, F"
   },
   {
@@ -4849,7 +4849,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@floconsdesel.com",
     "web": "https://www.floconsdesel.com/fr/",
-    "note": "Sopra Megève, con spa",
+    "note": "Sopra Megève, con spa ⛰️ 🌳 🌄 ♥️",
     "mappa": "1775 route du Leutaz, Megève, F"
   },
   {
@@ -4865,7 +4865,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "reservation@georgesblanc.com",
     "web": "https://www.georgesblanc.com/fr/hotellerie/hotel-5-etoiles-georges-blanc.html",
-    "note": "Nel villaggio di Vonnas, con spa",
+    "note": "Nel villaggio di Vonnas, con spa 👑 ♥️",
     "mappa": "Georges Blanc Parc & Spa, Vonnas, F"
   },
   {
@@ -4881,7 +4881,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@hoteldesberges.com",
     "web": "https://www.auberge-de-l-ill.com/fr/hoteldesberges/chambres.html",
-    "note": "Della famiglia dell'Auberge de l'Ill, a Illhaeusern",
+    "note": "Della famiglia dell'Auberge de l'Ill, a Illhaeusern 👑 ♥️",
     "mappa": "4 rue de Collonges au Mont d'Or, Illhaeusern, F"
   },
   {
@@ -4897,7 +4897,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.baumaniere.com/",
-    "note": "Ai piedi del borgo di Les Baux-de-Provence, con spa",
+    "note": "Ai piedi del borgo di Les Baux-de-Provence, con spa 👑 ♥️",
     "mappa": "Baumanière Hôtel & Spa, Les Baux-de-Provence, F"
   },
   {
@@ -4913,7 +4913,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@hoteldepavie.com",
     "web": "https://hoteldepavie.com/",
-    "note": "Nel cuore di Saint-Émilion",
+    "note": "Nel cuore di Saint-Émilion ♥️",
     "mappa": "5 place du Clocher, Saint-Émilion, F"
   },
   {
@@ -4929,7 +4929,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@bernard-loiseau.com",
     "web": "https://www.bernard-loiseau.com/fr/",
-    "note": "In Borgogna, con spa",
+    "note": "In Borgogna, con spa 👑 ♥️",
     "mappa": "2 avenue Bernard Loiseau, Saulieu, F"
   },
   {
@@ -4945,7 +4945,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "reservation@lespresdeugenie.com",
     "web": "https://lespresdeugenie.com/",
-    "note": "La casa della famiglia Guérard, nelle Landes",
+    "note": "La casa della famiglia Guérard, nelle Landes 👑 ♥️",
     "mappa": "334 rue René Vielle, Eugénie-les-Bains, F"
   },
   {
@@ -4961,7 +4961,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "relaisdelaposte@coussau.com",
     "web": "https://www.relaisposte.com/fr/",
-    "note": "Nelle Landes, con parco",
+    "note": "Nelle Landes, con parco ♥️",
     "mappa": "24 avenue de Maremne, Magescq, F"
   },
   {
@@ -4977,7 +4977,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "reception@lameloise.fr",
     "web": "https://www.lameloise.fr/hotel-lameloise/",
-    "note": "In un antico relais di posta, in Borgogna",
+    "note": "In un antico relais di posta, in Borgogna 👑 ♥️",
     "mappa": "36 place d'Armes, Chagny, F"
   },
   {
@@ -4993,7 +4993,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "artisanculinaire@closdessens.com",
     "web": "https://closdessens.com/",
-    "note": "Sulle alture di Annecy",
+    "note": "Sulle alture di Annecy 🌄 ♥️",
     "mappa": "13 rue Jean Mermoz, Annecy, F"
   },
   {
@@ -5009,7 +5009,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "infos@assiettechampenoise.com",
     "web": "https://www.assiettechampenoise.com/",
-    "note": "Alle porte di Reims",
+    "note": "Alle porte di Reims ♥️",
     "mappa": "40 avenue Paul Vaillant Couturier, Tinqueux, F"
   },
   {
@@ -5025,7 +5025,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.bras.fr/lhotel-du-suquet/",
-    "note": "Sull'altopiano dell'Aubrac",
+    "note": "Sull'altopiano dell'Aubrac ⛰️ 🌳 🌄 ♥️",
     "mappa": "Le Suquet, Laguiole, F"
   },
   {
@@ -5041,7 +5041,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "reservation@villarenelalique.com",
     "web": "https://villarenelalique.com/fr/",
-    "note": "La villa di René Lalique, in Alsazia",
+    "note": "La villa di René Lalique, in Alsazia ♥️",
     "mappa": "18 rue Bellevue, Wingen-sur-Moder, F"
   },
   {
@@ -5057,7 +5057,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@pic-valence.com",
     "web": "https://www.anne-sophie-pic.com/lhotel-pic",
-    "note": "La casa di Anne-Sophie Pic",
+    "note": "La casa di Anne-Sophie Pic 👑 ♥️",
     "mappa": "285 avenue Victor Hugo, Valence, F"
   },
   {
@@ -5073,7 +5073,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@villagrandvoile.com",
     "web": "https://christophercoutanceau.com/fr/hotel-la-villa-grand-voile.html",
-    "note": "In una casa d'armatore del Settecento, vicino al Vieux Port",
+    "note": "In una casa d'armatore del Settecento, vicino al Vieux Port ♥️",
     "mappa": "12 rue de la Cloche, La Rochelle, F"
   },
   {
@@ -5089,7 +5089,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.annedebretagne.com/",
-    "note": "Affacciato sull'Atlantico",
+    "note": "Affacciato sull'Atlantico 🏖️ 🌄 ♥️",
     "mappa": "163 boulevard de la Tara, La Plaine-sur-Mer, F"
   },
   {
@@ -5105,7 +5105,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@lechambard.fr",
     "web": "https://www.lechambard.fr/fr/",
-    "note": "Nel centro di Kaysersberg, in Alsazia",
+    "note": "Nel centro di Kaysersberg, in Alsazia ♥️",
     "mappa": "9-13 rue du Général de Gaulle, Kaysersberg, F"
   },
   {
@@ -5121,7 +5121,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@alexandrecouillon.com",
     "web": "https://www.alexandrecouillon.com/fr/rever.html",
-    "note": "Camere nella Maison Moizeau, sull'isola di Noirmoutier",
+    "note": "Camere nella Maison Moizeau, sull'isola di Noirmoutier ♥️",
     "mappa": "La Marine Alexandre Couillon, Noirmoutier"
   },
   {
@@ -5137,7 +5137,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@hotelbalzac.paris",
     "web": "https://www.hotelbalzac.paris/",
-    "note": "Vicino agli Champs-Élysées",
+    "note": "Vicino agli Champs-Élysées ♥️",
     "mappa": "6 rue Balzac, Parigi, F"
   },
   {
@@ -5153,7 +5153,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.splendideroyal.fr/",
-    "note": "Nell'ottavo arrondissement",
+    "note": "Nell'ottavo arrondissement ♥️",
     "mappa": "18 rue du Cirque, Parigi, F"
   },
   {
@@ -5169,7 +5169,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@relais-christine.com",
     "web": "https://www.relais-christine.com/",
-    "note": "A Saint-Germain-des-Prés",
+    "note": "A Saint-Germain-des-Prés ♥️",
     "mappa": "3 rue Christine, Parigi, F"
   },
   {
@@ -5185,7 +5185,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@saint-james-paris.com",
     "web": "https://www.saint-james-paris.com/",
-    "note": "Nel sedicesimo arrondissement, con giardino",
+    "note": "Nel sedicesimo arrondissement, con giardino ♥️",
     "mappa": "5 place du Chancelier Adenauer, Parigi, F"
   },
   {
@@ -5201,7 +5201,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@bergeries-palombaggia.com",
     "web": "https://hotel-palombaggia.com/fr/",
-    "note": "Vicino alla spiaggia di Palombaggia",
+    "note": "Vicino alla spiaggia di Palombaggia 🏖️ ♥️",
     "mappa": "Les Bergeries de Palombaggia, Porto-Vecchio, F"
   },
   {
@@ -5217,7 +5217,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@hsg-megeve.com",
     "web": "https://www.hotelsaintgeorges-megeve.com/",
-    "note": "Nel centro di Megève",
+    "note": "Nel centro di Megève ⛰️ ♥️",
     "mappa": "159 rue Monseigneur Conseil, Megève, F"
   },
   {
@@ -5233,7 +5233,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.beauvallon.com/villa-florentine-lyon",
-    "note": "Sulla collina di Fourvière, vista sulla città",
+    "note": "Sulla collina di Fourvière, vista sulla città 🌄 ♥️",
     "mappa": "25 montée Saint-Barthélémy, Lione, F"
   },
   {
@@ -5249,7 +5249,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@lagrenouillere.fr",
     "web": "https://www.lagrenouillere.fr/",
-    "note": "Capanne nel giardino",
+    "note": "Capanne nel giardino 🌳 ♥️",
     "mappa": "19 rue de la Grenouillère, La Madelaine-sous-Montreuil, F"
   },
   {
@@ -5265,7 +5265,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@bellevue.it",
     "web": "https://www.bellevue.it/",
-    "note": "A picco sul mare, con vista sul golfo di Napoli",
+    "note": "A picco sul mare, con vista sul golfo di Napoli 🌅 🌄 ♥️",
     "mappa": "Piazza della Vittoria 5, Sorrento, NA"
   },
   {
@@ -5281,7 +5281,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@davittorio.com",
     "web": "https://www.davittorio.com/hotel/la-dimora/",
-    "note": "La casa della famiglia Cerea, nella campagna bergamasca",
+    "note": "La casa della famiglia Cerea, nella campagna bergamasca 👑 ♥️",
     "mappa": "Via Cantalupa 17, Brusaporto, BG"
   },
   {
@@ -5297,7 +5297,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@donalfonso.com",
     "web": "https://www.donalfonso.com/",
-    "note": "Con arredi della famiglia Iaccarino, fra i due golfi",
+    "note": "Con arredi della famiglia Iaccarino, fra i due golfi 👑 ♥️",
     "mappa": "Corso Sant'Agata 11/13, Sant'Agata sui Due Golfi, NA"
   },
   {
@@ -5313,7 +5313,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@grandhotelparkers.it",
     "web": "https://www.grandhotelparkers.it/",
-    "note": "Sul corso Vittorio Emanuele, con vista sul golfo",
+    "note": "Sul corso Vittorio Emanuele, con vista sul golfo 👑 🌄 ♥️",
     "mappa": "Corso Vittorio Emanuele 135, Napoli, NA"
   },
   {
@@ -5329,7 +5329,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@ilfalconiere.it",
     "web": "https://www.ilfalconiere.it/",
-    "note": "Dimora di campagna vicino a Cortona",
+    "note": "Dimora di campagna vicino a Cortona 🌳 ♥️",
     "mappa": "Località San Martino a Bocena 370, Cortona, AR"
   },
   {
@@ -5345,7 +5345,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@plazaederussie.com",
     "web": "https://www.plazaederussie.com/",
-    "note": "Sul lungomare di Viareggio",
+    "note": "Sul lungomare di Viareggio 🏖️ ♥️",
     "mappa": "Piazza Massimo D'Azeglio 1, Viareggio, LU"
   },
   {
@@ -5361,7 +5361,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@caesar-augustus.com",
     "web": "https://www.caesar-augustus.com/",
-    "note": "A strapiombo sul mare, con vista sul golfo di Napoli",
+    "note": "A strapiombo sul mare, con vista sul golfo di Napoli 🌄 ♥️",
     "mappa": "Via G. Orlandi 4, Anacapri, NA"
   }
 ];
