@@ -229,7 +229,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         ],
         note: [
           "Si dorme a Paestum (prima delle due notti), alla Tenuta Duca Marigliano.",
-          "Cena - Casa Coloni (il ristorante interno alla Tenuta) oppure La Pergola, Capaccio.",
+          "Cena - La Pergola, Capaccio.",
           "Da prenotare - degustazione a Tenuta Vannulo, tel. 0828 727894."
         ],
         ristoranti: ["Tenuta Vannulo", "La Pergola"],
