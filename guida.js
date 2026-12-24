@@ -7867,7 +7867,7 @@ var GUIDA=[
     "luogo": "Parigi (F)",
     "tel": "",
     "telefono": "",
-    "web": "",
+    "web": "https://www.dorchestercollection.com/paris/hotel-plaza-athenee/dining/la-grande-table-du-plaza-athenee",
     "note": "All'Hôtel Plaza Athénée, chef Jocelyn Herland 💎",
     "mappa": "25 avenue Montaigne, Parigi, F"
   },
