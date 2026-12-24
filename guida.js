@@ -7368,7 +7368,7 @@ var GUIDA=[
     "mappa": "5 place du Clocher, Saint-Émilion, F"
   },
   {
-    "nome": "Le Pressoir d'Argent",
+    "nome": "Le Pressoir d'Argent Gordon Ramsay",
     "indirizzo": "Place de la Comédie",
     "citta": "Bordeaux",
     "provincia": "F",
@@ -7379,7 +7379,7 @@ var GUIDA=[
     "telefono": "+33 5 57 30 44 44",
     "web": "https://bordeaux.intercontinental.com/le-pressoir-dargent-gordon-ramsay/",
     "note": "All'InterContinental Le Grand Hôtel, la tavola di Gordon Ramsay 💎",
-    "mappa": "Place de la Comédie, Bordeaux, F"
+    "mappa": "Bordeaux, F"
   }
 ];
 var GUIDA_REGPROV={
