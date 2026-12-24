@@ -4786,7 +4786,7 @@ var HOTEL=[
     "email": "reservation@chevredor.com",
     "web": "https://www.chevredor.com/",
     "note": "Nel borgo medievale di Èze, vista sul Mediterraneo",
-    "mappa": "Èze, F"
+    "mappa": "Château de La Chèvre d'Or, Èze, F"
   },
   {
     "nome": "Lafaurie-Peyraguey Hôtel Lalique",
@@ -4866,7 +4866,7 @@ var HOTEL=[
     "email": "reservation@georgesblanc.com",
     "web": "https://www.georgesblanc.com/fr/hotellerie/hotel-5-etoiles-georges-blanc.html",
     "note": "Nel villaggio di Vonnas, con spa",
-    "mappa": "Vonnas, F"
+    "mappa": "Georges Blanc Parc & Spa, Vonnas, F"
   },
   {
     "nome": "Hôtel des Berges",
@@ -4898,7 +4898,7 @@ var HOTEL=[
     "email": "",
     "web": "https://www.baumaniere.com/",
     "note": "Ai piedi del borgo di Les Baux-de-Provence, con spa",
-    "mappa": "Les Baux-de-Provence, F"
+    "mappa": "Baumanière Hôtel & Spa, Les Baux-de-Provence, F"
   },
   {
     "nome": "Hôtel de Pavie",
