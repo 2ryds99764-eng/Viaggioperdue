@@ -355,18 +355,18 @@ var HOTEL=[
   {
     "nome": "Connaught Hotel",
     "indirizzo": "Carlos Place Mayfair",
-    "citta": "London",
+    "citta": "Londra",
     "provincia": "GB",
     "prov": "GB",
     "regione": "Inghilterra",
-    "luogo": "London (GB)",
+    "luogo": "Londra (GB)",
     "tel": "+44 20 7499 7070",
     "telefono": "+44 20 7499 7070",
     "cellulare": "",
     "email": "",
     "web": "https://www.maybourne.com/en/hotels/the-connaught",
     "note": "👑 ♥️",
-    "mappa": "Carlos Place Mayfair, London, GB"
+    "mappa": "Carlos Place Mayfair, Londra, GB"
   },
   {
     "nome": "Da Alvise",
@@ -1099,18 +1099,18 @@ var HOTEL=[
   {
     "nome": "Mandarin Oriental Hyde Park",
     "indirizzo": "66 Knightsbridge",
-    "citta": "London",
+    "citta": "Londra",
     "provincia": "GB",
     "prov": "GB",
     "regione": "Inghilterra",
-    "luogo": "London (GB)",
+    "luogo": "Londra (GB)",
     "tel": "+44 20 7235 2000",
     "telefono": "+44 (0) 20 7235 2000",
     "cellulare": "",
     "email": "molon-reservations@mohg.com",
     "web": "https://www.mandarinoriental.com/en/london/hyde-park/stay",
     "note": "Vista su Hyde Park 👑 🌳♥️",
-    "mappa": "66 Knightsbridge, London, GB"
+    "mappa": "66 Knightsbridge, Londra, GB"
   },
   {
     "nome": "Mandarin Oriental Lago di Como",

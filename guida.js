@@ -4106,16 +4106,16 @@ var GUIDA=[
   {
     "nome": "Tamarind",
     "indirizzo": "20 Queen Street",
-    "citta": "London",
+    "citta": "Londra",
     "provincia": "GB",
     "prov": "GB",
     "regione": "Inghilterra",
-    "luogo": "London (GB)",
+    "luogo": "Londra (GB)",
     "tel": "+44 20 7629 3561",
     "telefono": "+44 (0) 20 7629 3561",
     "web": "https://www.tamarindrestaurant.com",
     "note": "·",
-    "mappa": "20 Queen Street, London, GB"
+    "mappa": "20 Queen Street, Londra, GB"
   },
   {
     "nome": "Tapas 24",
@@ -5564,16 +5564,16 @@ var GUIDA=[
   {
     "nome": "Mosimann's",
     "indirizzo": "11B West Halkin Street",
-    "citta": "London",
+    "citta": "Londra",
     "provincia": "GB",
     "prov": "GB",
     "regione": "Inghilterra",
-    "luogo": "London (GB)",
+    "luogo": "Londra (GB)",
     "tel": "+44 20 7235 9625",
     "telefono": "+44 20 7235 9625",
     "web": "https://www.mosimann.com/",
     "note": "Ex chiesa presbiteriana scozzese del 1830, dal 1988 club gastronomico dello chef svizzero Anton Mosimann, catering per la famiglia reale britannica",
-    "mappa": "11B West Halkin Street, London, GB"
+    "mappa": "11B West Halkin Street, Londra, GB"
   },
   {
     "nome": "Atelier",
