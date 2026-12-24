@@ -7198,6 +7198,48 @@ var GUIDA=[
     "web": "https://pepeneroristorante.eu",
     "note": "",
     "mappa": "Viale Regina Margherita, Capodimonte, VT"
+  },
+  {
+    "nome": "Andrea Aprea",
+    "indirizzo": "Corso Venezia 52",
+    "citta": "Milano",
+    "provincia": "MI",
+    "prov": "MI",
+    "regione": "Lombardia",
+    "luogo": "Milano (MI)",
+    "tel": "+39 02 38273030",
+    "telefono": "+39 02 38273030",
+    "web": "https://www.andreaaprea.com/",
+    "note": "All'ultimo piano della Fondazione Luigi Rovati, chef Andrea Aprea, due Stelle Michelin 💎",
+    "mappa": "Corso Venezia 52, Milano, MI"
+  },
+  {
+    "nome": "George Restaurant",
+    "indirizzo": "Corso Vittorio Emanuele 135",
+    "citta": "Napoli",
+    "provincia": "NA",
+    "prov": "NA",
+    "regione": "Campania",
+    "luogo": "Napoli (NA)",
+    "tel": "+39 081 7612474",
+    "telefono": "+39 081 7612474",
+    "web": "https://www.georgerestaurant.it/",
+    "note": "Al Grand Hotel Parker's, con vista sul Golfo e sul Vesuvio, chef Domenico Candela, due Stelle Michelin 💎",
+    "mappa": "Corso Vittorio Emanuele 135, Napoli, NA"
+  },
+  {
+    "nome": "La Rei Natura",
+    "indirizzo": "Via Roddino 21",
+    "citta": "Serralunga d'Alba",
+    "provincia": "CN",
+    "prov": "CN",
+    "regione": "Piemonte",
+    "luogo": "Serralunga d'Alba (CN)",
+    "tel": "+39 0173 613042",
+    "telefono": "+39 0173 613042",
+    "web": "https://www.ilboscaretoresort.it/la-rei-natura/",
+    "note": "Al Boscareto Resort, tra i vigneti delle Langhe, chef Michelangelo Mammoliti, tre Stelle Michelin 💎",
+    "mappa": "Via Roddino 21, Serralunga d'Alba, CN"
   }
 ];
 var GUIDA_REGPROV={
