@@ -5121,8 +5121,8 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@alexandrecouillon.com",
     "web": "https://www.alexandrecouillon.com/fr/rever.html",
-    "note": "Sull'isola di Noirmoutier",
-    "mappa": "7 rue Marie Lemonnier, Noirmoutier-en-l'Île, F"
+    "note": "Camere nella Maison Moizeau, sull'isola di Noirmoutier",
+    "mappa": "La Marine Alexandre Couillon, Noirmoutier"
   },
   {
     "nome": "Hotel Balzac",
