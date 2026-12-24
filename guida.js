@@ -7076,16 +7076,16 @@ var GUIDA=[
   {
     "nome": "Le Comptoir du Relais Saint Germain",
     "indirizzo": "9 carrefour de l'Odéon",
-    "citta": "Paris",
+    "citta": "Parigi",
     "provincia": "F",
     "prov": "F",
     "regione": "Francia",
-    "luogo": "Paris (F)",
+    "luogo": "Parigi (F)",
     "tel": "+33 1 44 27 07 97",
     "telefono": "+33 1 44 27 07 97",
     "web": "https://www.hotel-paris-relais-saint-germain.com/restaurant-le-comptoir",
     "note": "Aperto nel 2005 da Yves Camdeborde, considerato il padre della bistronomie, nell'albergo Relais Saint-Germain, sala Art déco, dal 2022 allo chef Bruno Doucet ♥️",
-    "mappa": "9 carrefour de l'Odéon, Paris, F"
+    "mappa": "9 carrefour de l'Odéon, Parigi, F"
   },
   {
     "nome": "Laite",
@@ -7118,16 +7118,16 @@ var GUIDA=[
   {
     "nome": "Plénitude",
     "indirizzo": "Cheval Blanc Paris, 8 Quai du Louvre",
-    "citta": "Paris",
+    "citta": "Parigi",
     "provincia": "F",
     "prov": "F",
     "regione": "Francia",
-    "luogo": "Paris (F)",
+    "luogo": "Parigi (F)",
     "tel": "+33 1 79 35 50 11",
     "telefono": "+33 1 79 35 50 11",
     "web": "https://www.chevalblanc.com/en/maison/paris/restaurants-and-bars/plenitude/",
     "note": "Al primo piano del Cheval Blanc Paris, chef Arnaud Donckele compone le salse come un profumiere, tre Stelle Michelin nel primo anno di apertura, un record per la guida 💎",
-    "mappa": "8 Quai du Louvre, Paris, F"
+    "mappa": "8 Quai du Louvre, Parigi, F"
   },
   {
     "nome": "Trattoria al Cacciatore - La Subida",
