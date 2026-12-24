@@ -343,7 +343,7 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
         {
           zona: "Paestum", notti: "due notti",
           strutture: [
-            { nome: "Tenuta Duca Marigliano", contatto: "Via Tavernelle 86, Paestum, tel. 0828 721297", testo: "Dimora nobiliare dell'Ottocento restaurata, di fronte alla Porta Aurea, con il ristorante interno Casa Coloni." },
+            { nome: "Tenuta Duca Marigliano", contatto: "Via Tavernelle 86, Paestum, tel. 0828 721297", testo: "Dimora nobiliare dell'Ottocento restaurata, di fronte alla Porta Aurea, con ristorante interno." },
             { nome: "Boutique Hotel Esplanade", contatto: "Via Poseidonia 291, tel. 0828 851005", testo: "Dal 1980, gestione Pagano, giardino e piscina tra la pineta." }
           ]
         },
