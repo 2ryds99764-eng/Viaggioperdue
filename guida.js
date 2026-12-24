@@ -5573,7 +5573,7 @@ var GUIDA=[
     "telefono": "+44 20 7235 9625",
     "web": "https://www.mosimann.com/",
     "note": "Ex chiesa presbiteriana scozzese del 1830, dal 1988 club gastronomico dello chef svizzero Anton Mosimann, catering per la famiglia reale britannica",
-    "mappa": "11B West Halkin Street, Londra, GB"
+    "mappa": "Mosimann's Club, London"
   },
   {
     "nome": "Atelier",
