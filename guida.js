@@ -7662,7 +7662,7 @@ var GUIDA=[
     "mappa": "32 avenue Matignon, Parigi, F"
   },
   {
-    "nome": "La Grand'Vigne",
+    "nome": "La Grand'Vigne Les Sources de Caudalie",
     "indirizzo": "chemin de Smith Haut Lafitte",
     "citta": "Martillac",
     "provincia": "F",
@@ -7673,7 +7673,7 @@ var GUIDA=[
     "telefono": "+33 5 57 83 83 83",
     "web": "https://www.sources-hotels.com/bordeaux/restaurants/restaurant-grand-vigne/",
     "note": "Alle Sources de Caudalie, tra le vigne, chef Nicolas Masse 💎",
-    "mappa": "chemin de Smith Haut Lafitte, Martillac, F"
+    "mappa": "Martillac, F"
   },
   {
     "nome": "Pic",
@@ -7739,9 +7739,9 @@ var GUIDA=[
     "prov": "F",
     "regione": "Francia",
     "luogo": "Bommes (F)",
-    "tel": "",
-    "telefono": "",
-    "web": "",
+    "tel": "+33 5 24 22 80 11",
+    "telefono": "+33 5 24 22 80 11",
+    "web": "https://www.lafauriepeyragueylalique.com/",
     "note": "Al Château Lafaurie-Peyraguey, chef Jérôme Schilling 💎",
     "mappa": "1707 route des Gourgues, Bommes, F"
   },
@@ -7767,9 +7767,9 @@ var GUIDA=[
     "prov": "F",
     "regione": "Francia",
     "luogo": "Tolosa (F)",
-    "tel": "",
-    "telefono": "",
-    "web": "",
+    "tel": "+33 5 61 12 32 32",
+    "telefono": "+33 5 61 12 32 32",
+    "web": "https://www.michel-sarran.com/fr/",
     "note": "A Tolosa, chef Michel Sarran 💎",
     "mappa": "21 boulevard Armand Duportal, Tolosa, F"
   },
@@ -7785,10 +7785,10 @@ var GUIDA=[
     "telefono": "+33 4 92 18 18 28",
     "web": "https://www.bruno-oger.com/fr/",
     "note": "A pochi minuti da Cannes, chef Bruno Oger 💎",
-    "mappa": "rue de l'Ouest, Le Cannet, F"
+    "mappa": "Le Cannet, F"
   },
   {
-    "nome": "La Grenouillère",
+    "nome": "La Grenouillère Alexandre Gauthier",
     "indirizzo": "19 rue de la Grenouillère",
     "citta": "La Madelaine-sous-Montreuil",
     "provincia": "F",
@@ -7799,7 +7799,7 @@ var GUIDA=[
     "telefono": "+33 3 21 06 07 22",
     "web": "https://www.lagrenouillere.fr/",
     "note": "A La Madelaine-sous-Montreuil, chef Alexandre Gauthier 💎",
-    "mappa": "19 rue de la Grenouillère, La Madelaine-sous-Montreuil, F"
+    "mappa": "La Madelaine-sous-Montreuil, F"
   }
 ];
 var GUIDA_REGPROV={
