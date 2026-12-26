@@ -165,6 +165,16 @@ function etichettaRistorante(r) {
   return nome + ", " + mappa;
 }
 
+/* link «Mappa» di un ristorante di guida.js: con lat e lng numerici usa le
+   coordinate, con etichettaRistorante(r) come etichetta (Apple apre il punto,
+   Google cerca l'etichetta); senza coordinate e' il link di sempre, la ricerca
+   per testo di etichettaRistorante(r) */
+function urlMappaRistorante(r) {
+  const etichetta = etichettaRistorante(r);
+  if (r && typeof r.lat === "number" && typeof r.lng === "number") return urlMappa(etichetta, r.lat, r.lng, etichetta);
+  return urlMappa(etichetta);
+}
+
 const ORDINE_SIMBOLI_RISTORANTE = ["🌅", "🌳", "♥️"];
 const ETICHETTE_SIMBOLO_RISTORANTE = {
   "🌅": "Pied dans l'eau",
@@ -1205,7 +1215,7 @@ function htmlRigaRistoranti(nomi, guida) {
   }).filter(Boolean);
   if (!trovati.length) return "";
   return '<div class="itin-chip-riga">' + trovati.map(function (r) {
-    return '<a class="chip-ristorante" href="' + urlMappa(etichettaRistorante(r)) + '" target="_blank" rel="noopener">📍 ' + esc(r.nome) + ' · ' + esc(r.luogo) + '</a>' +
+    return '<a class="chip-ristorante" href="' + urlMappaRistorante(r) + '" target="_blank" rel="noopener">📍 ' + esc(r.nome) + ' · ' + esc(r.luogo) + '</a>' +
       (r.web ? ' <a class="itin-link-storia" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito web →</a>' : '') +
       (r.storia ? ' <a class="itin-link-storia" href="storia.html?s=' + encodeURIComponent(r.storia) + '">Leggi la scheda →</a>' : '');
   }).join("") + '</div>';
@@ -2022,7 +2032,7 @@ function costruisciGuida() {
     lista.innerHTML = items.map(function (r) {
       let btn = "";
       if (r.tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(r.tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
-      if (r.mappa) btn += '<a class="btn" href="' + urlMappa(etichettaRistorante(r)) + '" target="_blank" rel="noopener">Apri la mappa</a>';
+      if (r.mappa) btn += '<a class="btn" href="' + urlMappaRistorante(r) + '" target="_blank" rel="noopener">Apri la mappa</a>';
       if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
       btn += btnDoveDormire(r.citta);
       const simboli = r.simboli ? '<span class="rist-simboli">' + r.simboli + '</span>' : "";
@@ -2276,7 +2286,7 @@ function costruisciHotel() {
       ristoranti.map(function (r) {
         let btn = "";
         if (r.tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(r.tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
-        if (r.mappa) btn += '<a class="btn" href="' + urlMappa(etichettaRistorante(r)) + '" target="_blank" rel="noopener">Mappa</a>';
+        if (r.mappa) btn += '<a class="btn" href="' + urlMappaRistorante(r) + '" target="_blank" rel="noopener">Mappa</a>';
         if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
         btn += btnDoveDormire(r.citta);
         return '<article class="rist"' + attrCittaRistorante(r) + '>' +
@@ -2812,7 +2822,7 @@ function costruisciConcierge() {
     const tel = r.tel || r.telefono;
     let btn = "";
     if (tel) btn += '<a class="btn btn--pieno" href="tel:' + esc(tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
-    if (r.mappa) btn += '<a class="btn" href="' + (tipo === "albergo" ? urlMappa(r.mappa, r.lat, r.lng, etichettaHotel(r)) : urlMappa(etichettaRistorante(r))) + '" target="_blank" rel="noopener">Mappa</a>';
+    if (r.mappa) btn += '<a class="btn" href="' + (tipo === "albergo" ? urlMappa(r.mappa, r.lat, r.lng, etichettaHotel(r)) : urlMappaRistorante(r)) + '" target="_blank" rel="noopener">Mappa</a>';
     if (r.web) btn += '<a class="btn" href="' + esc(r.web) + '" target="_blank" rel="noopener">Sito</a>';
     if (tipo === "ristorante") btn += btnDoveDormire(r.citta);
     return '<article class="conc-card"' + (tipo === "ristorante" ? attrCittaRistorante(r) : "") + '>' +

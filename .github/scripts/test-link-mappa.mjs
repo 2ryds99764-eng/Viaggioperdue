@@ -1,9 +1,11 @@
 // Test dei link «Mappa»: per ogni ristorante di guida.js il testo cercato è
-// «nome, mappa» (solo mappa se comincia già con il nome); per ogni albergo di
-// hotel.js il link resta identico a quello di un commit di riferimento (HEAD).
-// Usa urlMappa, etichettaHotel ed etichettaRistorante estratte da motore.js
-// (le funzioni vere della pagina) con due user agent: Windows (Google Maps)
-// e iPhone (Apple Mappe).
+// «nome, mappa» (solo mappa se comincia già con il nome); un ristorante senza
+// coordinate ha il link identico a quello di un commit di riferimento (HEAD),
+// uno con lat e lng usa le coordinate con etichettaRistorante come etichetta
+// (urlMappaRistorante); per ogni albergo di hotel.js il link resta identico a
+// quello del riferimento. Usa urlMappa, etichettaHotel, etichettaRistorante e
+// urlMappaRistorante estratte da motore.js (le funzioni vere della pagina) con
+// due user agent: Windows (Google Maps) e iPhone (Apple Mappe).
 // Uso: node .github/scripts/test-link-mappa.mjs [--rif <commit>]   (default HEAD)
 // Node, ES module, nessuna dipendenza esterna; serve git per il riferimento.
 
@@ -73,13 +75,52 @@ function testoCercato(url) {
   return m ? decodeURIComponent(m[1]) : null;
 }
 
+// tutti i link di mappa dei ristoranti in motore.js passano da urlMappaRistorante
+{
+  const vecchi = (srcOra.match(/urlMappa\(etichettaRistorante\(/g) || []).length;
+  const nuovi = (srcOra.match(/urlMappaRistorante\(r\)/g) || []).length - (srcOra.match(/function urlMappaRistorante\(r\)/g) || []).length;
+  verifica("motore.js: nessun link di ristorante con urlMappa(etichettaRistorante(...)) senza coordinate", vecchi === 0, vecchi + " punti");
+  verifica("motore.js: urlMappaRistorante usata nei quattro punti (guida, «Ristoranti nella stessa zona», chip, concierge)", nuovi === 4, nuovi + " punti");
+}
+
+const haCoord = (r) => !!r && typeof r.lat === "number" && typeof r.lng === "number";
+// link atteso con le coordinate, scritto qui senza passare da urlMappa
+function attesoConCoordinate(chiaveUa, r, etichetta) {
+  return chiaveUa === "iphone"
+    ? "https://maps.apple.com/?ll=" + r.lat + "," + r.lng + "&q=" + encodeURIComponent(etichetta)
+    : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(etichetta);
+}
+// due casi fissi, indipendenti dai dati: con e senza coordinate
+const CASI_FISSI = [
+  { nome: "Trattoria di Prova", indirizzo: "Via Roma 1", citta: "Borgo", prov: "XX", mappa: "Via Roma 1, Borgo, XX", lat: 45.5, lng: 9.25 },
+  { nome: "Trattoria di Prova", indirizzo: "Via Roma 1", citta: "Borgo", prov: "XX", mappa: "Via Roma 1, Borgo, XX" },
+];
+const conteggio = { conCoordinate: 0, senza: 0, senzaIdentici: 0 };
+
 Object.keys(UA).forEach(function (chiaveUa) {
-  const ora = funzioni(srcOra, UA[chiaveUa], ["urlMappa", "etichettaHotel", "etichettaRistorante"]);
-  const rif = funzioni(srcRif, UA[chiaveUa], ["urlMappa", "etichettaHotel"]);
+  const ora = funzioni(srcOra, UA[chiaveUa], ["urlMappa", "etichettaHotel", "etichettaRistorante", "urlMappaRistorante"]);
+  const rif = funzioni(srcRif, UA[chiaveUa], ["urlMappa", "etichettaHotel", "etichettaRistorante"]);
+
+  CASI_FISSI.forEach(function (r) {
+    const url = ora.urlMappaRistorante(r);
+    if (haCoord(r)) {
+      verifica("caso fisso con coordinate (" + chiaveUa + "): link con le coordinate e l'etichetta del ristorante", url === attesoConCoordinate(chiaveUa, r, ora.etichettaRistorante(r)), url);
+    } else {
+      verifica("caso fisso senza coordinate (" + chiaveUa + "): link identico a " + RIF, url === rif.urlMappa(rif.etichettaRistorante(r)), url);
+    }
+  });
 
   GUIDA.forEach(function (r, i) {
     const chi = "ristorante " + (i + 1) + " «" + (r && r.nome) + "» (" + chiaveUa + ")";
-    const url = ora.urlMappa(ora.etichettaRistorante(r));
+    const url = ora.urlMappaRistorante(r);
+    if (haCoord(r)) {
+      if (chiaveUa === "iphone") conteggio.conCoordinate++;
+      verifica(chi + ": con coordinate, link con lat/lng ed etichetta del ristorante", url === attesoConCoordinate(chiaveUa, r, ora.etichettaRistorante(r)), url);
+    } else {
+      const prima = rif.urlMappa(rif.etichettaRistorante(r));
+      if (chiaveUa === "iphone") { conteggio.senza++; if (url === prima) conteggio.senzaIdentici++; }
+      verifica(chi + ": senza coordinate, link identico a " + RIF, url === prima, url + " ≠ " + prima);
+    }
     const testo = testoCercato(url);
     const nome = confronto(r && r.nome);
     verifica(chi + ": testo cercato leggibile", testo !== null, url);
@@ -101,6 +142,6 @@ Object.keys(UA).forEach(function (chiaveUa) {
   });
 });
 
-console.log("Ristoranti: " + GUIDA.length + ", alberghi: " + HOTEL.length + ", user agent: " + Object.keys(UA).join(", ") + ", riferimento: " + RIF);
+console.log("Ristoranti: " + GUIDA.length + " (con coordinate: " + conteggio.conCoordinate + ", senza: " + conteggio.senza + ", di cui con link identico a " + RIF + ": " + conteggio.senzaIdentici + "), alberghi: " + HOTEL.length + ", user agent: " + Object.keys(UA).join(", ") + ", riferimento: " + RIF);
 console.log((falliti ? "FALLITO" : "OK") + ": " + ok + " verifiche superate, " + falliti + " fallite");
 process.exit(falliti ? 1 : 0);
