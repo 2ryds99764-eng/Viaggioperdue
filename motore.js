@@ -1273,6 +1273,10 @@ function costruisciEscape() {
         ' src="' + esc(cld(es.copertina, 800)) + '"' +
         ' srcset="' + esc(cldSrcset(es.copertina, [480, 800, 1200, 1600])) + '"' +
         ' sizes="(max-width: 760px) 100vw, 704px" decoding="async"' +
+        /* ritaglioCopertinaX (facoltativo): punto di ritaglio orizzontale in
+           percentuale, 0 = bordo sinistro, 100 = destro; senza, il centro */
+        (typeof es.ritaglioCopertinaX === "number" && es.ritaglioCopertinaX >= 0 && es.ritaglioCopertinaX <= 100
+          ? ' style="object-position:' + es.ritaglioCopertinaX + '% 50%"' : '') +
         ' fetchpriority="high" alt="' + esc(es.titolo) + '">';
     }
     else cop.style.display = "none";
@@ -1322,7 +1326,9 @@ function costruisciEscape() {
       es.base.map(function (b) {
         let azioni = '<a class="btn btn--pieno" href="tel:' + esc(b.tel.replace(/[^\d+]/g, "")) + '">Chiama</a>';
         if (b.mappaIndirizzo) {
-          const hrefMappa = (typeof urlMappa === "function") ? urlMappa(b.mappaIndirizzo) : "#";
+          /* con lat e lng numerici il link usa le coordinate, con l'indirizzo come etichetta */
+          const coord = typeof b.lat === "number" && typeof b.lng === "number";
+          const hrefMappa = (typeof urlMappa === "function") ? (coord ? urlMappa(b.mappaIndirizzo, b.lat, b.lng, b.mappaIndirizzo) : urlMappa(b.mappaIndirizzo)) : "#";
           azioni += '<a class="btn" href="' + hrefMappa + '" target="_blank" rel="noopener">Apri la mappa</a>';
         }
         if (b.sitoWeb) azioni += '<a class="btn" href="' + esc(b.sitoWeb) + '" target="_blank" rel="noopener">Sito web</a>';

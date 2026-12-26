@@ -352,6 +352,77 @@ T42.escape = Object.assign({}, T42.escape, {
     ],
 
     notaVerifica: "Verificato il 6 settembre 2026. Orari e prezzi vanno riconfermati prima di ogni pubblicazione."
+  },
+
+  "ponte-in-valtellina": {
+    occhiello: "Escape N.6 · Valtellina",
+    titolo: "Ponte in Valtellina",
+    regione: "Lombardia",
+    sottotitolo: "una notte o due davanti alle Orobie",
+    intro: "Un agriturismo a circa 1200 metri, sopra Ponte. La strada è asfaltata, la vista arriva fino alle cime innevate.",
+    copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798316907/IMG_3785_fjmfyw.jpg",
+    ritaglioCopertinaX: 15,
+    finestra: {
+      tipo: "due-stati",
+      mesi: ["aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto"],
+      legenda: [
+        {stato:"aperto", label:"Aperto tutti i mesi, su prenotazione"}
+      ]
+    },
+
+    percheCiSiVa: [
+      "Si va a San Bernardo per stare in alto e in pace. La famiglia vive accanto al ristorante e porta in tavola anche i prodotti della propria azienda, vino compreso.",
+      "La cucina è quella valtellinese: salumi e formaggi, sciat, pizzoccheri, gnocchetti alle erbe. Poi arrosto o roastbeef con le patate di montagna.",
+      "Basta anche una notte. Si arriva al mattino, si visita Ponte, si cena in agriturismo e il giorno dopo si cammina. Con la seconda notte si aggiunge Teglio."
+    ],
+
+    base: [
+      {
+        nome: "Agriturismo Al Tiglio",
+        luogo: "Località San Bernardo, Ponte in Valtellina (SO)",
+        dettaglio: "ALCUNE CAMERE",
+        testo: "Camere e coperti sono pochi. Si prenota, soprattutto nei fine settimana.",
+        tel: "+39 338 2163177",
+        mappaIndirizzo: "Al Tiglio, San Bernardo, Ponte in Valtellina, SO",
+        lat: 46.19217,
+        lng: 9.97853
+      }
+    ],
+
+    giornate: [
+      {
+        titolo: "Arrivo", giorno: "VEN",
+        paragrafi: [
+          "Si sale con la luce, per vedere le Orobie dal prato. Cena in casa."
+        ],
+        note: [],
+        ristoranti: []
+      },
+      {
+        titolo: "Ponte e Teglio", giorno: "SAB",
+        paragrafi: [
+          "A Ponte, la chiesa di San Maurizio con la lunetta di Bernardino Luini. A Teglio, gli affreschi e le stüe di Palazzo Besta. Controlla prima gli orari."
+        ],
+        note: [],
+        ristoranti: []
+      },
+      {
+        titolo: "A piedi", giorno: "DOM",
+        paragrafi: [
+          "D'estate e con terreno asciutto, l'anello della Campòndola: da San Bernardo all'alpe Campo, al monte Campòndola e all'alpe di Rhon. Circa 4 ore e 900 metri di dislivello, per escursionisti allenati, con tratti esposti in alto. D'inverno non salire in quota senza esperienza e attrezzatura. Chiedi in famiglia cosa è percorribile quel giorno."
+        ],
+        note: [],
+        ristoranti: []
+      }
+    ],
+
+    primaDiPartire: [
+      { etichetta: "PRENOTARE", testo: "Necessario, soprattutto nei fine settimana." },
+      { etichetta: "APERTURA", testo: "Tutto l'anno, anche in inverno." },
+      { etichetta: "PREZZI", testo: "Contenuti." },
+      { etichetta: "ARRIVARE", testo: "Da Ponte si sale oltre la chiesetta di San Rocco, poi a sinistra per San Bernardo. Si parcheggia dove finisce l'asfalto. L'auto serve." }
+    ],
+    notaVerifica: "Informazioni raccolte il 26 dicembre 2026. Percorso da paesidivaltellina.eu. Orari dei musei e condizioni dei sentieri vanno controllati prima di partire."
   }
 
 });
