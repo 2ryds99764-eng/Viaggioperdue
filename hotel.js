@@ -5363,6 +5363,22 @@ var HOTEL=[
     "web": "https://www.caesar-augustus.com/",
     "note": "A strapiombo sul mare, con vista sul golfo di Napoli 🌄 ♥️",
     "mappa": "Via G. Orlandi 4, Anacapri, NA"
+  },
+  {
+    "nome": "Al Tiglio",
+    "indirizzo": "Località San Bernardo",
+    "citta": "Ponte in Valtellina",
+    "provincia": "SO",
+    "prov": "SO",
+    "regione": "Lombardia",
+    "luogo": "Ponte in Valtellina (SO)",
+    "tel": "+39 338 2163177",
+    "telefono": "+39 338 2163177",
+    "cellulare": "",
+    "email": "",
+    "web": "",
+    "note": "Agriturismo · 🌳 🌄",
+    "mappa": "Al Tiglio, San Bernardo, Ponte in Valtellina, SO"
   }
 ];
 var HOTEL_PROVCITTA={

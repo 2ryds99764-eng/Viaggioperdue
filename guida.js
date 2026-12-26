@@ -8038,6 +8038,20 @@ var GUIDA=[
     "web": "https://restaurant-kei.fr/",
     "note": "Nel 1° arrondissement, chef Kei Kobayashi 💎",
     "mappa": "5 rue Coq Héron, Parigi, F"
+  },
+  {
+    "nome": "Al Tiglio",
+    "indirizzo": "Località San Bernardo",
+    "citta": "Ponte in Valtellina",
+    "provincia": "SO",
+    "prov": "SO",
+    "regione": "Lombardia",
+    "luogo": "Ponte in Valtellina (SO)",
+    "tel": "+39 338 2163177",
+    "telefono": "+39 338 2163177",
+    "web": "",
+    "note": "Agriturismo · 🌳 🌄",
+    "mappa": "Al Tiglio, San Bernardo, Ponte in Valtellina, SO"
   }
 ];
 var GUIDA_REGPROV={
