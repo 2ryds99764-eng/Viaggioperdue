@@ -3,6 +3,7 @@
 // Playwright non è installato, prova il canale "chrome" (Google Chrome del Mac).
 
 import { chromium, devices } from "playwright";
+import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -290,4 +291,5 @@ async function misuraProfilo(browser, profilo) {
     await misuraProfilo(browser, profilo);
   }
   await browser.close();
+  if (rapportoIubenda()) process.exitCode = 1;
 })();

@@ -6,6 +6,7 @@
 // Node, ES module.
 
 import { chromium } from "playwright";
+import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
 import fs from "node:fs";
 import vm from "node:vm";
 
@@ -49,11 +50,8 @@ async function nuovoContesto(browser) {
 }
 
 async function accettaCookie(pagina) {
-  try {
-    const rifiuta = pagina.locator(".iubenda-cs-reject-btn, #iubFBbtnReject, button:has-text(\"Rifiuta tutto\")").first();
-    await rifiuta.waitFor({ timeout: 4000 });
-    await rifiuta.click();
-  } catch (e) {}
+  /* iubenda e' bloccato (blocca-iubenda.mjs): il banner dei cookie non compare
+     e non c'e' niente da rifiutare; la funzione resta per non toccare i casi */
 }
 
 (async function main() {
@@ -659,5 +657,6 @@ async function accettaCookie(pagina) {
   await browser.close();
   console.log("");
   console.log("Asserzioni: " + ok + " superate, " + falliti + " fallite.");
-  process.exit(falliti > 0 ? 1 : 0);
+  const iubendaInRete = rapportoIubenda();
+  process.exit((falliti > 0) || iubendaInRete ? 1 : 0);
 })();

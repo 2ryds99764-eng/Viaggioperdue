@@ -7,6 +7,7 @@
 // Node, ES module.
 
 import { chromium } from "playwright";
+import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
 
 const BASE = process.argv[2] || "http://localhost:8198";
 let ok = 0, falliti = 0;
@@ -91,5 +92,6 @@ const INFORMATIVE = "#storia-copertina img, #storia-galleria img";
 
   await browser.close();
   console.log("\nAsserzioni: " + (ok + falliti) + "  |  OK: " + ok + "  |  FAIL: " + falliti);
-  process.exit(falliti ? 1 : 0);
+  const iubendaInRete = rapportoIubenda();
+  process.exit((falliti) || iubendaInRete ? 1 : 0);
 })();

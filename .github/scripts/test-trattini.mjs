@@ -13,6 +13,7 @@
 // Uso: node .github/scripts/test-trattini.mjs [--base https://www.viaggioperdue.com]
 
 import { chromium } from "playwright";
+import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
 import fs from "node:fs";
 import vm from "node:vm";
 
@@ -51,6 +52,7 @@ async function visita(browser, voce) {
   const pagina = await contesto.newPage();
   if (voce === LUGLIO) await pagina.clock.setFixedTime(new Date(new Date().getFullYear(), 6, 15, 12, 0, 0));
   await pagina.route("**/*", async (route) => {
+    if (IUBENDA.test(route.request().url())) return route.fallback(); // al blocco di iubenda, non in rete
     const req = route.request();
     if (req.resourceType() !== "image") return route.continue();
     const h = await req.allHeaders();
@@ -61,12 +63,11 @@ async function visita(browser, voce) {
   try {
     await pagina.goto(BASE + "/" + percorso, { waitUntil: "load", timeout: 60000 });
     await pagina.waitForFunction(() => document.body && document.body.classList.contains("pronto"), null, { timeout: 20000 }).catch(() => {});
-    /* prima visita: l'overlay compare solo dopo la scelta sul banner dei cookie;
-       si sceglie «Rifiuta tutto» (se il banner c'è) e si aspetta l'overlay */
+    /* prima visita: con iubenda bloccato il banner dei cookie non compare e
+       l'overlay di benvenuto si apre da solo (motore.js lo apre subito se gli
+       script di iubenda non sono stati caricati); si aspetta l'overlay */
     let overlay = null;
     if (voce === PRIMA_VISITA) {
-      const banner = await pagina.waitForSelector("#iubenda-cs-banner.iubenda-cs-visible", { timeout: 15000 }).then(() => true).catch(() => false);
-      if (banner) await pagina.click("#iubenda-cs-banner .iubenda-cs-reject-btn").catch(() => {});
       overlay = await pagina.waitForSelector("#benvenuto-overlay .conc-modale", { state: "visible", timeout: 10000 }).then(() => true).catch(() => false);
     }
     for (let i = 0; i < 80; i++) {
@@ -132,5 +133,6 @@ async function visita(browser, voce) {
   const pv = risultati[PRIMA_VISITA];
   console.log(`Overlay di benvenuto alla prima visita: ${pv && pv.overlay ? "comparso e controllato" : "NON comparso"}`);
   console.log(`Trattini lunghi trovati: ${totale}${errori ? ` | pagine non caricate: ${errori}` : ""}`);
-  process.exit(totale || errori ? 1 : 0);
+  const iubendaInRete = rapportoIubenda();
+  process.exit((totale || errori) || iubendaInRete ? 1 : 0);
 })();

@@ -208,12 +208,22 @@ Testi del sito: niente trattini lunghi (lo verificano controlla-dati e test-trat
 
 ## Il giro di controllo del sito pubblicato (prima di pubblicare)
 
+Le verifiche in produzione, come quelle in locale, si fanno con iubenda
+bloccato: lo script dei cookie non viene mai eseguito. Tutti i test e gli
+script di misura che aprono un browser (in .github/scripts, tranne
+test-benvenuto) importano `blocca-iubenda.mjs`, che risponde a vuoto alle
+richieste verso iubenda.com e i suoi sottodomini e alla fine stampa quante ne
+ha viste, quante ne ha servite vuote e quante sono arrivate in rete o sono
+sfuggite al blocco: queste ultime devono essere zero, altrimenti lo script
+esce con errore. Il banner dei cookie quindi non compare nelle prove, e il suo
+funzionamento con il sito lo controlla solo test-benvenuto.
+
 `node .github/scripts/test-risposte-errore.mjs` apre una per una tutte le
 pagine del sito pubblicato (home, guida, hotel, itinerari, escape, mappa, ogni
 categoria, ogni storia, ogni itinerario e ogni escape), le scorre fino in fondo
 e segnala ogni risposta con errore (404 e simili) e ogni errore della console,
 con la pagina e l'indirizzo. Esce con errore se trova problemi del sito; quelli
-di servizi esterni (Cloudflare, iubenda...) li elenca a parte. Non parte da
+di servizi esterni (Cloudflare...) li elenca a parte. Non parte da
 solo: si lancia a mano prima di pubblicare, o dopo, per controllare il sito
 online. Dura circa 75 secondi. Con `--base http://localhost:<porta>` lo si
 prova su una copia locale.

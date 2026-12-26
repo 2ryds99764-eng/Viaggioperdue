@@ -7,6 +7,7 @@
 // Node, ES module, Playwright.
 
 import { chromium } from "playwright";
+import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
 
 const NUOVO = process.argv[2] || "http://localhost:8302";
 const BASE = process.argv[3] || "http://localhost:8301";
@@ -53,9 +54,7 @@ async function nuovaPagina(browser, opzioni = {}) {
     const m = req.url().match(DATI);
     if (m) richieste[m[1]]++;
   });
-  /* il banner dei cookie (iubenda) copre lo schermo del telefono e intercetta
-     i clic: nel test gli script di iubenda arrivano vuoti, in entrambe le versioni */
-  await pagina.route(/iubenda\.com/, (route) => route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
+  /* gli script di iubenda arrivano vuoti dal blocco comune (blocca-iubenda.mjs) */
   if (opzioni.blocca) await pagina.route(DATI, (route) => route.abort());
   else if (opzioni.ritardo) {
     await pagina.route(DATI, async (route) => {
@@ -442,5 +441,6 @@ function cimaSezione(pagina, id) {
 
   await browser.close();
   console.log("\nAsserzioni: " + (ok + falliti) + "  |  OK: " + ok + "  |  FAIL: " + falliti);
-  process.exit(falliti ? 1 : 0);
+  const iubendaInRete = rapportoIubenda();
+  process.exit((falliti) || iubendaInRete ? 1 : 0);
 })();

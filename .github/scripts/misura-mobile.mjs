@@ -7,6 +7,7 @@
 //   --prove N:   numero di misure (predefinito 3)
 
 import { chromium } from "playwright";
+import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
 
 const ARGOMENTI = process.argv.slice(2);
 const SENZA_JXL = ARGOMENTI.includes("--senza-jxl");
@@ -64,6 +65,7 @@ async function misuraUnaVolta(browser, indirizzo) {
   let acceptImmagini = "";
   if (SENZA_JXL) {
     await pagina.route("**/*", async (route) => {
+      if (IUBENDA.test(route.request().url())) return route.fallback(); // al blocco di iubenda, non in rete
       const req = route.request();
       if (req.resourceType() !== "image") return route.continue();
       const h = await req.allHeaders();
@@ -247,6 +249,7 @@ function stampaRisultato(etichettaMisura, r) {
   }
 
   await browser.close();
+  if (rapportoIubenda()) process.exitCode = 1;
 
   console.log("");
   console.log(`=== Mediane su ${PROVE} misure ===`);

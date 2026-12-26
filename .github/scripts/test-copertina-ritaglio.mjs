@@ -7,6 +7,7 @@
 // Node, ES module.
 
 import { chromium } from "playwright";
+import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
 
 const BASE = process.argv[2] || "http://localhost:8198";
 let ok = 0, falliti = 0;
@@ -58,7 +59,6 @@ const SOGLIA_MEDIA_RIDOTTA = 5;
       const contesto = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1.75, isMobile: w < 900, hasTouch: w < 900, reducedMotion: "reduce" });
       await contesto.addInitScript(() => { try { localStorage.setItem("vpd-benvenuto-visto", "1"); } catch (e) {} });
       const pagina = await contesto.newPage();
-      await pagina.route(/iubenda\.com/, (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
       const richieste = [];
       pagina.on("request", (r) => { if (/res\.cloudinary\.com/.test(r.url())) richieste.push(r.url()); });
       await pagina.goto(BASE + "/storia.html?s=" + k, { waitUntil: "load" });
@@ -115,7 +115,6 @@ const SOGLIA_MEDIA_RIDOTTA = 5;
       const etichetta = k + " " + w + "×" + h1 + " → " + w + "×" + h2;
       const contesto = await browser.newContext({ viewport: { width: w, height: h1 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
       const pagina = await contesto.newPage();
-      await pagina.route(/iubenda\.com/, (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
       await pagina.goto(BASE + "/storia.html?s=" + k, { waitUntil: "load" });
       await pagina.waitForFunction(() => { const im = document.querySelector("#storia-copertina img"); return im && im.complete && im.naturalWidth > 0; });
       const id = await pagina.evaluate(() => document.querySelector("#storia-copertina img").currentSrc.split("/").pop());
@@ -132,5 +131,6 @@ const SOGLIA_MEDIA_RIDOTTA = 5;
 
   await browser.close();
   console.log("\nAsserzioni: " + (ok + falliti) + "  |  OK: " + ok + "  |  FAIL: " + falliti);
-  process.exit(falliti ? 1 : 0);
+  const iubendaInRete = rapportoIubenda();
+  process.exit((falliti) || iubendaInRete ? 1 : 0);
 })();

@@ -10,6 +10,7 @@
 // riportati a parte e non fanno fallire). Node, ES module, Playwright.
 
 import { chromium } from "playwright";
+import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
 import fs from "node:fs";
 import vm from "node:vm";
 
@@ -50,6 +51,7 @@ async function visita(browser, percorso) {
   const pagina = await contesto.newPage();
   const problemi = [];
   await pagina.route("**/*", async (route) => {
+    if (IUBENDA.test(route.request().url())) return route.fallback(); // al blocco di iubenda, non in rete
     const req = route.request();
     if (req.resourceType() !== "image") return route.continue();
     const h = await req.allHeaders();
@@ -119,5 +121,6 @@ async function visita(browser, percorso) {
   stampa(nostri);
   console.log(`\nProblemi di terze parti (non fanno fallire il test): ${terzi.length}`);
   stampa(terzi);
-  process.exit(nostri.length ? 1 : 0);
+  const iubendaInRete = rapportoIubenda();
+  process.exit((nostri.length) || iubendaInRete ? 1 : 0);
 })();

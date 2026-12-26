@@ -2,6 +2,7 @@
 // su un set di pagine, a tre viewport. Node, ES module. Usa Playwright (channel "chrome").
 
 import { chromium } from "playwright";
+import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
 
 const BASE = "http://localhost:8098/";
 
@@ -68,6 +69,7 @@ async function avviaBrowser() {
   }
 
   await browser.close();
+  if (rapportoIubenda()) process.exitCode = 1;
 
   console.log(
     ["pagina", "viewport", "classe", "larghezza", "loading", "fetchpriority", "naturalWidth"].join(" | ")
