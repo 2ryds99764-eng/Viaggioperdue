@@ -5378,7 +5378,9 @@ var HOTEL=[
     "email": "",
     "web": "",
     "note": "Agriturismo · 🌳 🌄",
-    "mappa": "Al Tiglio, San Bernardo, Ponte in Valtellina, SO"
+    "mappa": "Al Tiglio, San Bernardo, Ponte in Valtellina, SO",
+    "lat": 46.19217,
+    "lng": 9.97853
   }
 ];
 var HOTEL_PROVCITTA={
