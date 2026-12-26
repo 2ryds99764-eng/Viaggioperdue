@@ -408,6 +408,7 @@ function cimaSezione(pagina, id) {
     await nu.pagina.waitForSelector(".conc-opzione--simbolo");
     const simboli = await nu.pagina.evaluate(() => Array.from(document.querySelectorAll(".conc-opzione--simbolo")).map((b) => b.dataset.simbolo));
     const simbolo = simboli.find((s) => s !== "") ?? simboli[0];
+    const primaDeiSuggerimenti = Object.assign({}, nu.richieste);
     await nu.pagina.click('.conc-opzione--simbolo[data-simbolo="' + simbolo + '"]');
     await nu.pagina.waitForSelector(".conc-card, .conc-vuoto");
     const esito = await nu.pagina.evaluate(([t, reg, sim]) => {
@@ -419,7 +420,17 @@ function cimaSezione(pagina, id) {
       return { atteso, trovati: nomi.length, tuttiValidi };
     }, [tipo, scelta, simbolo]);
     verifica("concierge " + tipo + " (" + scelta + ", " + simbolo + "): " + esito.trovati + " risultati, attesi " + esito.atteso, esito.trovati === esito.atteso && esito.tuttiValidi, JSON.stringify(esito));
-    verifica("concierge " + tipo + ": un solo file caricato, una volta", tipo === "ristorante" ? (nu.richieste.guida === 1 && nu.richieste.hotel === 0) : (nu.richieste.hotel === 1 && nu.richieste.guida === 0), JSON.stringify(nu.richieste));
+    if (tipo === "ristorante") {
+      /* «Dove dormire» (dal commit 767ace5): hotel.js si chiede solo dopo i
+         suggerimenti di ristoranti, per aggiungere il bottone alle schede gia'
+         mostrate; mai all'apertura ne' prima della scelta del simbolo */
+      await nu.pagina.waitForFunction(() => !!window.HOTEL, null, { timeout: 10000 }).catch(() => {});
+      await nu.pagina.waitForTimeout(300);
+      verifica("concierge ristorante: prima dei suggerimenti solo guida.js, una volta", primaDeiSuggerimenti.guida === 1 && primaDeiSuggerimenti.hotel === 0, JSON.stringify(primaDeiSuggerimenti));
+      verifica("concierge ristorante: hotel.js arriva dopo i suggerimenti, una volta (guida.js sempre una volta)", nu.richieste.guida === 1 && nu.richieste.hotel === 1, JSON.stringify(nu.richieste));
+    } else {
+      verifica("concierge " + tipo + ": un solo file caricato, una volta", nu.richieste.hotel === 1 && nu.richieste.guida === 0, JSON.stringify(nu.richieste));
+    }
     verifica("concierge " + tipo + ": zero errori", nu.errori.length === 0, nu.errori.join(" / "));
     await nu.contesto.close();
   }
