@@ -580,11 +580,19 @@ function costruisciPie(s) {
   const marchio = (s.logo && s.logo.trim() !== "")
     ? '<img class="logo-pie" width="1010" height="550" src="' + esc(s.logo) + '" alt="' + esc(s.nome) + '">'
     : '<div class="marchio">' + esc(s.nome) + '</div>';
+  /* «Home» in tutte le pagine tranne la home ("./index.html" e non
+     "index.html", che ritorno.js riscriverebbe in «Riprendi il viaggio»);
+     «Chi siamo» in tutte tranne chisiamo.html */
+  const pagina = (document.body && document.body.dataset.pagina) || "";
+  const linkPie = [];
+  if (pagina !== "home") linkPie.push('<a href="./index.html">Home</a>');
+  if (pagina !== "chisiamo") linkPie.push('<a href="chisiamo.html">Chi siamo</a>');
+  linkPie.push('<a href="mailto:info@viaggioperdue.com">Scrivici</a>');
   pie.innerHTML =
     marchio +
     '<div class="righe">' + ig + 'Viaggio<em>per</em>due<br>' +
     'Destinazioni oltre i luoghi comuni.</div>' +
-    '<div class="pie-link"><a href="chisiamo.html">Chi siamo</a> <span class="pie-sep">·</span> <a href="mailto:info@viaggioperdue.com">Scrivici</a></div>';
+    '<div class="pie-link">' + linkPie.join(' <span class="pie-sep">·</span> ') + '</div>';
 }
 
 /* ----------- COSTRUZIONE DELLA PAGINA RACCONTO ----------- */
@@ -2190,6 +2198,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.body.dataset.pagina === "escape-elenco") costruisciEscapeElenco();
   if (document.body.dataset.pagina === "guida") costruisciGuida();
    if (document.body.dataset.pagina === "hotel") costruisciHotel();
+  /* chisiamo.html disegna da sé intestazione e testo: qui solo il footer */
+  if (document.body.dataset.pagina === "chisiamo") costruisciPie(T42.sito);
   costruisciConcierge();
   document.body.classList.add("pronto");
 });
