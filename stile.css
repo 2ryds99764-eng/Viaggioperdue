@@ -298,6 +298,11 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
   color: var(--azzurro-tenue); text-decoration: none; opacity: 0.55; }
 .pie-legal a:hover { opacity: 0.9; }
 .pie-sep { color: var(--azzurro-tenue); opacity: 0.4; margin: 0 6px; font-size: 0.72rem; }
+/* home, schermi stretti: «Torna su · Chi siamo · Scrivici» su una riga
+   (a 320 px sforava di 8 px); separatori più vicini, link invariati */
+@media (max-width: 360px) {
+  body[data-pagina="home"] .pie-link .pie-sep { margin: 0 3px; }
+}
 .chisiamo-link { display: inline-block; margin-top: 18px; font-family: var(--sans);
   font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--blu); text-decoration: none; border-bottom: 1px solid var(--azzurro-tenue);

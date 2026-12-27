@@ -582,10 +582,12 @@ function costruisciPie(s) {
     : '<div class="marchio">' + esc(s.nome) + '</div>';
   /* «Home» in tutte le pagine tranne la home ("./index.html" e non
      "index.html", che ritorno.js riscriverebbe in «Riprendi il viaggio»);
+     «Torna su» solo sulla home, verso l'intestazione in cima (#hero);
      «Chi siamo» in tutte tranne chisiamo.html */
   const pagina = (document.body && document.body.dataset.pagina) || "";
   const linkPie = [];
   if (pagina !== "home") linkPie.push('<a href="./index.html">Home</a>');
+  else linkPie.push('<a href="#hero">Torna su</a>');
   if (pagina !== "chisiamo") linkPie.push('<a href="chisiamo.html">Chi siamo</a>');
   linkPie.push('<a href="mailto:info@viaggioperdue.com">Scrivici</a>');
   pie.innerHTML =
