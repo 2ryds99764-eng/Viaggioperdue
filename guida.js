@@ -8054,6 +8054,20 @@ var GUIDA=[
     "mappa": "Al Tiglio, San Bernardo, Ponte in Valtellina, SO",
     "lat": 46.19217,
     "lng": 9.97853
+  },
+  {
+    "nome": "N'Uovo Vino e Cucina",
+    "indirizzo": "S.S. Cassia km 46,700",
+    "citta": "Sutri",
+    "provincia": "VT",
+    "prov": "VT",
+    "regione": "Lazio",
+    "luogo": "Sutri (VT)",
+    "tel": "+39 378 304 7224",
+    "telefono": "+39 378 304 7224",
+    "web": "https://www.nuovovinoecucina.it",
+    "note": "All’interno dell’Antico Borgo di Sutri, chef Simone Lezzerini, prima Stella Michelin e Young Chef Award nella Guida 2027 💎",
+    "mappa": "N’Uovo Vino e Cucina, S.S. Cassia km 46,700, Sutri, VT"
   }
 ];
 var GUIDA_REGPROV={
