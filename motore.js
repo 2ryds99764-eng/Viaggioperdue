@@ -270,7 +270,7 @@ function costruisciHome() {
           marchio +
           (s.heroSotto ? '<p class="hero-sotto anima d3">' + esc(s.heroSotto) + '</p>' : '') +
         '</div>' +
-        '<a class="hero-scroll" href="#sezioni" aria-label="Scorri"><span>scorri</span><span class="hero-freccia">↓</span></a>';
+        '<a class="hero-scroll" href="#categorie" aria-label="Scorri"><span>scorri</span><span class="hero-freccia">↓</span></a>';
     }
 
     /* ruotando il telefono a pagina aperta (si entra o si esce da HOME_MEDIA)
@@ -348,29 +348,12 @@ function costruisciHome() {
       '<a class="chisiamo-link anima d3" href="chisiamo.html">Chi siamo →</a>';
   }
 
-  /* ---- sezioni a parola singola (Scopri · Vivi · Assapora) ---- */
-  const sez = document.getElementById("sezioni");
-  if (sez && Array.isArray(s.sezioni)) {
-    const larghezzaSezione = cldLarghezza(window.innerWidth, 1600);
-    sez.innerHTML = s.sezioni.map(function (b, i) {
-      const sfondo = (b.immagine && b.immagine.trim() !== "")
-        ? ' data-bg="' + esc(cld(b.immagine, larghezzaSezione)) + '"' : '';
-      return '<div class="sezione' + (i % 2 ? ' sezione--destra' : '') + '">' +
-        '<div class="sezione-foto"' + sfondo + '></div>' +
-        '<div class="sezione-testo">' +
-          '<div class="sezione-parola">' + esc(b.parola) + '</div>' +
-          (b.testo ? '<p>' + escV(b.testo) + '</p>' : '') +
-        '</div>' +
-      '</div>';
-    }).join("");
-  }
-
   /* ---- categorie come grandi tessere fotografiche ---- */
   const grid = document.getElementById("categorie");
   if (grid) {
     const larghezzaTessera = cldLarghezza(Math.min(window.innerWidth, 1100) / (window.innerWidth > 860 ? 2 : 1), 1600);
     grid.innerHTML =
-      '<div class="cat-occhiello">Le cinque vie</div>' +
+      '<div class="cat-occhiello">Le sei vie</div>' +
       '<div class="tessere">' +
       T42.categorie.map(function (c, i) {
         const sfondo = (c.tessera && c.tessera.trim() !== "")
@@ -381,14 +364,16 @@ function costruisciHome() {
           '<div class="tessera-dentro">' +
             '<span class="tessera-num">' + romano(i) + '</span>' +
             '<span class="tessera-titolo">' + esc(c.titolo) + '</span>' +
-            '<span class="tessera-sub">' + esc(c.sottotitolo) + '</span>' +
+            /* in home la frase della categoria (fraseHome), altrimenti il sottotitolo;
+               il sottotitolo resta quello delle altre pagine */
+            '<span class="tessera-sub">' + esc(c.fraseHome || c.sottotitolo) + '</span>' +
           '</div>' +
         '</a>';
       }).join("") +
       '</div>';
   }
 
-  /* sfondi Cloudinary caricati pigramente: sezioni e tessere appena costruite,
+  /* sfondi Cloudinary caricati pigramente: tessere appena costruite,
      e qualunque altro [data-bg] già presente nella pagina (es. banner-estate-img);
      esclude le immagini della galleria dell'intestazione, che hanno la loro
      logica dedicata (caricamento e rotazione) più sopra */

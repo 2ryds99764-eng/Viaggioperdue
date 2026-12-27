@@ -476,7 +476,7 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
   }
 }
 
-/* ---------------- HOME IMMERSIVA (hero, sezioni, tessere) ---------------- */
+/* ---------------- HOME IMMERSIVA (hero, tessere) ---------------- */
 .wrap-largo { max-width: 1320px; margin: 0 auto; padding: 0 22px; }
 
 /* HERO a tutto schermo */
@@ -519,27 +519,6 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
 
 /* manifesto sotto l'hero */
 .manifesto { text-align: center; padding: 70px 0 30px; }
-
-/* SEZIONI a parola singola */
-.sezioni { margin: 30px 0 10px; }
-.sezione {
-  display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
-  min-height: 60vh;
-}
-.sezione--destra .sezione-foto { order: 2; }
-.sezione-foto { background-size: cover; background-position: center; min-height: 320px; }
-.sezione-testo {
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 8vh 8%; background: var(--carta);
-}
-.sezione-parola {
-  font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.6rem);
-  color: var(--blu-notte); line-height: 1.05;
-}
-.sezione-testo p {
-  font-family: var(--serif); font-size: 1.08rem; line-height: 1.75; color: #46566f;
-  margin-top: 16px; max-width: 42ch;
-}
 
 /* BANNER STAGIONALE "Pied dans l'eau" - visibile solo giugno-settembre (vedi script in index.html) */
 .banner-estate {
@@ -634,9 +613,6 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
 }
 
 @media (max-width: 860px) {
-  .sezione { grid-template-columns: 1fr; }
-  .sezione--destra .sezione-foto { order: 0; }
-  .sezione-foto { min-height: 46vh; }
   .tessere { grid-template-columns: 1fr; }
   .tessera:nth-child(n) { grid-column: span 1; }
   .tessera { min-height: 240px; }

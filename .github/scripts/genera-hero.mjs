@@ -63,7 +63,7 @@ export function costruisciBloccoHero(s) {
     "\n" +
     (s.heroSotto ? '      <p class="hero-sotto anima d3">' + esc(s.heroSotto) + "</p>\n" : "") +
     "    </div>\n" +
-    '    <a class="hero-scroll" href="#sezioni" aria-label="Scorri"><span>scorri</span><span class="hero-freccia">↓</span></a>\n' +
+    '    <a class="hero-scroll" href="#categorie" aria-label="Scorri"><span>scorri</span><span class="hero-freccia">↓</span></a>\n' +
     "  " +
     MARCATORE_FINE
   );

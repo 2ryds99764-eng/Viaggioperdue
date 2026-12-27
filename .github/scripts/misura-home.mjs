@@ -1,4 +1,4 @@
-// Misura il peso e le prestazioni della home (hero, sezioni, tessere, banner d'estate).
+// Misura il peso e le prestazioni della home (hero, tessere, banner d'estate).
 // Node, ES module. Usa Playwright (già in devDependencies); se il browser di
 // Playwright non è installato, prova il canale "chrome" (Google Chrome del Mac).
 
@@ -261,7 +261,7 @@ async function misuraProfilo(browser, profilo) {
 
   // ---- sfondi ancora "none" a fine pagina ----
   const sfondiMancanti = await pagina.evaluate(() => {
-    const classi = ["sezione-foto", "tessera-foto", "banner-estate-img"];
+    const classi = ["tessera-foto", "banner-estate-img"];
     let totale = 0, mancanti = 0;
     classi.forEach(function (classe) {
       document.querySelectorAll("." + classe).forEach(function (el) {
@@ -273,7 +273,7 @@ async function misuraProfilo(browser, profilo) {
   });
 
   console.log("");
-  console.log(`Sfondi .sezione-foto/.tessera-foto/.banner-estate-img ancora "none" a fine pagina: ${sfondiMancanti.mancanti} su ${sfondiMancanti.totale}`);
+  console.log(`Sfondi .tessera-foto/.banner-estate-img ancora "none" a fine pagina: ${sfondiMancanti.mancanti} su ${sfondiMancanti.totale}`);
 
   console.log("");
   console.log("Galleria dell'intestazione (13 campioni, uno al secondo):");

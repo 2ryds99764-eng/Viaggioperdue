@@ -63,16 +63,7 @@ const T42 = {
       "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_8639_qxpwco"
     ],
     heroTitolo: "Viaggioperdue",
-    heroSotto: "Destinazioni oltre i luoghi comuni.",
-
-    /* le tre sezioni a parola singola che si incontrano scorrendo */
-    sezioni: [
-      { parola: "Camera con vista",    testo: "Dimore dove l’ospitalità è fatta di piccoli gesti e il paesaggio entra dentro le stanze.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5181_pp5vga" },
-      { parola: "Un tavolo per due",   testo: "Cucine che raccontano un luogo, una stagione, le mani di chi ha scelto di fare le cose a modo suo.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_6904_n0zj2j" },
-      { parola: "Racconti di viaggio", testo: "Luoghi che non si visitano: si attraversano, e ci lasciano qualcosa.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5236_h4rgus" },
-      { parola: "Mestieri d’autore",  testo: "Artigiani, agricoltori, pescatori: persone da incontrare, non solo prodotti da acquistare.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/4_ywqkpr" },
-      { parola: "Vignaioli",           testo: "Chi fa vino con intenzione, controcorrente, perché certe radici meritano di sopravvivere.", immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_7370_c878u6" }
-    ]
+    heroSotto: "Destinazioni oltre i luoghi comuni."
   },
 
   /* ---- Il racconto che illustra lo spirito del progetto ----
@@ -100,10 +91,14 @@ const T42 = {
   /* ===============================================================
      LE SEI CATEGORIE
      L'ordine in cui le scrivi qui è l'ordine in cui appaiono.
+     fraseHome (facoltativo): la frase sotto il titolo nella tessera della
+     home; senza, la tessera mostra il sottotitolo, che resta quello usato
+     nelle altre pagine.
      =============================================================== */
   categorie: [
     {
       id: "locande", titolo: "Camera con vista", sottotitolo: "Dove fermarsi per la notte",
+      fraseHome: "Dimore dove l’ospitalità è fatta di piccoli gesti e il paesaggio entra dentro le stanze.",
       tessera: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5181_pp5vga",
       intro: "Aprire le persiane su un panorama inaspettato è uno dei piccoli miracoli del viaggio. Abbiamo scelto le dimore dove l’accoglienza incontra la bellezza: alberghi, rifugi e affacci sospesi, pensati per chi vuole fermarsi davvero - non solo per la notte.",
       manifesto: {
@@ -120,6 +115,7 @@ const T42 = {
     },
     {
       id: "trattorie", titolo: "Un tavolo per due", sottotitolo: "La cucina come destinazione",
+      fraseHome: "Cucine che raccontano un luogo, una stagione, le mani di chi ha scelto di fare le cose a modo suo.",
       tessera: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_6904_n0zj2j",
       intro: "C'è una cucina che vale un viaggio. Non perché si trovi in una guida, ma perché racconta un luogo, una persona, un modo di stare al mondo che altrimenti non avresti incontrato. Abbiamo scelto i tavoli dove la cucina è una destinazione: trattorie, ristoranti e osterie da raggiungere con intenzione, non per caso.",
       manifesto: {
@@ -137,6 +133,7 @@ const T42 = {
     },
     {
       id: "luoghi", titolo: "Racconti di viaggio", sottotitolo: "Luoghi da scoprire, non solo da vedere",
+      fraseHome: "Luoghi che non si visitano: si attraversano, e ci lasciano qualcosa.",
       tessera: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_5236_h4rgus",
       intro: "Certi posti non si visitano: si attraversano, e ci lasciano qualcosa. Un borgo che non è sul GPS, una strada che porta dove non si aspettava, un panorama che toglie le parole. Abbiamo scelto i luoghi che hanno una storia da raccontare, e che cambiano, almeno un po', chi li percorre.",
       manifesto: {
@@ -152,6 +149,7 @@ const T42 = {
     },
     {
       id: "artigiani", titolo: "Mestieri d'autore", sottotitolo: "La sapienza del fare",
+      fraseHome: "Artigiani, agricoltori, pescatori: persone da incontrare, non solo prodotti da acquistare.",
       tessera: "https://res.cloudinary.com/dspgc41gt/image/upload/5_ae6n4v",
       intro: "L’importanza del dettaglio. C’è un sapere che non si trova sui motori di ricerca. Si trova in una bottega, al mercato del pesce al mattino presto, in un campo coltivato con la saggezza di un tempo. Nelle mani di chi ha imparato guardando e poi ha fatto proprio. Abbiamo scelto i mestieri dove l’identità di chi fa è inseparabile da ciò che produce - persone da incontrare, non solo prodotti da acquistare.",
       manifesto: {
@@ -167,6 +165,7 @@ const T42 = {
     },
     {
       id: "vignaioli", titolo: "Vignaioli", sottotitolo: "Il vino come memoria di un territorio",
+      fraseHome: "Chi fa vino con intenzione, controcorrente, perché certe radici meritano di sopravvivere.",
       tessera: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_7370_c878u6",
       intro: "Il vino racconta ciò che la terra ricorda. Un vitigno antico, un suolo che nessun altro ha, un clima che non si ripete: ogni bottiglia è la memoria di un luogo preciso e di chi ha scelto di custodirlo. Abbiamo scelto i vignaioli che fanno vino con intenzione (controcorrente, spesso in solitudine) perché certe radici, letterali e culturali, meritano di sopravvivere.",
       manifesto: {

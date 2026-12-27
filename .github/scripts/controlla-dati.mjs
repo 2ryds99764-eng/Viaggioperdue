@@ -798,7 +798,6 @@ controllaFormaEmail(GUIDA, "GUIDA");
   const sito = T42.sito || {};
   ["logo", "logoBianco", "hero"].forEach(function (campo) { verificaFile(sito[campo], "sito " + campo, false); });
   verificaElenco(sito.heroGalleria, "sito heroGalleria", false);
-  (sito.sezioni || []).forEach(function (b, i) { verificaFile(b.immagine, "sito sezioni[" + i + "] immagine", false); });
 
   if (mancantiPresto.length) {
     const unici = [...new Set(mancantiPresto)];
