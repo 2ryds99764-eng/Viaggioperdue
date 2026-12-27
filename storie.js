@@ -190,15 +190,16 @@ T42.storie = {
     },
     campanini: {
       occhiello: "Un tavolo per due · Busseto",
-      titolo: "Una storia di campagna, di tavola e di famiglia",
+      titolo: "Dove la strada rallenta",
       sottotitolo: "Trattoria Campanini - Madonna dei Prati, Busseto",
       copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_4381_u74xvg",
       paragrafi: [
-        "Imboccata la strada per Madonna dei Prati, cambia il mondo. Campi curati, case coloniche, silenzio. E di fronte al santuario, dove il giovane Verdi suonava l’organo, da oltre cent’anni si trova la trattoria della famiglia Campanini.",
-        "La storia inizia nel 1911, con un punto di ristoro per i pellegrini. I Campanini erano mezzadri di Giovannino Guareschi e fu in quegli anni che si intrecciarono le radici tra il lavoro dei campi e quella vocazione all’ospitalità che non li ha mai lasciati. La gestione vera prese avvio nel 1968: in cucina nonna Turivia e mamma Maria, custodi delle paste ripiene e delle tagliatelle come voleva la nonna. In sala c’era la Franca.",
-        "Per oltre quarant’anni, ogni giorno, Maria Campanini percorse i trenta chilometri da Piacenza fino a Madonna dei Prati. Tutti la chiamavano la Franca, un errore dell’anagrafe che diventò un nome. Sempre sorridente, sempre disponibile, aveva rinunciato da giovane a una voce bellissima e al sogno di cantare per stare accanto alla madre e al fratello. Ci ha lasciati nel 2019, a 62 anni. E il vuoto che ha lasciato è incolmabile.",
-        "Oggi la trattoria appartiene alla terza generazione: la signora Maria e il figlio Stefano. Qualcosa è cambiato, cotture a bassa temperatura, meno grassi, ma il principio resta: custodire i sapori senza standardizzare niente.",
-        "Il cuore del locale è la torta fritta col culatello. I culatelli entrano in cantina a giugno, aspettano tre anni, qualcuno fino a 42 mesi. In tavola ne arrivano sempre due stagionature diverse, perché si capisca come i sapori cambiano e si approfondiscono nel tempo."
+        "Esistono strade che si prendono per arrivare e altre che, appena imboccate, invitano a rallentare. Quella per Madonna dei Prati è tra queste. I campi si stendono ordinati, le case coloniche stanno ciascuna al proprio posto, e il silenzio ha lo spessore che conosce soltanto la Bassa. In fondo c’è un santuario, dove si ricorda un giovane Verdi seduto all’organo. Di fronte, una trattoria.",
+        "I primi a bussare furono i pellegrini. Era il 1911 e, a chi arrivava fin qui per devozione, i Campanini offrivano un ristoro, perché anche il corpo, dopo tanta strada, ha le sue esigenze. La famiglia lavorava anche la terra e, anni dopo, fu mezzadra di un padrone che di campagna e di uomini se ne intendeva: Giovannino Guareschi. Si può immaginare che da queste parti Don Camillo non avrebbe disdegnato una sedia libera.",
+        "Nel 1968 il ristoro diventò trattoria. In cucina nonna Turivia e mamma Maria tiravano la sfoglia, chiudevano le paste ripiene, tagliavano le tagliatelle. Erano gesti che non avevano bisogno di ricettario, perché passavano da una mano all’altra guardando.",
+        "In sala sarebbe poi arrivata la Franca. All’anagrafe, per un errore, era stata registrata come Maria, lo stesso nome della madre. Per tutti rimase la Franca. Aveva una voce bellissima e il desiderio di cantare. Scelse di restare accanto alla madre e al fratello Stefano. Per più di quarant’anni percorse ogni giorno i trenta chilometri da Piacenza, e la voce che non portò su un palco la spese tra i tavoli, per accogliere chi entrava. Se n’è andata nel 2019, a 62 anni. Chi l’ha conosciuta la cerca ancora con gli occhi, tra la cucina e la sala.",
+        "Sotto, intanto, c’è chi aspetta. I culatelli scendono in cantina a giugno e vi rimangono per anni, alcuni fino a 42 mesi, al buio, affidati a quell’aria umida che altrove sarebbe un difetto. Quando salgono in tavola sono in due, di età diversa. Il primo assaggio racconta una storia, il secondo la corregge. Ad accompagnare i salumi c’è poi la torta fritta, gonfia e calda, come vuole la tradizione.",
+        "Oggi la signora Maria ha accanto Stefano, il fratello di Franca. Qualche fuoco si è abbassato e qualche grasso è uscito dalla cucina. Il sapore è rimasto quello. Fuori la strada torna verso il mondo, e conviene percorrerla con la stessa lentezza dell’andata."
       ]
     },
     poliform: {
