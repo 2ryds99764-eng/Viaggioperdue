@@ -418,10 +418,10 @@ T42.escape = Object.assign({}, T42.escape, {
 
     primaDiPartire: [
       { etichetta: "PRENOTARE", testo: "Necessario, soprattutto nei fine settimana." },
-      { etichetta: "APERTURA", testo: "Tutto l'anno, anche in inverno." },
+      { etichetta: "APERTURA", testo: "Tutto l’anno, anche in inverno." },
       { etichetta: "PREZZI", testo: "Contenuti." },
       { etichetta: "PALAZZO BESTA", testo: "Da mercoledì a domenica, 9.30-13 e 14-16.30. La biglietteria chiude mezz’ora prima. Intero 6 euro, pagamento senza contanti." },
-      { etichetta: "ARRIVARE", testo: "Da Ponte si sale oltre la chiesetta di San Rocco, poi a sinistra per San Bernardo. Si parcheggia dove finisce l'asfalto. L'auto serve." }
+      { etichetta: "ARRIVARE", testo: "Da Ponte si sale oltre la chiesetta di San Rocco, poi a sinistra per San Bernardo. Si parcheggia dove finisce l’asfalto. L’auto serve." }
     ],
     notaVerifica: "Informazioni raccolte il 26 e 27 dicembre 2026. Percorso da paesidivaltellina.eu, orari di Palazzo Besta dal sito del museo. Orari e condizioni dei sentieri vanno controllati prima di partire."
   }

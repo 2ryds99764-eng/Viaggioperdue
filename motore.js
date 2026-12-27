@@ -1234,7 +1234,6 @@ function sostituisciRighe(contenitore, inizio, htmlPrima, htmlDopo) {
 
 const ESCAPE_MESI_ABBR = ["GEN","FEB","MAR","APR","MAG","GIU","LUG","AGO","SET","OTT","NOV","DIC"];
 const ESCAPE_ETICHETTA_STATO = { aperto: "APERTA OGGI", chiuso: "CHIUSA OGGI", gozzo: "GOZZO IN MARE OGGI" };
-const ESCAPE_NUMERI_IT = ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci"];
 
 function costruisciEscape() {
   const params = new URLSearchParams(window.location.search);
@@ -1346,8 +1345,7 @@ function costruisciEscape() {
   const guidaIniziale = window.GUIDA || null;
   const giornateEl = document.getElementById("escape-giornate");
   if (giornateEl && es.giornate && es.giornate.length) {
-    const notti = Math.max(es.giornate.length - 1, 1);
-    const titoloSezione = "Le " + (ESCAPE_NUMERI_IT[notti] || notti) + " giornate";
+    const titoloSezione = "Le giornate";
     giornateEl.innerHTML = '<h2 class="storia-h2">' + esc(titoloSezione) + '</h2>' +
       es.giornate.map(function (g) {
         let html = '<h3 class="escape-sottotitolo">' + esc(g.titolo) + '<span class="escape-giorno">' + esc(g.giorno) + '</span></h3>';
