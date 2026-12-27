@@ -13,7 +13,7 @@
 // Uso: node .github/scripts/test-trattini.mjs [--base https://www.viaggioperdue.com]
 
 import { chromium } from "playwright";
-import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
+import { rapportoIubenda, bloccato } from "./blocca-iubenda.mjs"; // iubenda e statistiche Cloudflare serviti vuoti, mai eseguiti
 import fs from "node:fs";
 import vm from "node:vm";
 
@@ -52,7 +52,7 @@ async function visita(browser, voce) {
   const pagina = await contesto.newPage();
   if (voce === LUGLIO) await pagina.clock.setFixedTime(new Date(new Date().getFullYear(), 6, 15, 12, 0, 0));
   await pagina.route("**/*", async (route) => {
-    if (IUBENDA.test(route.request().url())) return route.fallback(); // al blocco di iubenda, non in rete
+    if (bloccato(route.request().url())) return route.fallback(); // al blocco (iubenda, statistiche), non in rete
     const req = route.request();
     if (req.resourceType() !== "image") return route.continue();
     const h = await req.allHeaders();

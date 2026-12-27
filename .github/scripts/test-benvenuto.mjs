@@ -10,9 +10,12 @@
 //     chiuso: overlay subito, senza banner;
 //  5. iubenda bloccato (richieste annullate): overlay subito.
 // Uso: node .github/scripts/test-benvenuto.mjs [--base https://www.viaggioperdue.com]
-// Si lancia a mano; esce con 1 se una prova fallisce. Node, ES module, Playwright.
+// Si lancia a mano; esce con 1 se una prova fallisce. Le statistiche di Cloudflare
+// (cloudflareinsights.com, /cdn-cgi/rum) sono bloccate da blocca-statistiche.mjs;
+// iubenda no, perché è ciò che si prova. Node, ES module, Playwright.
 
 import { chromium } from "playwright";
+import { rapportoStatistiche, bloccato } from "./blocca-statistiche.mjs"; // statistiche Cloudflare servite vuote; iubenda resta vero
 
 const iBase = process.argv.indexOf("--base");
 const BASE = (iBase !== -1 ? process.argv[iBase + 1] : "https://www.viaggioperdue.com").replace(/\/$/, "");
@@ -34,6 +37,7 @@ async function avviaBrowser() {
 async function senzaJxl(pagina) {
   await pagina.route("**/*", async (route) => {
     const req = route.request();
+    if (bloccato(req.url())) return route.fallback(); // al blocco delle statistiche, non in rete
     if (req.resourceType() !== "image") return route.continue();
     const h = await req.allHeaders();
     return route.continue({ headers: { ...h, accept: (h.accept || "").split(",").filter((x) => !/jxl/.test(x)).join(",") } });
@@ -143,5 +147,6 @@ async function provaScelta(browser, nomeProfilo, profilo, scelta) {
 
   await browser.close();
   console.log(`\nAsserzioni: ${ok + ko} | OK: ${ok} | FAIL: ${ko} | durata ${((Date.now() - inizio) / 1000).toFixed(0)} s`);
-  process.exit(ko ? 1 : 0);
+  const statisticheInRete = rapportoStatistiche();
+  process.exit(ko || statisticheInRete ? 1 : 0);
 })();

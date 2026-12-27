@@ -6,7 +6,7 @@
 // Node, ES module.
 
 import { chromium } from "playwright";
-import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
+import { rapportoIubenda, bloccato } from "./blocca-iubenda.mjs"; // iubenda e statistiche Cloudflare serviti vuoti, mai eseguiti
 import fs from "node:fs";
 import vm from "node:vm";
 

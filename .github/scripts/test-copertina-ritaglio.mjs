@@ -7,7 +7,7 @@
 // Node, ES module.
 
 import { chromium } from "playwright";
-import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
+import { rapportoIubenda, bloccato } from "./blocca-iubenda.mjs"; // iubenda e statistiche Cloudflare serviti vuoti, mai eseguiti
 
 const BASE = process.argv[2] || "http://localhost:8198";
 let ok = 0, falliti = 0;

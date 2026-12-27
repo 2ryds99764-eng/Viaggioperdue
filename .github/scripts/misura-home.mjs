@@ -3,7 +3,7 @@
 // Playwright non è installato, prova il canale "chrome" (Google Chrome del Mac).
 
 import { chromium, devices } from "playwright";
-import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
+import { rapportoIubenda, bloccato } from "./blocca-iubenda.mjs"; // iubenda e statistiche Cloudflare serviti vuoti, mai eseguiti
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

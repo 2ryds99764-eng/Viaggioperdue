@@ -10,11 +10,12 @@
 // riportati a parte e non fanno fallire). Node, ES module, Playwright.
 
 import { chromium } from "playwright";
-import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
+import { rapportoIubenda, bloccato } from "./blocca-iubenda.mjs"; // iubenda e statistiche Cloudflare serviti vuoti, mai eseguiti
 import fs from "node:fs";
 import vm from "node:vm";
 
 const iBase = process.argv.indexOf("--base");
+let effettiBlocco = 0; // messaggi di console causati dalle risorse bloccate
 const BASE = (iBase !== -1 ? process.argv[iBase + 1] : "https://www.viaggioperdue.com").replace(/\/$/, "");
 const PARALLELE = 4;
 const UA = "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36";
@@ -51,7 +52,7 @@ async function visita(browser, percorso) {
   const pagina = await contesto.newPage();
   const problemi = [];
   await pagina.route("**/*", async (route) => {
-    if (IUBENDA.test(route.request().url())) return route.fallback(); // al blocco di iubenda, non in rete
+    if (bloccato(route.request().url())) return route.fallback(); // al blocco (iubenda, statistiche), non in rete
     const req = route.request();
     if (req.resourceType() !== "image") return route.continue();
     const h = await req.allHeaders();
@@ -69,6 +70,10 @@ async function visita(browser, percorso) {
     const loc = (m.location() || {}).url || "";
     /* «Failed to load resource» ripete una risposta già registrata sopra */
     if (/^Failed to load resource/.test(m.text())) return;
+    /* effetto del blocco stesso: una risorsa bloccata servita vuota (es. il
+       beacon di Cloudflare con l'attributo integrity) non è un problema da
+       contare; si riporta solo il numero */
+    if ((m.text().match(/https?:\/\/[^\s'"]+/g) || []).some(bloccato)) { effettiBlocco++; return; }
     problemi.push({ tipo: "console", url: loc, testo: m.text().slice(0, 200), terzi: diTerzi(loc) || /cloudflareinsights|iubenda/.test(m.text()) });
   });
   pagina.on("pageerror", (e) => problemi.push({ tipo: "errore di pagina", url: percorso, testo: e.message.slice(0, 200), terzi: false }));
@@ -121,6 +126,7 @@ async function visita(browser, percorso) {
   stampa(nostri);
   console.log(`\nProblemi di terze parti (non fanno fallire il test): ${terzi.length}`);
   stampa(terzi);
+  console.log(`\nMessaggi di console dovuti alle risorse bloccate (iubenda, statistiche), non contati: ${effettiBlocco}`);
   const iubendaInRete = rapportoIubenda();
   process.exit((nostri.length) || iubendaInRete ? 1 : 0);
 })();

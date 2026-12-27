@@ -2,7 +2,7 @@
 // su un set di pagine, a tre viewport. Node, ES module. Usa Playwright (channel "chrome").
 
 import { chromium } from "playwright";
-import { rapportoIubenda, IUBENDA } from "./blocca-iubenda.mjs"; // iubenda servito vuoto, mai eseguito
+import { rapportoIubenda, bloccato } from "./blocca-iubenda.mjs"; // iubenda e statistiche Cloudflare serviti vuoti, mai eseguiti
 
 const BASE = "http://localhost:8098/";
 

@@ -208,15 +208,19 @@ Testi del sito: niente trattini lunghi (lo verificano controlla-dati e test-trat
 
 ## Il giro di controllo del sito pubblicato (prima di pubblicare)
 
-Le verifiche in produzione, come quelle in locale, si fanno con iubenda
-bloccato: lo script dei cookie non viene mai eseguito. Tutti i test e gli
-script di misura che aprono un browser (in .github/scripts, tranne
-test-benvenuto) importano `blocca-iubenda.mjs`, che risponde a vuoto alle
-richieste verso iubenda.com e i suoi sottodomini e alla fine stampa quante ne
-ha viste, quante ne ha servite vuote e quante sono arrivate in rete o sono
-sfuggite al blocco: queste ultime devono essere zero, altrimenti lo script
-esce con errore. Il banner dei cookie quindi non compare nelle prove, e il suo
-funzionamento con il sito lo controlla solo test-benvenuto.
+Le verifiche in produzione, come quelle in locale, si fanno con iubenda e
+con le statistiche di Cloudflare (Web Analytics) bloccati: lo script dei
+cookie non viene mai eseguito e le prove non finiscono nelle statistiche.
+Tutti i test e gli script di misura che aprono un browser (in .github/scripts)
+importano `blocca-iubenda.mjs`, che risponde a vuoto alle richieste verso
+iubenda.com, cloudflareinsights.com (con i loro sottodomini) e qualsiasi
+indirizzo /cdn-cgi/rum; il lavoro lo fa `blocchi-rete.mjs`. Alla fine ogni
+script stampa, per i due gruppi, quante richieste ha viste, quante ne ha
+servite vuote e quante sono arrivate in rete o sono sfuggite al blocco:
+queste ultime devono essere zero, altrimenti lo script esce con errore. Il
+banner dei cookie quindi non compare nelle prove, e il suo funzionamento con
+il sito lo controlla solo test-benvenuto, che importa `blocca-statistiche.mjs`
+(blocca le statistiche, lascia passare iubenda).
 
 `node .github/scripts/test-risposte-errore.mjs` apre una per una tutte le
 pagine del sito pubblicato (home, guida, hotel, itinerari, escape, mappa, ogni
