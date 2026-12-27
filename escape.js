@@ -359,7 +359,7 @@ T42.escape = Object.assign({}, T42.escape, {
     titolo: "Ponte in Valtellina",
     regione: "Lombardia",
     sottotitolo: "una notte o due davanti alle Orobie",
-    intro: "Un agriturismo a circa 1200 metri, sopra Ponte. La strada è asfaltata, la vista arriva fino alle cime innevate.",
+    intro: "Sopra Ponte la strada sale, lascia in basso le case del borgo e si fa più stretta. A circa 1200 metri c’è un prato, e davanti le Orobie con le cime innevate. La strada finisce qui, e viene voglia di fermarsi con lei.",
     copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798316907/IMG_3785_fjmfyw.jpg",
     ritaglioCopertinaX: 15,
     finestra: {
@@ -371,9 +371,8 @@ T42.escape = Object.assign({}, T42.escape, {
     },
 
     percheCiSiVa: [
-      "Si va a San Bernardo per stare in alto e in pace. La famiglia vive accanto al ristorante e porta in tavola anche i prodotti della propria azienda, vino compreso.",
-      "La cucina è quella valtellinese: salumi e formaggi, sciat, pizzoccheri, gnocchetti alle erbe. Poi arrosto o roastbeef con le patate di montagna.",
-      "Basta anche una notte. Si arriva al mattino, si visita Ponte, si cena in agriturismo e il giorno dopo si cammina. Con la seconda notte si aggiunge Teglio."
+      "A San Bernardo si va per rimanere in alto e attendere la sera senza rumore. La famiglia proprietaria abita accanto al ristorante. Quel che la loro azienda produce passa dalla terra alla tavola, vino compreso.",
+      "La cucina parla valtellinese. Si comincia da salumi e formaggi. Seguono gli sciat, che vanno assaggiati caldi, e i pizzoccheri, che non ammettono fretta. Ci sono poi gli gnocchetti alle erbe. Chi ha ancora appetito può gustare l’arrosto o il roastbeef, con le patate di montagna."
     ],
 
     base: [
@@ -381,7 +380,7 @@ T42.escape = Object.assign({}, T42.escape, {
         nome: "Agriturismo Al Tiglio",
         luogo: "Località San Bernardo, Ponte in Valtellina (SO)",
         dettaglio: "ALCUNE CAMERE",
-        testo: "Camere e coperti sono pochi. Si prenota, soprattutto nei fine settimana.",
+        testo: "Le camere sono poche, i posti a tavola anche. Conviene sempre chiamare in anticipo, soprattutto nel fine settimana.",
         tel: "+39 338 2163177",
         mappaIndirizzo: "Al Tiglio, San Bernardo, Ponte in Valtellina, SO",
         lat: 46.19217,
@@ -393,7 +392,7 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Arrivo", giorno: "VEN",
         paragrafi: [
-          "Si sale con la luce, per vedere le Orobie dal prato. Cena in casa."
+          "Si sale finché c’è luce, perché le montagne vanno ammirate prima di sedersi a tavola. Poi la cena, e nessun motivo per rimettersi in macchina."
         ],
         note: [],
         ristoranti: []
@@ -401,15 +400,16 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Ponte e Teglio", giorno: "SAB",
         paragrafi: [
-          "A Ponte, la chiesa di San Maurizio con la lunetta di Bernardino Luini. A Teglio, gli affreschi e le stüe di Palazzo Besta. Controlla prima gli orari."
+          "A Ponte, nella chiesa di San Maurizio, basta alzare gli occhi per ammirare la lunetta di Bernardino Luini. A Teglio si visita Palazzo Besta. Nel salone l’Orlando Furioso corre sulle pareti, in un’altra sala il mondo intero è dipinto sulla volta. Al piano terra le stele dell’età del Rame ricordano che la valle era abitata molto prima dei suoi palazzi."
         ],
+        link: { testo: "Palazzo Besta, sito web →", url: "https://museilombardia.cultura.gov.it/musei/palazzo-besta/" },
         note: [],
         ristoranti: []
       },
       {
         titolo: "A piedi", giorno: "DOM",
         paragrafi: [
-          "D'estate e con terreno asciutto, l'anello della Campòndola: da San Bernardo all'alpe Campo, al monte Campòndola e all'alpe di Rhon. Circa 4 ore e 900 metri di dislivello, per escursionisti allenati, con tratti esposti in alto. D'inverno non salire in quota senza esperienza e attrezzatura. Chiedi in famiglia cosa è percorribile quel giorno."
+          "D’estate, e con il terreno asciutto, da San Bernardo parte l’anello della Campòndola. Tocca l’alpe Campo, sale al monte e torna dall’alpe di Rhon. Sono circa 4 ore e 900 metri di dislivello, per escursionisti allenati, con tratti esposti in alto. D’inverno è prudente non salire in quota senza esperienza e attrezzatura. Prima di partire chiedete in agriturismo quali sentieri si possono percorrere quel giorno."
         ],
         note: [],
         ristoranti: []
@@ -420,9 +420,10 @@ T42.escape = Object.assign({}, T42.escape, {
       { etichetta: "PRENOTARE", testo: "Necessario, soprattutto nei fine settimana." },
       { etichetta: "APERTURA", testo: "Tutto l'anno, anche in inverno." },
       { etichetta: "PREZZI", testo: "Contenuti." },
+      { etichetta: "PALAZZO BESTA", testo: "Da mercoledì a domenica, 9.30-13 e 14-16.30. La biglietteria chiude mezz’ora prima. Intero 6 euro, pagamento senza contanti." },
       { etichetta: "ARRIVARE", testo: "Da Ponte si sale oltre la chiesetta di San Rocco, poi a sinistra per San Bernardo. Si parcheggia dove finisce l'asfalto. L'auto serve." }
     ],
-    notaVerifica: "Informazioni raccolte il 26 dicembre 2026. Percorso da paesidivaltellina.eu. Orari dei musei e condizioni dei sentieri vanno controllati prima di partire."
+    notaVerifica: "Informazioni raccolte il 26 e 27 dicembre 2026. Percorso da paesidivaltellina.eu, orari di Palazzo Besta dal sito del museo. Orari e condizioni dei sentieri vanno controllati prima di partire."
   }
 
 });

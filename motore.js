@@ -1355,6 +1355,11 @@ function costruisciEscape() {
         if (g.note && g.note.length) {
           html += g.note.map(function (n) { return '<p class="rp"><em>' + escV(n) + '</em></p>'; }).join("");
         }
+        /* link (facoltativo): { testo, url }, sotto paragrafi e note; prima
+           della riga dei ristoranti, che il secondo tempo cerca da qui in giù */
+        if (g.link && g.link.testo && /^https:\/\//.test(g.link.url || "")) {
+          html += '<div class="itin-tac-link escape-link-giornata"><a class="itin-link-storia" href="' + esc(g.link.url) + '" target="_blank" rel="noopener">' + esc(g.link.testo) + '</a></div>';
+        }
         html += htmlRigaRistoranti(g.ristoranti, guidaIniziale);
         if (g.bivio && g.bivio.length) {
           html += '<div class="escape-bivio-gruppo">' + g.bivio.map(function (bv) {
