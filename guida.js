@@ -8067,7 +8067,9 @@ var GUIDA=[
     "telefono": "+39 378 304 7224",
     "web": "https://www.nuovovinoecucina.it",
     "note": "All’interno dell’Antico Borgo di Sutri, chef Simone Lezzerini, prima Stella Michelin e Young Chef Award nella Guida 2027 💎",
-    "mappa": "N’Uovo Vino e Cucina, S.S. Cassia km 46,700, Sutri, VT"
+    "mappa": "N’Uovo Vino e Cucina, S.S. Cassia km 46,700, Sutri, VT",
+    "lat": 42.230221,
+    "lng": 12.25706
   }
 ];
 var GUIDA_REGPROV={

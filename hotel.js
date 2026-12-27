@@ -5396,7 +5396,9 @@ var HOTEL=[
     "email": "info@casalebonaparte.it",
     "web": "https://casalebonaparte.it",
     "note": "Casale del Seicento, fu il casino di caccia di Luciano Bonaparte, fratello di Napoleone 🌳 ♥️",
-    "mappa": "Casale Bonaparte, S.P. Doganella km 17, Cellere, VT"
+    "mappa": "Casale Bonaparte, S.P. Doganella km 17, Cellere, VT",
+    "lat": 42.506975,
+    "lng": 11.737244
   }
 ];
 var HOTEL_PROVCITTA={
