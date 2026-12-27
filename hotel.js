@@ -5381,6 +5381,22 @@ var HOTEL=[
     "mappa": "Al Tiglio, San Bernardo, Ponte in Valtellina, SO",
     "lat": 46.19217,
     "lng": 9.97853
+  },
+  {
+    "nome": "Casale Bonaparte",
+    "indirizzo": "S.P. Doganella km 17",
+    "citta": "Cellere",
+    "provincia": "VT",
+    "prov": "VT",
+    "regione": "Lazio",
+    "luogo": "Cellere (VT)",
+    "tel": "+39 349 2577459",
+    "telefono": "+39 349 2577459",
+    "cellulare": "",
+    "email": "info@casalebonaparte.it",
+    "web": "https://casalebonaparte.it",
+    "note": "Casale del Seicento, fu il casino di caccia di Luciano Bonaparte, fratello di Napoleone 🌳 ♥️",
+    "mappa": "Casale Bonaparte, S.P. Doganella km 17, Cellere, VT"
   }
 ];
 var HOTEL_PROVCITTA={
