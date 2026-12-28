@@ -442,6 +442,8 @@ T42.escape = Object.assign({}, T42.escape, {
       ]
     },
 
+    video: { vimeo: "1258412885", hash: "8c1c5c964d", titolo: "Tuscia, l’acqua e il tufo", poster: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458447/IMG_9210_cmfepw.jpg" },
+
     percheCiSiVa: [
       "Si va per i luoghi che chiedono un piccolo pedaggio di fatica. A Civita si entra a piedi. All’isola si arriva in battello. L’eremo si concede a chi cammina."
     ],

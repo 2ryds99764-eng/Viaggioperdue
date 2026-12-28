@@ -652,6 +652,15 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
 }
 .escape-foto-giornata figure { margin: 0; aspect-ratio: 4/3; overflow: hidden; }
 .escape-foto-giornata img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* video dell'Escape: poster 16:9 con pulsante, il lettore Vimeo arriva al tocco */
+.escape-video { margin: 28px 0 8px; aspect-ratio: 16/9; background: var(--blu-notte); }
+.escape-video-avvio { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; }
+.escape-video-avvio img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.escape-video-play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: rgba(20,35,63,0.72); box-shadow: 0 2px 12px rgba(0,0,0,0.25); transition: background .2s; }
+.escape-video-play::after { content: ""; position: absolute; left: 29px; top: 22px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #fff; }
+.escape-video-avvio:hover .escape-video-play { background: var(--blu); }
+.escape-video-avvio:focus-visible { outline: 3px solid var(--blu); outline-offset: 3px; }
+.escape-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 .storia-contatti-box {
   text-align: center; border: 1px solid var(--filo); border-top: 3px solid var(--blu);

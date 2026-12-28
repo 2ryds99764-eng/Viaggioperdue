@@ -1313,6 +1313,35 @@ function costruisciEscape() {
       es.percheCiSiVa.map(function (p) { return '<p class="rp">' + escV(p) + '</p>'; }).join("");
   }
 
+  /* ---- video (facoltativo): prima del tocco solo il poster da Cloudinary,
+     nessuna richiesta a Vimeo; al tocco il lettore Vimeo con dnt=1. Il
+     contenitore nasce qui, così gli Escape senza video restano identici ---- */
+  const vid = es.video;
+  if (perche && vid && /^\d+$/.test(vid.vimeo || "") && /^https:\/\//.test(vid.poster || "")) {
+    const titoloVideo = vid.titolo || es.titolo;
+    const box = document.createElement("div");
+    box.className = "escape-video";
+    box.id = "escape-video";
+    box.innerHTML = '<button type="button" class="escape-video-avvio" aria-label="Guarda il video">' +
+      '<img src="' + esc(cld(vid.poster, 800)) + '" srcset="' + esc(cldSrcset(vid.poster, [480, 800, 1200, 1600])) + '"' +
+      ' sizes="(max-width: 760px) 100vw, 704px" loading="lazy" decoding="async" alt="">' +
+      '<span class="escape-video-play" aria-hidden="true"></span></button>';
+    perche.insertAdjacentElement("afterend", box);
+    box.querySelector("button").addEventListener("click", function () {
+      const src = "https://player.vimeo.com/video/" + vid.vimeo +
+        "?" + (/^[0-9a-f]+$/i.test(vid.hash || "") ? "h=" + vid.hash + "&" : "") +
+        "dnt=1&autoplay=1&playsinline=1";
+      const ifr = document.createElement("iframe");
+      ifr.src = src;
+      ifr.title = titoloVideo;
+      ifr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
+      ifr.setAttribute("allowfullscreen", "");
+      box.innerHTML = "";
+      box.appendChild(ifr);
+      ifr.focus();
+    });
+  }
+
   /* ---- la base: uno o più contatti/alloggi di riferimento ---- */
   const base = document.getElementById("escape-base");
   if (base && es.base && es.base.length) {
