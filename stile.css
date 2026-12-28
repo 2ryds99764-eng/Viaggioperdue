@@ -646,6 +646,12 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
 .storia-griglia img { width: 100%; height: 100%; object-fit: cover; display: block;
   transition: transform 1s ease; }
 .storia-griglia figure:hover img { transform: scale(1.05); }
+/* foto delle giornate di un Escape: una colonna sul telefono, due o tre più larghe */
+.escape-foto-giornata {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 18px 0 6px;
+}
+.escape-foto-giornata figure { margin: 0; aspect-ratio: 4/3; overflow: hidden; }
+.escape-foto-giornata img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .storia-contatti-box {
   text-align: center; border: 1px solid var(--filo); border-top: 3px solid var(--blu);

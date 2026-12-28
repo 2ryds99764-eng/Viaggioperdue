@@ -1358,6 +1358,15 @@ function costruisciEscape() {
         if (g.link && g.link.testo && /^https:\/\//.test(g.link.url || "")) {
           html += '<div class="itin-tac-link escape-link-giornata"><a class="itin-link-storia" href="' + esc(g.link.url) + '" target="_blank" rel="noopener">' + esc(g.link.testo) + '</a></div>';
         }
+        /* foto (facoltative): [{ url, alt }], sotto paragrafi, note e link;
+           prima della riga dei ristoranti, che il secondo tempo inserisce dopo */
+        const foto = (g.foto || []).filter(function (f) { return f && /^https:\/\//.test(f.url || ""); });
+        if (foto.length) {
+          html += '<div class="escape-foto-giornata">' + foto.map(function (f) {
+            return '<figure><img src="' + esc(cld(f.url, 800)) + '" srcset="' + esc(cldSrcset(f.url, [480, 800, 1200])) + '"' +
+              ' sizes="(max-width: 520px) 100vw, (max-width: 760px) 50vw, 352px" loading="lazy" decoding="async" alt="' + esc(f.alt || es.titolo) + '"></figure>';
+          }).join("") + '</div>';
+        }
         html += htmlRigaRistoranti(g.ristoranti, guidaIniziale);
         if (g.bivio && g.bivio.length) {
           html += '<div class="escape-bivio-gruppo">' + g.bivio.map(function (bv) {

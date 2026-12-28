@@ -424,6 +424,106 @@ T42.escape = Object.assign({}, T42.escape, {
       { etichetta: "ARRIVARE", testo: "Da Ponte si sale oltre la chiesetta di San Rocco, poi a sinistra per San Bernardo. Si parcheggia dove finisce l’asfalto. L’auto serve." }
     ],
     notaVerifica: "Informazioni raccolte il 26 e 27 dicembre 2026. Percorso da paesidivaltellina.eu, orari di Palazzo Besta dal sito del museo. Orari e condizioni dei sentieri vanno controllati prima di partire."
+  },
+
+  "tuscia-acqua-e-tufo": {
+    occhiello: "Escape N.7 · Tuscia",
+    titolo: "Tuscia, l’acqua e il tufo",
+    regione: "Lazio",
+    sottotitolo: "due notti da Soriano alla gola del Fiora",
+    intro: "C’è una Tuscia che non si lascia attraversare in fretta. Sale tra i castagni, si sporge su un ponte, prende il largo sul lago e alla fine scende in una gola, dove qualcuno scavò una chiesa per restare solo.",
+    copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458333/IMG_9153_dzgeir.jpg",
+    finestra: {
+      tipo: "due-stati",
+      mesi: ["chiuso","chiuso","chiuso","chiuso","chiuso","aperto","aperto","aperto","aperto","aperto","chiuso","chiuso"],
+      legenda: [
+        {stato:"aperto", label:"Con l’isola: da giugno a ottobre"},
+        {stato:"chiuso", label:"Isola Bisentina chiusa o solo in giorni festivi"}
+      ]
+    },
+
+    percheCiSiVa: [
+      "Si va per i luoghi che chiedono un piccolo pedaggio di fatica. A Civita si entra a piedi. All’isola si arriva in battello. L’eremo si concede a chi cammina."
+    ],
+
+    base: [
+      {
+        nome: "Locanda Romantica Pucci",
+        luogo: "Piazza Cavour 1, Bagnoregio (VT)",
+        dettaglio: "IL VENERDÌ",
+        testo: "A Bagnoregio, a due passi da Civita.",
+        tel: "+39 0761 792121",
+        mappaIndirizzo: "Piazza Cavour 1, Bagnoregio, VT",
+        sitoWeb: "https://www.hotelromanticapucci.it"
+      },
+      {
+        nome: "Casale Bonaparte",
+        luogo: "S.P. Doganella km 17, Cellere (VT)",
+        dettaglio: "IL SABATO",
+        testo: "Tra gli ulivi di Cellere, sulla strada del Fiora.",
+        tel: "+39 349 2577459",
+        mappaIndirizzo: "Casale Bonaparte, S.P. Doganella km 17, Cellere, VT",
+        sitoWeb: "https://casalebonaparte.it",
+        lat: 42.506975,
+        lng: 11.737244
+      },
+      {
+        nome: "Palazzo Catalani",
+        luogo: "Via Montecavallo 26, Soriano nel Cimino (VT)",
+        dettaglio: "IN ALTERNATIVA IL VENERDÌ",
+        testo: "A Soriano, per chi preferisce restare tra i castagni.",
+        tel: "+39 0761 744030",
+        mappaIndirizzo: "Palazzo Catalani, Via Montecavallo 26, Soriano nel Cimino, VT",
+        sitoWeb: "https://www.hiltongrandvacations.com/en/resorts-and-destinations/italy/palazzo-catalani-and-soriano-a-hilton-vacation-club"
+      }
+    ],
+
+    giornate: [
+      {
+        titolo: "Soriano e Civita", giorno: "VEN",
+        paragrafi: [
+          "Al Pian della Britta c’è un castagneto che negli anni Dieci del Novecento fermò Luigi Pirandello. Gli dedicò dei versi, oggi incisi su una lapide. Soriano gli entrò anche nelle novelle, come in Rondone e rondinella.",
+          "Nel pomeriggio si visita Civita di Bagnoregio. Ci si arriva soltanto a piedi, lungo il ponte. Di là, Civita poggia su uno sperone di tufo, in mezzo ai calanchi, con l’aria di chi sa di non avere tutto il tempo. Si dorme alla Locanda Romantica Pucci. Chi preferisce invece restare tra i castagni trova a Soriano nel Cimino Palazzo Catalani, un’antica dimora nobiliare con vista sul borgo."
+        ],
+        foto: [
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798457831/IMG_7257_s0tmdm.jpg", alt: "Soriano nel Cimino" },
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798457831/IMG_7247_llrhz4.jpg", alt: "Soriano nel Cimino" },
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458332/IMG_9180_wlnjls.jpg", alt: "Civita di Bagnoregio" }
+        ],
+        note: [],
+        ristoranti: ["Trattoria del Cimino da Colombo"]
+      },
+      {
+        titolo: "Marta e l’isola", giorno: "SAB",
+        paragrafi: [
+          "A pochi chilometri da Capodimonte c’è Marta, paese di pescatori che il lago lo guarda da vicino. Vale una sosta, anche senza un motivo preciso.",
+          "Da Capodimonte il battello punta sulla Bisentina. I Farnese ne fecero un giardino, e c’è chi vi riconosce la Malta, il carcere che Dante ricorda nel Paradiso. Tra lecci e cappelle si cammina con la guida per quasi tre ore. La sera si raggiunge il Casale Bonaparte, tra gli ulivi di Cellere, che fu il casino di caccia di Luciano, fratello di Napoleone."
+        ],
+        link: { testo: "Isola Bisentina, visite →", url: "https://www.isolabisentina.org/visite/" },
+        foto: [
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458447/IMG_9210_cmfepw.jpg", alt: "Marta, lago di Bolsena" },
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458449/IMG_9191_dlli80.jpg", alt: "Marta, lago di Bolsena" }
+        ],
+        note: [],
+        ristoranti: ["Pepe Nero"]
+      },
+      {
+        titolo: "L’eremo", giorno: "DOM",
+        paragrafi: [
+          "Si parte verso il Fiora. Dopo la strada bianca e il bosco, la gola si apre su una parete di tufo con la sua cascata. A sinistra c’è la chiesa. Dentro restano pilastri scolpiti e fiori dipinti, con dodici nicchie che un tempo ospitavano gli apostoli. Si parla di Templari. Il luogo non ha bisogno di loro per farsi ricordare."
+        ],
+        note: [],
+        ristoranti: []
+      }
+    ],
+
+    primaDiPartire: [
+      { etichetta: "ISOLA", testo: "Nel 2026 visite a Pasqua, il 25 aprile, il 1° maggio e poi dal 20 giugno al 1° novembre. Il calendario 2027 va controllato. Prenotazione online, niente visite il lunedì e il mercoledì. Gradini irregolari, scarpe da trekking, acqua da portare." },
+      { etichetta: "CIVITA", testo: "Si entra a piedi dal ponte. Biglietto di 5 euro, da controllare." },
+      { etichetta: "EREMO", testo: "Strada bianca e un pascolo privato: richiudete il cancello. Scarpe da trekking. Dopo la pioggia c’è fango." },
+      { etichetta: "ARRIVARE", testo: "L’auto serve, le tappe sono lontane tra loro." }
+    ],
+    notaVerifica: "Informazioni raccolte il 28 dicembre 2026 da isolabisentina.org, passaggilenti.com e bancadellamemoriasoriano.weebly.com. Orari, prezzi e sentieri vanno controllati prima di partire."
   }
 
 });
