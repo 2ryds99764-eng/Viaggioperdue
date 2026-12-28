@@ -483,12 +483,12 @@ T42.escape = Object.assign({}, T42.escape, {
         titolo: "Soriano e Civita", giorno: "VEN",
         paragrafi: [
           "Al Pian della Britta c’è un castagneto che negli anni Dieci del Novecento fermò Luigi Pirandello. Gli dedicò dei versi, oggi incisi su una lapide. Soriano gli entrò anche nelle novelle, come in Rondone e rondinella.",
-          "Nel pomeriggio si visita Civita di Bagnoregio. Ci si arriva soltanto a piedi, lungo il ponte. Di là, Civita poggia su uno sperone di tufo, in mezzo ai calanchi, con l’aria di chi sa di non avere tutto il tempo. Si dorme alla Locanda Romantica Pucci. Chi preferisce invece restare tra i castagni trova a Soriano nel Cimino Palazzo Catalani, un’antica dimora nobiliare con vista sul borgo."
+          "Nel pomeriggio si visita Civita di Bagnoregio. Ci si arriva soltanto a piedi, lungo il ponte. Di là, Civita poggia su uno sperone di tufo, in mezzo ai calanchi, con l’aria di chi sa di non avere tutto il tempo. Si dorme alla Locanda Romantica Pucci. Chi preferisce invece restare tra i castagni trova a Soriano nel Cimino Palazzo Catalani, un’antica dimora nobiliare con vista sul borgo. Da lì, per cena, si va a Caprarola, alla Trattoria del Cimino. La tavola merita il viaggio."
         ],
         foto: [
           { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798457831/IMG_7257_s0tmdm.jpg", alt: "Soriano nel Cimino" },
           { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798457831/IMG_7247_llrhz4.jpg", alt: "Soriano nel Cimino" },
-          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458332/IMG_9180_wlnjls.jpg", alt: "Civita di Bagnoregio" }
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458332/IMG_9180_wlnjls.jpg", alt: "I calanchi di Civita" }
         ],
         note: [],
         ristoranti: ["Trattoria del Cimino da Colombo"]
@@ -496,13 +496,14 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Marta e l’isola", giorno: "SAB",
         paragrafi: [
-          "A pochi chilometri da Capodimonte c’è Marta, paese di pescatori che il lago lo guarda da vicino. Vale una sosta, anche senza un motivo preciso.",
+          "A pochi chilometri da Capodimonte c’è Marta, borgo di pescatori che con il lago ha una lunga confidenza, non sempre pacifica. Un secolo fa le case avevano i piedi nell’acqua. Quando soffiava la tramontana le onde battevano sui muri, e nei giorni calmi continuavano a consumarli.",
+          "Nel 1927 si decise di mettere della terra tra il paese e il lago. Si lavorò nelle giornate tiepide e senza vento, «cogli uomini in acqua fino alla cintola», scrisse l’ingegner Manini. Nel 1929 il muro era finito. Oggi su quel terrapieno si passeggia tra gli alberi.",
           "Da Capodimonte il battello punta sulla Bisentina. I Farnese ne fecero un giardino, e c’è chi vi riconosce la Malta, il carcere che Dante ricorda nel Paradiso. Tra lecci e cappelle si cammina con la guida per quasi tre ore. La sera si raggiunge il Casale Bonaparte, tra gli ulivi di Cellere, che fu il casino di caccia di Luciano, fratello di Napoleone."
         ],
         link: { testo: "Isola Bisentina, visite →", url: "https://www.isolabisentina.org/visite/" },
         foto: [
-          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458447/IMG_9210_cmfepw.jpg", alt: "Marta, lago di Bolsena" },
-          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458449/IMG_9191_dlli80.jpg", alt: "Marta, lago di Bolsena" }
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458447/IMG_9210_cmfepw.jpg", alt: "Il lago di Bolsena da Marta" },
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798458449/IMG_9191_dlli80.jpg", alt: "Il lago di Bolsena da Marta" }
         ],
         note: [],
         ristoranti: ["Pepe Nero"]
@@ -523,7 +524,7 @@ T42.escape = Object.assign({}, T42.escape, {
       { etichetta: "EREMO", testo: "Strada bianca e un pascolo privato: richiudete il cancello. Scarpe da trekking. Dopo la pioggia c’è fango." },
       { etichetta: "ARRIVARE", testo: "L’auto serve, le tappe sono lontane tra loro." }
     ],
-    notaVerifica: "Informazioni raccolte il 28 dicembre 2026 da isolabisentina.org, passaggilenti.com e bancadellamemoriasoriano.weebly.com. Orari, prezzi e sentieri vanno controllati prima di partire."
+    notaVerifica: "Informazioni raccolte il 28 dicembre 2026 da isolabisentina.org, passaggilenti.com e bancadellamemoriasoriano.weebly.com. Le notizie su Marta vengono dal pannello comunale sul lungolago. Orari, prezzi e sentieri vanno controllati prima di partire."
   }
 
 });
