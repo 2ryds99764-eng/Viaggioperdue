@@ -5399,6 +5399,24 @@ var HOTEL=[
     "mappa": "Casale Bonaparte, S.P. Doganella km 17, Cellere, VT",
     "lat": 42.506975,
     "lng": 11.737244
+  },
+  {
+    "nome": "Antico Borgo di Sutri",
+    "indirizzo": "S.S. Cassia km 46,700",
+    "citta": "Sutri",
+    "provincia": "VT",
+    "prov": "VT",
+    "regione": "Lazio",
+    "luogo": "Sutri (VT)",
+    "tel": "+39 0761 586988",
+    "telefono": "+39 0761 586988",
+    "cellulare": "+39 389 8785828",
+    "email": "info@anticoborgodisutri.it",
+    "web": "https://www.anticoborgodisutri.it",
+    "note": "🌳",
+    "mappa": "Antico Borgo di Sutri, S.S. Cassia km 46,700, Sutri, VT",
+    "lat": 42.2309,
+    "lng": 12.2581
   }
 ];
 var HOTEL_PROVCITTA={
