@@ -5417,6 +5417,22 @@ var HOTEL=[
     "mappa": "Antico Borgo di Sutri, S.S. Cassia km 46,700, Sutri, VT",
     "lat": 42.2309,
     "lng": 12.2581
+  },
+  {
+    "nome": "Palazzo Catalani",
+    "indirizzo": "Via Montecavallo 26",
+    "citta": "Soriano nel Cimino",
+    "provincia": "VT",
+    "prov": "VT",
+    "regione": "Lazio",
+    "luogo": "Soriano nel Cimino (VT)",
+    "tel": "+39 0761 744030",
+    "telefono": "+39 0761 744030",
+    "cellulare": "",
+    "email": "",
+    "web": "https://www.hiltongrandvacations.com/en/resorts-and-destinations/italy/palazzo-catalani-and-soriano-a-hilton-vacation-club",
+    "note": "Antico palazzo aristocratico con vista sul borgo, oggi Hilton Vacation Club 🌄 ♥️",
+    "mappa": "Palazzo Catalani, Via Montecavallo 26, Soriano nel Cimino, VT"
   }
 ];
 var HOTEL_PROVCITTA={
