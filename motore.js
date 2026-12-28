@@ -2245,7 +2245,7 @@ function costruisciHotel() {
       '<option value="🌄">🌄 Splendida vista</option>' +
       '<option value="🌳">🌳 Isolato</option>' +
       '<option value="♥️">♥️ Charme</option>' +
-      '<option value="🏖️">🏖️ Spiaggia</option>' +
+      '<option value="⛱️">⛱️ Spiaggia</option>' +
       '<option value="👑">👑 Grande tradizione</option>' +
       '<option value="⛰️">⛰️ Montagna</option>' +
       '</select></div>';
@@ -2414,7 +2414,7 @@ function costruisciHotel() {
   if (selProv) selProv.addEventListener("change", function () { filtra(); scriviUrlRitardato(); });
   if (selSimbolo) selSimbolo.addEventListener("change", function () { filtra(); scriviUrlRitardato(); });
   const legendaH = document.getElementById("guida-legenda");
-  if (legendaH) { legendaH.innerHTML = "<span class=lg-voce>🌅 Pied dans l’eau</span>" + "<span class=lg-voce>🌄 Splendida vista</span>" + "<span class=lg-voce>🌳 Albergo isolato</span>" + "<span class=lg-voce>♥️ Albergo di charme</span>" + "<span class=lg-voce>🏖️ Spiaggia privata</span>" + "<span class=lg-voce>⛰️ Albergo di montagna</span>" + "<span class=lg-voce>👑 Grande tradizione</span>"; }
+  if (legendaH) { legendaH.innerHTML = "<span class=lg-voce>🌅 Pied dans l’eau</span>" + "<span class=lg-voce>🌄 Splendida vista</span>" + "<span class=lg-voce>🌳 Albergo isolato</span>" + "<span class=lg-voce>♥️ Albergo di charme</span>" + "<span class=lg-voce>⛱️ Spiaggia privata</span>" + "<span class=lg-voce>⛰️ Albergo di montagna</span>" + "<span class=lg-voce>👑 Grande tradizione</span>"; }
 
   /* stato iniziale dall'indirizzo: stesso schema di guida.html, oggi assente qui */
   let parametriUrl;
@@ -2538,7 +2538,7 @@ function costruisciConcierge() {
     { v: "🌅", t: "Pied dans l'eau" },
     { v: "🌳", t: "Isolato" },
     { v: "♥️", t: "Charme" },
-    { v: "🏖️", t: "Spiaggia" },
+    { v: "⛱️", t: "Spiaggia" },
     { v: "⛰️", t: "Montagna" },
     { v: "👑", t: "Grande tradizione" },
     { v: "🌄", t: "Splendida vista" }

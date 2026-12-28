@@ -3652,7 +3652,7 @@ var GUIDA=[
     "tel": "+39 02 87128855",
     "telefono": "+39 02 87128855",
     "web": "https://www.ratana.it",
-    "note": "⛱️",
+    "note": "",
     "mappa": "Via de Castilla 28, Milano, MI"
   },
   {

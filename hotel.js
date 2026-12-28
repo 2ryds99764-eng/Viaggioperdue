@@ -237,7 +237,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.belmond.com/en/hotels/europe/italy/caruso-amalfi-coast",
-    "note": "Splendida vista sulla Costiera Amalfitana 👑 🌳 🌅 🏖️ ♥️",
+    "note": "Splendida vista sulla Costiera Amalfitana 👑 🌳 🌅 ⛱️ ♥️",
     "mappa": "Piazza San Giovanni Del Toro 2, Ravello, SA"
   },
   {
@@ -333,7 +333,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.belmond.com/it/hotels/europe/italy/venice/belmond-hotel-cipriani/",
-    "note": "👑 🌳 🌅 🏖️ ♥️",
+    "note": "👑 🌳 🌅 ⛱️ ♥️",
     "mappa": "Giudecca 10, Venezia, VE"
   },
   {
@@ -349,7 +349,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@hotelclaudio.it",
     "web": "https://www.hotelclaudio.it",
-    "note": "🌳 🌅 🏖️ ♥️",
+    "note": "🌳 🌅 ⛱️ ♥️",
     "mappa": "Via XXV Aprile 37, Bergeggi, SV"
   },
   {
@@ -541,7 +541,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.grandhoteltremezzo.com",
-    "note": "👑 🌳 🌅 🏖️ ♥️",
+    "note": "👑 🌳 🌅 ⛱️ ♥️",
     "mappa": "Via Regina 8, Tremezzina, CO"
   },
   {
@@ -557,7 +557,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@villaserbelloni.com",
     "web": "https://www.villaserbelloni.com",
-    "note": "👑 🌳 🌅 🏖️ ♥️",
+    "note": "👑 🌳 🌅 ⛱️ ♥️",
     "mappa": "Via Roma 1, Bellagio, CO"
   },
   {
@@ -621,7 +621,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "reservation@casangelina.com",
     "web": "https://www.casangelina.com",
-    "note": "🌳 🌅 🏖️♥️️",
+    "note": "🌳 🌅 ⛱️♥️️",
     "mappa": "Via Capriglione 147, Praiano, SA"
   },
   {
@@ -685,7 +685,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "reservations@pellicanohotels.com",
     "web": "https://www.pellicanohotels.com/it/hotels/hotel-il-pellicano/",
-    "note": "🌳🌅 🏖️♥️️",
+    "note": "🌳🌅 ⛱️♥️️",
     "mappa": "Località Sbarcatello, Porto Ercole, GR",
     "lat": 42.37378,
     "lng": 11.18755
@@ -785,7 +785,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@concadelsogno.it",
     "web": "https://www.concadelsogno.it",
-    "note": "🌳🌅 🏖️♥️️",
+    "note": "🌳🌅 ⛱️♥️️",
     "mappa": "Via San Marciano 9, Nerano, NA"
   },
   {
@@ -837,7 +837,7 @@ var HOTEL=[
     "cellulare": "+39 335 5986434",
     "email": "info@lafrancescasud.it",
     "web": "https://lafrancescascario.it",
-    "note": "Ospitalità in vecchie case 🌳 🌅 🏖️♥️️",
+    "note": "Ospitalità in vecchie case 🌳 🌅 ⛱️♥️️",
     "mappa": "Via Gloria Bortolotti De Poli 8, Scario, SA"
   },
   {
@@ -933,7 +933,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@larocciahotel.it",
     "web": "https://larocciahotel.it",
-    "note": "🌳 🌅 🏖️",
+    "note": "🌳 🌅 ⛱️",
     "mappa": "Via Litoranea Tricase, Castro, LE"
   },
   {
@@ -1125,7 +1125,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.mandarinoriental.com/en/lake-como/blevio",
-    "note": "🌳 🌅 🏖️",
+    "note": "🌳 🌅 ⛱️",
     "mappa": "Via Enrico Caronti 69, Blevio, CO"
   },
   {
@@ -1173,7 +1173,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "reservations@pellicanohotels.com",
     "web": "https://www.pellicanohotels.com/en/hotels/mezzatorre-hotel-e-thermal-spa/",
-    "note": "🌳 🌅 🏖️",
+    "note": "🌳 🌅 ⛱️",
     "mappa": "Via Mezzatorre 23, Ischia, NA"
   },
   {
@@ -1269,7 +1269,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@hermit.it",
     "web": "https://www.hermit.it",
-    "note": "🌳 🌅 🏖️",
+    "note": "🌳 🌅 ⛱️",
     "mappa": "Cala degli Alberi, Isola del Giglio, GR"
   },
   {
@@ -1399,7 +1399,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@principefortedeimarmi.com",
     "web": "https://principefortedeimarmi.com/it",
-    "note": "🌅 🏖️",
+    "note": "🌅 ⛱️",
     "mappa": "Viale Ammiraglio Morin 67, Forte dei Marmi, LU"
   },
   {
@@ -1639,7 +1639,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "reservations@ilsanpietro.it",
     "web": "https://www.ilsanpietro.com/it/",
-    "note": "👑 🌳 🌅 🏖️ ♥️",
+    "note": "👑 🌳 🌅 ⛱️ ♥️",
     "mappa": "Via Laurito 2, Positano, SA"
   },
   {
@@ -1655,7 +1655,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@hotelsanrocco.it",
     "web": "https://www.hotelsanrocco.it",
-    "note": "🌅 🏖️",
+    "note": "🌅 ⛱️",
     "mappa": "Via Gippini 11, Orta San Giulio, NO"
   },
   {
@@ -1769,7 +1769,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "booking@tonnaradiscopello.it",
     "web": "https://www.tonnaradiscopello.it",
-    "note": "🌳 🌅 🏖️",
+    "note": "🌳 🌅 ⛱️",
     "mappa": "Largo Tonnara, Scopello, TP",
     "lat": 38.07149,
     "lng": 12.82164
@@ -1947,7 +1947,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@villatreville.com",
     "web": "https://villatreville.com/",
-    "note": "🌳 🌅 🏖️",
+    "note": "🌳 🌅 ⛱️",
     "mappa": "Via Arienzo 30, Positano, SA"
   },
   {
@@ -2015,7 +2015,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.hotel-calarossa.com",
-    "note": "A conduzione familiare, sulla spiaggia 🌅 🏖️ ♥️",
+    "note": "A conduzione familiare, sulla spiaggia 🌅 ⛱️ ♥️",
     "mappa": "Route de Cala Rossa, Lecci, F",
     "lat": 41.62183,
     "lng": 9.33850
@@ -2293,7 +2293,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@peschierahotel.com",
     "web": "https://peschierahotel.com",
-    "note": "Ex riserva di pesca borbonica, spiaggia privata e sette piscine 🌅 🏖️",
+    "note": "Ex riserva di pesca borbonica, spiaggia privata e sette piscine 🌅 ⛱️",
     "mappa": "Contrada Losciale 63, Capitolo, Monopoli, BA"
   },
   {
@@ -3433,7 +3433,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.grandhotelbinz.com/",
-    "note": "Sul sito del primo Strandhotel del 1876 in stile 'svizzero', oggi Grand Hotel dal 2006, sulla spiaggia di sabbia bianca dell'isola di Rügen 🏖️",
+    "note": "Sul sito del primo Strandhotel del 1876 in stile 'svizzero', oggi Grand Hotel dal 2006, sulla spiaggia di sabbia bianca dell'isola di Rügen ⛱️",
     "mappa": "Strandpromenade 7, Binz, VR"
   },
   {
@@ -3481,7 +3481,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.grandhotel-heiligendamm.de/",
-    "note": "Fondato nel 1793, primo stabilimento balneare marittimo di Germania, la 'Città Bianca sul Mare', sede del vertice G8 nel 2007 🏖️",
+    "note": "Fondato nel 1793, primo stabilimento balneare marittimo di Germania, la 'Città Bianca sul Mare', sede del vertice G8 nel 2007 ⛱️",
     "mappa": "Prof.-Dr.-Vogel-Straße 6, Bad Doberan-Heiligendamm, ROS"
   },
   {
@@ -3611,7 +3611,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "thegrand@ahrenshoop.travel",
     "web": "https://www.the-grand.de/",
-    "note": "Sul monte Schifferberg dal 1891, in una storica colonia di artisti sul Baltico con un proprio museo d'arte dedicato al modernismo 🏖️",
+    "note": "Sul monte Schifferberg dal 1891, in una storica colonia di artisti sul Baltico con un proprio museo d'arte dedicato al modernismo ⛱️",
     "mappa": "Schifferberg 24, Ostseebad Ahrenshoop, VR"
   },
   {
@@ -3675,7 +3675,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "heringsdorf@steigenberger.de",
     "web": "https://hrewards.com/it/steigenberger-grandhotel-spa-heringsdorf",
-    "note": "Nel cuore di uno dei tre 'Kaiserbäder' di Usedom, l'isola più soleggiata di Germania, famosa per l'architettura termale ottocentesca 🏖️",
+    "note": "Nel cuore di uno dei tre 'Kaiserbäder' di Usedom, l'isola più soleggiata di Germania, famosa per l'architettura termale ottocentesca ⛱️",
     "mappa": "Liehrstraße 11, Heringsdorf, VG"
   },
   {
@@ -4509,7 +4509,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@thermaepalace.be",
     "web": "https://www.thermaepalace.be/",
-    "note": "Aperto nel 1933 come resort termale per l'alta società, direttamente sulla spiaggia del Mare del Nord 🏖️",
+    "note": "Aperto nel 1933 come resort termale per l'alta società, direttamente sulla spiaggia del Mare del Nord ⛱️",
     "mappa": "Koningin Astridlaan 7, Oostende, BEL"
   },
   {
@@ -5089,7 +5089,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.annedebretagne.com/",
-    "note": "Affacciato sull'Atlantico 🏖️ 🌄 ♥️",
+    "note": "Affacciato sull'Atlantico ⛱️ 🌄 ♥️",
     "mappa": "163 boulevard de la Tara, La Plaine-sur-Mer, F"
   },
   {
@@ -5201,7 +5201,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@bergeries-palombaggia.com",
     "web": "https://hotel-palombaggia.com/fr/",
-    "note": "Vicino alla spiaggia di Palombaggia 🏖️ ♥️",
+    "note": "Vicino alla spiaggia di Palombaggia ⛱️ ♥️",
     "mappa": "Les Bergeries de Palombaggia, Porto-Vecchio, F"
   },
   {
@@ -5345,7 +5345,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@plazaederussie.com",
     "web": "https://www.plazaederussie.com/",
-    "note": "Sul lungomare di Viareggio 🏖️ ♥️",
+    "note": "Sul lungomare di Viareggio ⛱️ ♥️",
     "mappa": "Piazza Massimo D'Azeglio 1, Viareggio, LU"
   },
   {
