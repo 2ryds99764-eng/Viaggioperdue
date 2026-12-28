@@ -182,7 +182,7 @@ const ETICHETTE_SIMBOLO_RISTORANTE = {
   "♥️": "Charme",
   "🌄": "Splendida vista",
   "🥪": "Sandwich gourmet",
-  "⛱️": "Spiaggia",
+  "⛱️": "Spiaggia privata",
   "💎": "Grande tavola",
   "⛰️": "Montagna",
   "📜": "Tradizione familiare",
@@ -2245,7 +2245,7 @@ function costruisciHotel() {
       '<option value="🌄">🌄 Splendida vista</option>' +
       '<option value="🌳">🌳 Isolato</option>' +
       '<option value="♥️">♥️ Charme</option>' +
-      '<option value="⛱️">⛱️ Spiaggia</option>' +
+      '<option value="⛱️">⛱️ Spiaggia privata</option>' +
       '<option value="👑">👑 Grande tradizione</option>' +
       '<option value="⛰️">⛰️ Montagna</option>' +
       '</select></div>';
@@ -2538,7 +2538,7 @@ function costruisciConcierge() {
     { v: "🌅", t: "Pied dans l'eau" },
     { v: "🌳", t: "Isolato" },
     { v: "♥️", t: "Charme" },
-    { v: "⛱️", t: "Spiaggia" },
+    { v: "⛱️", t: "Spiaggia privata" },
     { v: "⛰️", t: "Montagna" },
     { v: "👑", t: "Grande tradizione" },
     { v: "🌄", t: "Splendida vista" }

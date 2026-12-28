@@ -237,7 +237,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.belmond.com/en/hotels/europe/italy/caruso-amalfi-coast",
-    "note": "Splendida vista sulla Costiera Amalfitana 👑 🌳 🌅 ⛱️ ♥️",
+    "note": "Splendida vista sulla Costiera Amalfitana 👑 🌳 🌅 ♥️",
     "mappa": "Piazza San Giovanni Del Toro 2, Ravello, SA"
   },
   {
@@ -333,7 +333,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.belmond.com/it/hotels/europe/italy/venice/belmond-hotel-cipriani/",
-    "note": "👑 🌳 🌅 ⛱️ ♥️",
+    "note": "👑 🌳 🌅 ♥️",
     "mappa": "Giudecca 10, Venezia, VE"
   },
   {
@@ -3433,7 +3433,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.grandhotelbinz.com/",
-    "note": "Sul sito del primo Strandhotel del 1876 in stile 'svizzero', oggi Grand Hotel dal 2006, sulla spiaggia di sabbia bianca dell'isola di Rügen ⛱️",
+    "note": "Sul sito del primo Strandhotel del 1876 in stile 'svizzero', oggi Grand Hotel dal 2006, sulla spiaggia di sabbia bianca dell'isola di Rügen 🌅",
     "mappa": "Strandpromenade 7, Binz, VR"
   },
   {
@@ -3481,7 +3481,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "",
     "web": "https://www.grandhotel-heiligendamm.de/",
-    "note": "Fondato nel 1793, primo stabilimento balneare marittimo di Germania, la 'Città Bianca sul Mare', sede del vertice G8 nel 2007 ⛱️",
+    "note": "Fondato nel 1793, primo stabilimento balneare marittimo di Germania, la 'Città Bianca sul Mare', sede del vertice G8 nel 2007 🌅",
     "mappa": "Prof.-Dr.-Vogel-Straße 6, Bad Doberan-Heiligendamm, ROS"
   },
   {
@@ -3611,7 +3611,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "thegrand@ahrenshoop.travel",
     "web": "https://www.the-grand.de/",
-    "note": "Sul monte Schifferberg dal 1891, in una storica colonia di artisti sul Baltico con un proprio museo d'arte dedicato al modernismo ⛱️",
+    "note": "Sul monte Schifferberg dal 1891, in una storica colonia di artisti sul Baltico con un proprio museo d'arte dedicato al modernismo 🌅",
     "mappa": "Schifferberg 24, Ostseebad Ahrenshoop, VR"
   },
   {
@@ -3675,7 +3675,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "heringsdorf@steigenberger.de",
     "web": "https://hrewards.com/it/steigenberger-grandhotel-spa-heringsdorf",
-    "note": "Nel cuore di uno dei tre 'Kaiserbäder' di Usedom, l'isola più soleggiata di Germania, famosa per l'architettura termale ottocentesca ⛱️",
+    "note": "Nel cuore di uno dei tre 'Kaiserbäder' di Usedom, l'isola più soleggiata di Germania, famosa per l'architettura termale ottocentesca 🌅",
     "mappa": "Liehrstraße 11, Heringsdorf, VG"
   },
   {
@@ -4509,7 +4509,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@thermaepalace.be",
     "web": "https://www.thermaepalace.be/",
-    "note": "Aperto nel 1933 come resort termale per l'alta società, direttamente sulla spiaggia del Mare del Nord ⛱️",
+    "note": "Aperto nel 1933 come resort termale per l'alta società, direttamente sulla spiaggia del Mare del Nord 🌅",
     "mappa": "Koningin Astridlaan 7, Oostende, BEL"
   },
   {
@@ -5201,7 +5201,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "contact@bergeries-palombaggia.com",
     "web": "https://hotel-palombaggia.com/fr/",
-    "note": "Vicino alla spiaggia di Palombaggia ⛱️ ♥️",
+    "note": "Vicino alla spiaggia di Palombaggia 🌅 ♥️",
     "mappa": "Les Bergeries de Palombaggia, Porto-Vecchio, F"
   },
   {
@@ -5345,7 +5345,7 @@ var HOTEL=[
     "cellulare": "",
     "email": "info@plazaederussie.com",
     "web": "https://www.plazaederussie.com/",
-    "note": "Sul lungomare di Viareggio ⛱️ ♥️",
+    "note": "Sul lungomare di Viareggio 🌅 ♥️",
     "mappa": "Piazza Massimo D'Azeglio 1, Viareggio, LU"
   },
   {

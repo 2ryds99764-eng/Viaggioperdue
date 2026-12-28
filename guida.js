@@ -5514,7 +5514,7 @@ var GUIDA=[
     "tel": "+39 348 073 4245",
     "telefono": "+39 348 073 4245",
     "web": "https://chameleon-clubbing-srl-lounge-bar.eatbu.com/?lang=it",
-    "note": "Terrazza vista Spiaggia della Pelosa e isola dell'Asinara, ristorante di giorno e lounge bar la sera ⛱️ 🌄",
+    "note": "Terrazza vista Spiaggia della Pelosa e isola dell'Asinara, ristorante di giorno e lounge bar la sera 🌅 🌄",
     "mappa": "Località Capo Falcone, Stintino, SS"
   },
   {
