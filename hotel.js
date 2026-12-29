@@ -5433,6 +5433,22 @@ var HOTEL=[
     "web": "https://www.hiltongrandvacations.com/en/resorts-and-destinations/italy/palazzo-catalani-and-soriano-a-hilton-vacation-club",
     "note": "Antico palazzo aristocratico con vista sul borgo, oggi Hilton Vacation Club 🌄 ♥️",
     "mappa": "Palazzo Catalani, Via Montecavallo 26, Soriano nel Cimino, VT"
+    },
+  {
+    "nome": "Porta di Basso - Albergo diffuso",
+    "indirizzo": "Via Cristoforo Colombo 38",
+    "citta": "Peschici",
+    "provincia": "FG",
+    "prov": "FG",
+    "regione": "Puglia",
+    "luogo": "Peschici (FG)",
+    "tel": "+39 349 0516527",
+    "telefono": "+39 349 0516527",
+    "cellulare": "",
+    "email": "ristoranteportadibasso@gmail.com",
+    "web": "https://portadibasso.com/",
+    "note": "Camere sparse nel borgo, sulla rupe sopra il mare 🌅 🌄 ♥️",
+    "mappa": "Via Cristoforo Colombo 38, Peschici, FG"
   }
 ];
 var HOTEL_PROVCITTA={
@@ -5532,6 +5548,7 @@ var HOTEL_PROVCITTA={
   "Puglia": [
     "BA",
     "BR",
+    "FG",
     "LE"
   ],
   "Russia": [

@@ -3582,7 +3582,7 @@ var GUIDA=[
     "tel": "+39 0884 355167",
     "telefono": "+39 0884 355167",
     "web": "http://www.portadibasso.com/",
-    "note": "",
+    "note": "🌅 🌄 ♥️",
     "mappa": "Via Colombo 38, Peschici, FG"
   },
   {
