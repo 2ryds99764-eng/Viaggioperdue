@@ -590,5 +590,39 @@ T42.storie = {
         "Lo stesso spirito lo hanno portato al Relais Borgo Corbaro, la struttura che gestiscono a due passi da qui: la medesima cura, applicata a un posto diverso, stessa attenzione a non stravolgere quello che già funzionava bene così.",
         "La signora alla finestra finisce il piatto, si alza, saluta piano ed esce. Il casolare rimane lì, immobile, come un guardiano gentile che non ha fretta."
       ]
+    },
+    rosmarino: {
+      occhiello: "Camera con vista · Gargano",
+      titolo: "Una casa sulla rupe",
+      sottotitolo: "Albergo diffuso Porta di Basso - Peschici, Puglia",
+      copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798567704/IMG_6947_mi3pak.jpg",
+      galleria: [
+        "https://res.cloudinary.com/dspgc41gt/image/upload/v1798567712/IMG_6829_woyxhr.jpg",
+        "https://res.cloudinary.com/dspgc41gt/image/upload/v1798568353/IMG_6861_gxqjwo.jpg"
+      ],
+      paragrafi: [
+        "La prima cosa è il mare. Poi arriva il silenzio, e con il silenzio la sensazione di essere lontani da tutto.",
+        "Le camere sono sparse tra le vecchie case del borgo. La nostra si chiama Rosmarino. Si entra dal vicolo e sopra il letto si alza una volta a botte, bianca di calce. Un divano di velluto verde degli anni Quaranta guarda un armadio di famiglia.",
+        "La mattina si fa colazione con il sole già alto e lucente. Il mare è ancora lì, di un altro colore rispetto alla sera, e non si ha voglia di alzarsi.",
+        "Ci siamo fermati due notti. L'accoglienza è calorosa e senza cerimonie: ci si sente ospiti di una casa, più che clienti di un albergo."
+      ]
+    },
+    portadibasso: {
+      occhiello: "Un tavolo per due · Gargano",
+      titolo: "La cena al tramonto",
+      sottotitolo: "Porta di Basso - Peschici, Puglia",
+      copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798568024/IMG_6905_gh790q.jpg",
+      galleria: [
+        "https://res.cloudinary.com/dspgc41gt/image/upload/v1798566833/IMG_6909_toz5s5.jpg",
+        "https://res.cloudinary.com/dspgc41gt/image/upload/v1798567715/IMG_6931_tduvoz.jpg"
+      ],
+      paragrafi: [
+        "Conviene sedersi quando il sole scende. La sala si apre sul mare, l'orizzonte si accende e poi si spegne piano. Sul menù i piatti hanno le ali e volano verso il mare.",
+        "Domenico Cilenti ha imparato a cucinare dai genitori, nell'agriturismo di famiglia. Qui lavora con i prodotti freschi del luogo, e lo fa con sapienza.",
+        "Si comincia con un cubo all'acquasale di pomodoro. Accanto ci sono il carpaccio di pescato, l'arancia bionda e il finocchietto. È il mare, con un ricordo di cucina povera.",
+        "Poi il Gargano cambia versante. I ravioli sono ripieni di cinghiale di Bosco Quarto, conditi con burro alle erbette e alici. Il bosco e la costa stanno nello stesso piatto.",
+        "Si chiude con il flan di cioccolato bianco. Il pepe di Sichuan lo sveglia, poi arrivano la pera allo zenzero e il caffè.",
+        "L'accoglienza ha il tono di casa. Ci si siede, e per una sera non serve altro."
+      ]
     }
 };

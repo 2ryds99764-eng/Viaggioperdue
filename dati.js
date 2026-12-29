@@ -226,6 +226,19 @@ const T42 = {
         web: "https://www.laminervetta.com",
         mappa: "Via Capo 25, Sorrento",
         lat: 40.6293, lng: 14.3661
+      },
+      {
+        titolo: "Porta di Basso - Le camere",
+        luogo: "Via Cristoforo Colombo 38 · Peschici",
+        sommario: "Camere sparse nel borgo di Peschici, con il mare davanti e un silenzio che isola.",
+        immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798567704/IMG_6947_mi3pak.jpg",
+        storia: "rosmarino",
+        galleria: ["https://res.cloudinary.com/dspgc41gt/image/upload/v1798567712/IMG_6829_woyxhr.jpg","https://res.cloudinary.com/dspgc41gt/image/upload/v1798568353/IMG_6861_gxqjwo.jpg"],
+        telefono: "+393490516527",
+        email: "ristoranteportadibasso@gmail.com",
+        web: "https://portadibasso.com/",
+        mappa: "Via Cristoforo Colombo 38, Peschici",
+        lat: 41.9494, lng: 16.0130
       }
     ],
 
@@ -423,6 +436,19 @@ const T42 = {
           "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_3778_lvpvrt",
           "https://res.cloudinary.com/dspgc41gt/image/upload/origini_peppinadirenato_30marzo2026-0059_csd1kb"
         ]
+      },
+      {
+        titolo: "Porta di Basso",
+        luogo: "Via Cristoforo Colombo 38 · Peschici",
+        sommario: "La tavola di Domenico Cilenti, con la sala che si apre sul mare del Gargano.",
+        immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798568024/IMG_6905_gh790q.jpg",
+        storia: "portadibasso",
+        galleria: ["https://res.cloudinary.com/dspgc41gt/image/upload/v1798566833/IMG_6909_toz5s5.jpg","https://res.cloudinary.com/dspgc41gt/image/upload/v1798567715/IMG_6931_tduvoz.jpg"],
+        telefono: "+390884355167",
+        email: "ristoranteportadibasso@gmail.com",
+        web: "https://portadibasso.com/",
+        mappa: "Via Cristoforo Colombo 38, Peschici",
+        lat: 41.9494, lng: 16.0130
       }
     ],
 
