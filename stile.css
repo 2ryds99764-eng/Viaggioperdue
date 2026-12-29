@@ -661,6 +661,7 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
 .escape-video-avvio:hover .escape-video-play { background: var(--blu); }
 .escape-video-avvio:focus-visible { outline: 3px solid var(--blu); outline-offset: 3px; }
 .escape-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.storia-video-lettore { margin: 2em 0; }
 
 .storia-contatti-box {
   text-align: center; border: 1px solid var(--filo); border-top: 3px solid var(--blu);

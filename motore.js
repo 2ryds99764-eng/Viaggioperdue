@@ -34,6 +34,31 @@ function cldSrcset(url, larghezze) {
 }
 /* CLD-FINE */
 
+/* lettore Vimeo al tocco (Escape e racconti): prima solo il poster da
+   Cloudinary in un pulsante, nessuna richiesta a Vimeo; al tocco l'iframe con
+   dnt=1. Le classi escape-video-* sono quelle nate con l'Escape N.7 */
+function htmlAvvioVimeo(poster) {
+  return '<button type="button" class="escape-video-avvio" aria-label="Guarda il video">' +
+    '<img src="' + esc(cld(poster, 800)) + '" srcset="' + esc(cldSrcset(poster, [480, 800, 1200, 1600])) + '"' +
+    ' sizes="(max-width: 760px) 100vw, 704px" loading="lazy" decoding="async" alt="">' +
+    '<span class="escape-video-play" aria-hidden="true"></span></button>';
+}
+function attivaLettoreVimeo(box, id, hash, titolo) {
+  box.querySelector("button").addEventListener("click", function () {
+    const src = "https://player.vimeo.com/video/" + id +
+      "?" + (/^[0-9a-f]+$/i.test(hash || "") ? "h=" + hash + "&" : "") +
+      "dnt=1&autoplay=1&playsinline=1";
+    const ifr = document.createElement("iframe");
+    ifr.src = src;
+    ifr.title = titolo;
+    ifr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
+    ifr.setAttribute("allowfullscreen", "");
+    box.innerHTML = "";
+    box.appendChild(ifr);
+    ifr.focus();
+  });
+}
+
 /* RITAGLIO-INIZIO: copertina delle storie ritagliata lato server per i telefoni
    in verticale (genera-copertine copia questo blocco nel preload di storia.html).
    Stessa larghezza (quindi stessa densità) dell'immagine di oggi, poi, solo se
@@ -904,9 +929,15 @@ function costruisciStoria() {
     } else { cop.style.display = "none"; }
   }
 
-  /* video YouTube opzionale dopo la copertina */
+  /* video opzionale dopo la copertina: Vimeo ("id" o "id/hash") nel lettore
+     al tocco, con poster videoPoster o la copertina; YouTube resta un link */
   const vid = document.getElementById("storia-video");
-  if (vid) {
+  const vimeoStoria = typeof s.vimeo === "string" ? s.vimeo.match(/^(\d+)(?:\/([0-9a-f]+))?$/i) : null;
+  const posterStoria = s.videoPoster || s.copertina;
+  if (vid && vimeoStoria && typeof posterStoria === "string" && posterStoria) {
+    vid.innerHTML = '<div class="escape-video storia-video-lettore">' + htmlAvvioVimeo(posterStoria) + '</div>';
+    attivaLettoreVimeo(vid.firstChild, vimeoStoria[1], vimeoStoria[2], s.titolo);
+  } else if (vid) {
     if (s.video || s.vimeo) {
       const videoUrl = s.vimeo ? 'https://vimeo.com/' + esc(s.vimeo) : 'https://youtu.be/' + esc(s.video);
       vid.innerHTML = '<div class="storia-video-link">' +
@@ -1322,24 +1353,9 @@ function costruisciEscape() {
     const box = document.createElement("div");
     box.className = "escape-video";
     box.id = "escape-video";
-    box.innerHTML = '<button type="button" class="escape-video-avvio" aria-label="Guarda il video">' +
-      '<img src="' + esc(cld(vid.poster, 800)) + '" srcset="' + esc(cldSrcset(vid.poster, [480, 800, 1200, 1600])) + '"' +
-      ' sizes="(max-width: 760px) 100vw, 704px" loading="lazy" decoding="async" alt="">' +
-      '<span class="escape-video-play" aria-hidden="true"></span></button>';
+    box.innerHTML = htmlAvvioVimeo(vid.poster);
     perche.insertAdjacentElement("afterend", box);
-    box.querySelector("button").addEventListener("click", function () {
-      const src = "https://player.vimeo.com/video/" + vid.vimeo +
-        "?" + (/^[0-9a-f]+$/i.test(vid.hash || "") ? "h=" + vid.hash + "&" : "") +
-        "dnt=1&autoplay=1&playsinline=1";
-      const ifr = document.createElement("iframe");
-      ifr.src = src;
-      ifr.title = titoloVideo;
-      ifr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
-      ifr.setAttribute("allowfullscreen", "");
-      box.innerHTML = "";
-      box.appendChild(ifr);
-      ifr.focus();
-    });
+    attivaLettoreVimeo(box, vid.vimeo, vid.hash, titoloVideo);
   }
 
   /* ---- la base: uno o più contatti/alloggi di riferimento ---- */
