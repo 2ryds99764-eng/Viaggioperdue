@@ -527,6 +527,81 @@ T42.escape = Object.assign({}, T42.escape, {
       { etichetta: "ARRIVARE", testo: "L’auto serve, le tappe sono lontane tra loro." }
     ],
     notaVerifica: "Informazioni raccolte il 28 dicembre 2026 da isolabisentina.org, passaggilenti.com e bancadellamemoriasoriano.weebly.com. Le notizie su Marta vengono dal pannello comunale sul lungolago. Orari, prezzi e sentieri vanno controllati prima di partire."
+  },
+
+  "peschici-rupe-e-bosco": {
+    occhiello: "Escape N.8 · Gargano",
+    titolo: "Peschici, la rupe e il bosco",
+    regione: "Puglia",
+    sottotitolo: "due notti tra le Tremiti e la Foresta Umbra",
+    intro: "C'è un Gargano che guarda il largo e un altro che gli volta le spalle. Da Peschici si raggiungono tutti e due. Basta un giorno per ciascuno.",
+    copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798576722/copertina-escape_ysvwfs.jpg",
+    ritaglioCopertinaX: 0,
+    finestra: {
+      tipo: "due-stati",
+      mesi: ["chiuso","chiuso","chiuso","chiuso","aperto","aperto","aperto","aperto","aperto","chiuso","chiuso","chiuso"],
+      legenda: [
+        {stato:"aperto", label:"Con la nave per le Tremiti: da maggio a settembre"},
+        {stato:"chiuso", label:"Collegamenti ridotti o assenti"}
+      ]
+    },
+
+    video: { vimeo: "1258565792", hash: "f9d721401a", titolo: "Peschici, la rupe e il bosco", poster: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798576740/poster-video_d2r4o5.jpg" },
+
+    percheCiSiVa: [
+      "Per dormire sopra il mare, in un borgo dove la sera si fa silenzio. Poi per cambiare aria senza cambiare letto, dalle isole ai faggi."
+    ],
+
+    base: [
+      {
+        nome: "Porta di Basso - Le camere",
+        luogo: "Via Cristoforo Colombo 38, Peschici (FG)",
+        dettaglio: "DUE NOTTI",
+        testo: "Camere sparse tra le case del borgo, con il mare davanti.",
+        tel: "+39 349 0516527",
+        mappaIndirizzo: "Via Cristoforo Colombo 38, Peschici, FG",
+        sitoWeb: "https://portadibasso.com/",
+        lat: 41.9494,
+        lng: 16.0130
+      }
+    ],
+
+    giornate: [
+      {
+        titolo: "Arrivo", giorno: "VEN",
+        paragrafi: [
+          "Si arriva nel pomeriggio e si lascia l'auto fuori dal borgo. Il resto si fa a piedi, tra muri chiari, fino alla rupe. La sera si cena a Porta di Basso, quando il sole scende."
+        ],
+        note: [],
+        ristoranti: ["Porta di Basso"]
+      },
+      {
+        titolo: "Le Tremiti", giorno: "SAB",
+        paragrafi: [
+          "Le isole compaiono al largo, chiare sull'acqua scura. San Domino ha la pineta e le cale. A San Nicola si sale verso le mura e l'abbazia di Santa Maria a Mare. Si torna la sera, con il sale addosso."
+        ],
+        foto: [
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798571040/7249A3F2-2468-4AFE-B11A-255E8C5CC185_k1v9c4.jpg", alt: "Le Isole Tremiti", credito: "Foto: Maria Kovalets su Unsplash", creditoUrl: "https://unsplash.com/@marylooo" }
+        ],
+        note: [],
+        ristoranti: []
+      },
+      {
+        titolo: "La Foresta Umbra", giorno: "DOM",
+        paragrafi: [
+          "La strada lascia la costa e sale. La luce si abbassa sotto i faggi e l'aria rinfresca. Si parte dal centro visitatori, poi si sceglie un sentiero e si cammina senza fretta. Da lì si riprende la via di casa."
+        ],
+        note: [],
+        ristoranti: []
+      }
+    ],
+
+    primaDiPartire: [
+      { etichetta: "TREMITI", testo: "D'estate si va in nave da Peschici, non tutti i giorni in bassa stagione. In elicottero Alidaunia collega le isole da Foggia; lo scalo di Peschici va verificato." },
+      { etichetta: "TAVOLA", testo: "Porta di Basso è chiuso il martedì e il mercoledì apre la sera. In inverno si ferma: telefonare prima." },
+      { etichetta: "FORESTA", testo: "Serve l'auto. Scarpe comode." }
+    ],
+    notaVerifica: "Informazioni raccolte il 29 dicembre 2026 da portadibasso.com, guide.michelin.com e dai siti dei collegamenti marittimi. Orari, aperture e collegamenti vanno controllati prima di partire."
   }
 
 });

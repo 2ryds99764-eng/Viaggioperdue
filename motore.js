@@ -1403,13 +1403,21 @@ function costruisciEscape() {
         if (g.link && g.link.testo && /^https:\/\//.test(g.link.url || "")) {
           html += '<div class="itin-tac-link escape-link-giornata"><a class="itin-link-storia" href="' + esc(g.link.url) + '" target="_blank" rel="noopener">' + esc(g.link.testo) + '</a></div>';
         }
-        /* foto (facoltative): [{ url, alt }], sotto paragrafi, note e link;
-           prima della riga dei ristoranti, che il secondo tempo inserisce dopo */
+        /* foto (facoltative): [{ url, alt, credito?, creditoUrl? }], sotto
+           paragrafi, note e link; prima della riga dei ristoranti, che il
+           secondo tempo inserisce dopo. Il credito è una didascalia piccola
+           (stile itin-credito), con link solo se creditoUrl comincia con
+           https://; le foto senza credito restano come prima */
         const foto = (g.foto || []).filter(function (f) { return f && /^https:\/\//.test(f.url || ""); });
         if (foto.length) {
           html += '<div class="escape-foto-giornata">' + foto.map(function (f) {
-            return '<figure><img src="' + esc(cld(f.url, 800)) + '" srcset="' + esc(cldSrcset(f.url, [480, 800, 1200])) + '"' +
-              ' sizes="(max-width: 520px) 100vw, (max-width: 760px) 50vw, 352px" loading="lazy" decoding="async" alt="' + esc(f.alt || es.titolo) + '"></figure>';
+            const conCredito = typeof f.credito === "string" && f.credito.trim() !== "";
+            const credito = !conCredito ? "" : '<figcaption class="itin-credito">' +
+              (typeof f.creditoUrl === "string" && f.creditoUrl.indexOf("https://") === 0
+                ? '<a href="' + esc(f.creditoUrl) + '" target="_blank" rel="noopener">' + esc(f.credito) + '</a>'
+                : esc(f.credito)) + '</figcaption>';
+            return '<figure' + (conCredito ? ' class="con-credito"' : '') + '><img src="' + esc(cld(f.url, 800)) + '" srcset="' + esc(cldSrcset(f.url, [480, 800, 1200])) + '"' +
+              ' sizes="(max-width: 520px) 100vw, (max-width: 760px) 50vw, 352px" loading="lazy" decoding="async" alt="' + esc(f.alt || es.titolo) + '">' + credito + '</figure>';
           }).join("") + '</div>';
         }
         html += htmlRigaRistoranti(g.ristoranti, guidaIniziale);
