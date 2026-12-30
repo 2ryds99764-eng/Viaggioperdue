@@ -602,9 +602,9 @@ T42.storie = {
       ],
       paragrafi: [
         "La prima cosa è il mare. Poi arriva il silenzio, e con il silenzio la sensazione di essere lontani da tutto.",
-        "Le camere sono sparse tra le vecchie case del borgo. La nostra si chiama Rosmarino. Si entra dal vicolo e sopra il letto si alza una volta a botte, bianca di calce. Un divano di velluto verde degli anni Quaranta guarda un armadio di famiglia.",
+        "Le camere sono sparse tra le vecchie case del borgo. Una si chiama Rosmarino. Si entra dal vicolo e sopra il letto si alza una volta a botte, bianca di calce. Un divano di velluto verde degli anni Quaranta guarda un armadio di famiglia.",
         "La mattina si fa colazione con il sole già alto e lucente. Il mare è ancora lì, di un altro colore rispetto alla sera, e non si ha voglia di alzarsi.",
-        "Ci siamo fermati due notti. L'accoglienza è calorosa e senza cerimonie: ci si sente ospiti di una casa, più che clienti di un albergo."
+        "L'accoglienza è calorosa e senza cerimonie: ci si sente ospiti di una casa, più che clienti di un albergo."
       ]
     },
     rascard: {
