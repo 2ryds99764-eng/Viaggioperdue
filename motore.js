@@ -1549,8 +1549,15 @@ function costruisciItinerario() {
     }
     else cop.style.display = "none";
   }
+  /* video opzionale: Vimeo ("id" o "id/hash") con un poster (videoPoster o la
+     copertina) nel lettore al tocco dei racconti; altrimenti il link di sempre */
   const vid = document.getElementById("itinerario-video");
-  if (vid) {
+  const vimeoItin = typeof it.vimeo === "string" ? it.vimeo.match(/^(\d+)(?:\/([0-9a-f]+))?$/i) : null;
+  const posterItin = it.videoPoster || it.copertina;
+  if (vid && vimeoItin && typeof posterItin === "string" && posterItin) {
+    vid.innerHTML = '<div class="escape-video storia-video-lettore">' + htmlAvvioVimeo(posterItin) + '</div>';
+    attivaLettoreVimeo(vid.firstChild, vimeoItin[1], vimeoItin[2], it.videoTitolo || it.titolo);
+  } else if (vid) {
     if (it.video || it.vimeo) {
       const videoUrl = it.vimeo ? 'https://vimeo.com/' + esc(it.vimeo) : 'https://youtu.be/' + esc(it.video);
       vid.innerHTML = '<div class="storia-video-link"><a class="btn btn--storia" href="' + videoUrl + '" target="_blank" rel="noopener">Guarda il video →</a></div>';

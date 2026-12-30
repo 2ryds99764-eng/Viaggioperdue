@@ -190,6 +190,9 @@ T42.itinerari = Object.assign({}, T42.itinerari, {
     sottotitolo: "otto giorni nel Cilento meno raccontato, dalla Baia degli Infreschi al cuore selvatico degli Alburni",
     regione: "Campania",
     copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/IMG_1938_cenqvj",
+    vimeo: "1258737839/14285adfb4",
+    videoTitolo: "Baia degli Infreschi",
+    videoPoster: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798629280/poster-1_z7xtei.jpg",
     tappe: ["Paestum","Agropoli","Castellabate","Acciaroli","Casal Velino","Palinuro","Scario","Sant'Angelo a Fasanella","Ottati","Roscigno Vecchia","Piaggine","Aquara","Controne","Caggiano"],
 
     epigrafe: {

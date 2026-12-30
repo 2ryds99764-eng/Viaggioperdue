@@ -165,6 +165,11 @@ modifiche puntuali (una scheda, un campo). Non si sostituisce mai un file intero
 con una copia presa da fuori (un'altra cartella, un allegato, un file generato
 altrove): si perderebbero le correzioni fatte nel frattempo.
 
+Negli itinerari (`itinerari.js`) il video si indica con `vimeo` ("id" o
+"id/hash"), `videoPoster` (immagine Cloudinary mostrata prima del tocco; se manca
+si usa la copertina) e `videoTitolo` (titolo del lettore; se manca si usa il
+titolo dell'itinerario): niente si carica da Vimeo finché non si tocca il poster.
+
 Gli Excel d'archivio sono in ~/Documents/archivio-viaggioperdue, fuori dal
 repository: sono solo materiale d'archivio, fermi all'estate 2026. Una
 rigenerazione da essi cancellerebbe centinaia di schede: a dicembre 2026
