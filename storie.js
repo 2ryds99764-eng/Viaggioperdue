@@ -618,10 +618,9 @@ T42.storie = {
       ],
       paragrafi: [
         "D'inverno si lascia l'auto a valle e si sale in motoslitta. Il bosco si apre e compare il villaggio, tetti di pietra carichi di neve e legno scurito dal tempo.",
-        "Il rascard è l'antica casa di queste montagne. Sotto, in pietra a secco, c'era la stalla. Sopra si dormiva. Oggi quelle case sono diventate le camere. Nella nostra, la prima volta, le pareti erano di tronchi, il soffitto di travi, il letto aveva una testata a quadri.",
+        "Il rascard è l'antica casa di queste montagne. Sotto, in pietra a secco, c'era la stalla. Sopra si dormiva. Oggi quelle case sono diventate le camere. In una di queste le pareti sono di tronchi, il soffitto di travi, il letto ha una testata a quadri.",
         "La sera il silenzio è assoluto e ti immerge in un'atmosfera irreale. Le notti di luna piena sono di grande suggestione.",
-        "A tavola la cucina è di montagna, con materie prime del territorio. Nel bicchiere un Enfer d'Arvier di Thomain, un rosso valdostano che prende il nome dall'inferno di caldo delle sue vigne.",
-        "Ci siamo stati due volte, a marzo e poi a Pasqua."
+        "A tavola la cucina è di montagna, con materie prime del territorio. Nel bicchiere un Enfer d'Arvier di Thomain, un rosso valdostano che prende il nome dall'inferno di caldo delle sue vigne."
       ]
     },
     portadibasso: {
