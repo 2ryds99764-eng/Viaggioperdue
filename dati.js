@@ -239,6 +239,19 @@ const T42 = {
         web: "https://portadibasso.com/",
         mappa: "Via Cristoforo Colombo 38, Peschici",
         lat: 41.9494, lng: 16.0130
+      },
+      {
+        titolo: "Hotellerie de Mascognaz",
+        luogo: "Mascognaz · Champoluc (AO)",
+        sommario: "Un villaggio Walser sopra Champoluc, dove la sera il silenzio è assoluto.",
+        immagine: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798641615/IMG_8659_zfq8ay.jpg",
+        storia: "rascard",
+        galleria: ["https://res.cloudinary.com/dspgc41gt/image/upload/v1798641681/IMG_8649_clmbgh.jpg","https://res.cloudinary.com/dspgc41gt/image/upload/v1798641713/IMG_8660_cxlsnc.jpg"],
+        telefono: "+393387295708",
+        email: "info@hotelleriedemascognaz.com",
+        web: "https://www.hotelleriedemascognaz.com",
+        mappa: "Via Dondeynaz 12, Ayas",
+        lat: 45.8308, lng: 7.7249
       }
     ],
 

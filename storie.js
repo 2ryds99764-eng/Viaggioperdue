@@ -607,6 +607,23 @@ T42.storie = {
         "Ci siamo fermati due notti. L'accoglienza è calorosa e senza cerimonie: ci si sente ospiti di una casa, più che clienti di un albergo."
       ]
     },
+    rascard: {
+      occhiello: "Camera con vista · Valle d'Aosta",
+      titolo: "Dormire in un rascard",
+      sottotitolo: "Hotellerie de Mascognaz - Ayas, Valle d'Aosta",
+      copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798641615/IMG_8659_zfq8ay.jpg",
+      galleria: [
+        "https://res.cloudinary.com/dspgc41gt/image/upload/v1798641681/IMG_8649_clmbgh.jpg",
+        "https://res.cloudinary.com/dspgc41gt/image/upload/v1798641713/IMG_8660_cxlsnc.jpg"
+      ],
+      paragrafi: [
+        "D'inverno si lascia l'auto a valle e si sale in motoslitta. Il bosco si apre e compare il villaggio, tetti di pietra carichi di neve e legno scurito dal tempo.",
+        "Il rascard è l'antica casa di queste montagne. Sotto, in pietra a secco, c'era la stalla. Sopra si dormiva. Oggi quelle case sono diventate le camere. Nella nostra, la prima volta, le pareti erano di tronchi, il soffitto di travi, il letto aveva una testata a quadri.",
+        "La sera il silenzio è assoluto e ti immerge in un'atmosfera irreale. Le notti di luna piena sono di grande suggestione.",
+        "A tavola la cucina è di montagna, con materie prime del territorio. Nel bicchiere un Enfer d'Arvier di Thomain, un rosso valdostano che prende il nome dall'inferno di caldo delle sue vigne.",
+        "Ci siamo stati due volte, a marzo e poi a Pasqua."
+      ]
+    },
     portadibasso: {
       occhiello: "Un tavolo per due · Gargano",
       titolo: "La cena al tramonto",

@@ -154,6 +154,9 @@
     <loc>https://www.viaggioperdue.com/storia.html?s=rosmarino</loc>
   </url>
   <url>
+    <loc>https://www.viaggioperdue.com/storia.html?s=rascard</loc>
+  </url>
+  <url>
     <loc>https://www.viaggioperdue.com/storia.html?s=portadibasso</loc>
   </url>
   <url>
@@ -218,5 +221,8 @@
   </url>
   <url>
     <loc>https://www.viaggioperdue.com/escape.html?e=peschici-rupe-e-bosco</loc>
+  </url>
+  <url>
+    <loc>https://www.viaggioperdue.com/escape.html?e=mascognaz-neve-e-quiete</loc>
   </url>
 </urlset>

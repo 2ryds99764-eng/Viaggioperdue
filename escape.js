@@ -602,6 +602,86 @@ T42.escape = Object.assign({}, T42.escape, {
       { etichetta: "FORESTA", testo: "Serve l'auto. Scarpe comode." }
     ],
     notaVerifica: "Informazioni raccolte il 29 dicembre 2026 da portadibasso.com, guide.michelin.com e dai siti dei collegamenti marittimi. Orari, aperture e collegamenti vanno controllati prima di partire."
+  },
+
+  "mascognaz-neve-e-quiete": {
+    occhiello: "Escape N.9 · Valle d'Aosta",
+    titolo: "Mascognaz, la neve e la quiete",
+    regione: "Valle d'Aosta",
+    sottotitolo: "due notti in un villaggio Walser",
+    intro: "Sopra Champoluc c'è un villaggio dove d'inverno l'auto non arriva. I Walser lo abitarono per secoli e le loro case si chiamano rascard. Abbandonato nel Novecento, è stato restaurato da Paolo Vitelli e oggi è un albergo diffuso.",
+    copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798641831/IMG_1223_lcpp24.jpg",
+    finestra: {
+      tipo: "due-stati",
+      mesi: ["aperto","aperto","aperto","aperto","chiuso","aperto","aperto","aperto","aperto","chiuso","chiuso","aperto"],
+      legenda: [
+        {stato:"aperto", label:"1 dicembre - 15 aprile e 10 giugno - 15 settembre. Chiedere conferma all'albergo sulle date precise"},
+        {stato:"chiuso", label:"Albergo chiuso"}
+      ]
+    },
+
+    video: { vimeo: "1258773418", hash: "59890db9eb", titolo: "Mascognaz, la neve e la quiete", poster: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798643146/poster-1_c0nep5.jpg" },
+
+    percheCiSiVa: [
+      "Per stare in due in un posto dove la sera non si sente niente."
+    ],
+
+    base: [
+      {
+        nome: "Hotellerie de Mascognaz",
+        luogo: "Via Dondeynaz 12, Ayas (AO)",
+        dettaglio: "DUE NOTTI",
+        testo: "Camere negli chalet del villaggio. Si sale con i mezzi dell'albergo.",
+        tel: "+39 338 7295708",
+        mappaIndirizzo: "Via Dondeynaz 12, Ayas, AO",
+        sitoWeb: "https://www.hotelleriedemascognaz.com",
+        lat: 45.8308,
+        lng: 7.7249
+      }
+    ],
+
+    giornate: [
+      {
+        titolo: "L'arrivo", giorno: "VEN",
+        paragrafi: [
+          "Conviene lasciare l'auto al parcheggio. Con la prenotazione la reception organizza anche la salita. Si posa il bagaglio e si fa un primo giro tra gli chalet, finché c'è luce. Poi la cena."
+        ],
+        foto: [
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798641857/IMG_8687_wrsriu.jpg", alt: "Le motoslitte dell'albergo" }
+        ],
+        note: [],
+        ristoranti: []
+      },
+      {
+        titolo: "Sulla neve", giorno: "SAB",
+        paragrafi: [
+          "Si cammina, con le ciaspole quando serve, con il Monte Rosa davanti. Al ritorno c'è la spa, con la piscina e la grande vetrata."
+        ],
+        foto: [
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798642038/IMG_1235_icftiz.jpg", alt: "Un calice di Enfer d'Arvier" }
+        ],
+        note: [],
+        ristoranti: []
+      },
+      {
+        titolo: "Senza programma", giorno: "DOM",
+        paragrafi: [
+          "Il camino nella lounge, un libro, l'ultimo giro fuori. La contemplazione qui non richiede impegno."
+        ],
+        foto: [
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798641681/IMG_8649_clmbgh.jpg", alt: "La lounge" }
+        ],
+        note: [],
+        ristoranti: []
+      }
+    ],
+
+    primaDiPartire: [
+      { etichetta: "ACCESSO", testo: "Conviene lasciare l'auto al parcheggio. Si sale in motoslitta d'inverno e in fuoristrada d'estate, su richiesta alla prenotazione." },
+      { etichetta: "SPA", testo: "Piscina, idromassaggio, sauna e bagno turco." },
+      { etichetta: "STAGIONE", testo: "Chiedere conferma all'albergo sulle date precise." }
+    ],
+    notaVerifica: "Informazioni raccolte il 30 dicembre 2026 dai documenti dell'albergo e da hotelleriedemascognaz.com. Orari, aperture e collegamenti vanno controllati prima di partire."
   }
 
 });
