@@ -36,6 +36,7 @@ const PAGINE_FISSE = [
   "hotel.html",
   "itinerari.html",
   "escape-elenco.html",
+  "in-movimento.html",
   "mappa.html",
   "chisiamo.html",
   "manifesto.html",

@@ -666,6 +666,21 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
 .escape-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 .storia-video-lettore { margin: 2em 0; }
 
+/* pagina «In movimento»: le clip in due colonne, una sola sul telefono */
+.movimento-elenco {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px;
+  border-top: 2px solid var(--blu-notte); margin: 36px 0 80px; padding-top: 44px;
+}
+.clip .escape-video { margin: 0 0 18px; }
+.clip h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.25; margin: 0 0 6px; color: var(--blu-notte); }
+.clip .luogo {
+  font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--blu); margin-bottom: 16px;
+}
+@media (max-width: 720px) {
+  .movimento-elenco { grid-template-columns: 1fr; gap: 48px; padding-top: 36px; }
+}
+/* home: la riga discreta verso «In movimento», prima del footer */
 .storia-contatti-box {
   text-align: center; border: 1px solid var(--filo); border-top: 3px solid var(--blu);
   padding: 30px 26px; margin: 40px 0 80px; background: var(--bianco);

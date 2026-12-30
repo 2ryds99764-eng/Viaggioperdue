@@ -13,7 +13,7 @@ import { rapportoIubenda } from "./blocca-iubenda.mjs"; // iubenda e statistiche
 
 const BASE = process.argv[2] || "http://localhost:8198";
 const TESTO = "Riprendi il viaggio";
-const PAGINE = ["index.html", "categoria.html?c=locande", "chisiamo.html", "escape-elenco.html", "escape.html?e=parcines", "guida.html", "hotel.html", "itinerari.html", "itinerario.html?i=islay-jura", "manifesto.html?c=locande", "mappa.html", "racconto.html", "storia.html?s=fedegraziani"];
+const PAGINE = ["index.html", "categoria.html?c=locande", "chisiamo.html", "escape-elenco.html", "escape.html?e=parcines", "in-movimento.html", "guida.html", "hotel.html", "itinerari.html", "itinerario.html?i=islay-jura", "manifesto.html?c=locande", "mappa.html", "racconto.html", "storia.html?s=fedegraziani"];
 /* ritardi su singoli file, per cambiare l'ordine e i tempi di arrivo */
 const RITARDI = { "senza ritardi": null, "ritorno.js +800 ms": [/\/ritorno\.js(\?|$)/, 800], "motore.js +400 ms": [/\/motore\.js(\?|$)/, 400], "dati +1500 ms": [/\/(guida|hotel|itinerari|storie|escape)\.js(\?|$)/, 1500] };
 

@@ -480,6 +480,17 @@ function costruisciHome() {
       '</a>';
   }
 
+  /* invito alla pagina delle clip (non è nel menu) */
+  const invV = document.getElementById("invito-movimento");
+  if (invV) {
+    invV.innerHTML =
+      '<a class="racconto-invito invito-movimento anima d3" href="in-movimento.html">' +
+        '<span class="ri-occhiello">In movimento</span>' +
+        '<span class="ri-titolo">Le clip di Viaggioperdue</span>' +
+        '<span class="ri-azione">Guarda →</span>' +
+      '</a>';
+  }
+
   costruisciPie(s);
 }
 
@@ -1107,6 +1118,81 @@ function costruisciEscapeElenco() {
         return schedaEscape(T42.escape[k], k, i);
       }).join("");
     }
+  }
+
+  costruisciPie(T42.sito);
+}
+
+/* ----------- PAGINA «IN MOVIMENTO» (in-movimento.html) -----------
+   Le clip Vimeo già presenti nei dati, senza un elenco a parte: racconti
+   (vimeo "id" o "id/hash", poster videoPoster o copertina), Escape (video
+   con vimeo, hash e poster) e itinerari (come i racconti, titolo videoTitolo).
+   Stesse condizioni dei lettori delle singole pagine; YouTube escluso.
+   Ordine per numero Vimeo decrescente: le ultime caricate in alto. */
+function clipInMovimento() {
+  const forma = /^(\d+)(?:\/([0-9a-f]+))?$/i;
+  const clip = [];
+  const storie = T42.storie || {};
+  Object.keys(storie).forEach(function (k) {
+    const s = storie[k];
+    const m = typeof s.vimeo === "string" ? s.vimeo.match(forma) : null;
+    const poster = s.videoPoster || s.copertina;
+    if (m && typeof poster === "string" && poster) clip.push({ id: m[1], hash: m[2], poster: poster,
+      titolo: s.titolo, luogo: s.sottotitolo, href: "storia.html?s=" + encodeURIComponent(k), azione: "Leggi il racconto" });
+  });
+  const escape = T42.escape || {};
+  Object.keys(escape).forEach(function (k) {
+    const es = escape[k], v = es.video;
+    if (v && /^\d+$/.test(v.vimeo || "") && /^https:\/\//.test(v.poster || "")) clip.push({ id: v.vimeo, hash: v.hash,
+      poster: /^https:\/\//.test(v.anteprimaClip || "") ? v.anteprimaClip : v.poster,
+      titolo: v.titolo || es.titolo, luogo: es.regione, href: "escape.html?e=" + encodeURIComponent(k), azione: "Apri l'Escape" });
+  });
+  const itinerari = T42.itinerari || {};
+  Object.keys(itinerari).forEach(function (k) {
+    const it = itinerari[k];
+    const m = typeof it.vimeo === "string" ? it.vimeo.match(forma) : null;
+    const poster = it.videoPoster || it.copertina;
+    if (m && typeof poster === "string" && poster) clip.push({ id: m[1], hash: m[2], poster: poster,
+      titolo: it.videoTitolo || it.titolo, luogo: it.regione, href: "itinerario.html?i=" + encodeURIComponent(k), azione: "Segui l'itinerario" });
+  });
+  return clip.sort(function (a, b) { return Number(b.id) - Number(a.id); });
+}
+
+function costruisciInMovimento() {
+  document.title = "In movimento · " + T42.sito.nome;
+
+  const intest = document.getElementById("cat-intestazione");
+  if (intest) {
+    intest.innerHTML =
+      '<a class="ritorno" href="index.html">Riprendi il viaggio</a>' +
+      '<div class="occhiello anima d1">T42 Movie</div>' +
+      '<h1 class="anima d2">In movimento</h1>' +
+      '<p class="anima d3">Brevi riprese dai luoghi raccontati su Viaggioperdue. Ogni clip porta al suo testo.</p>';
+  }
+
+  const elenco = document.getElementById("movimento-elenco");
+  if (elenco) {
+    const clip = clipInMovimento();
+    elenco.innerHTML = clip.map(function (c, i) {
+      return '<article class="clip anima d' + Math.min(i + 1, 6) + '">' +
+        '<div class="escape-video storia-video-lettore clip-lettore"></div>' +
+        '<h2>' + esc(c.titolo) + '</h2>' +
+        (c.luogo ? '<div class="luogo">' + esc(c.luogo) + '</div>' : '') +
+        '<a class="btn btn--storia" href="' + esc(c.href) + '">' + esc(c.azione) + '</a>' +
+      '</article>';
+    }).join("");
+    /* un lettore alla volta: al tocco su una clip, quelle già avviate tornano
+       alla copertina (l'iframe tolto smette di suonare) */
+    const scatole = elenco.querySelectorAll(".clip-lettore");
+    function monta(i) {
+      const box = scatole[i], c = clip[i];
+      box.innerHTML = htmlAvvioVimeo(c.poster);
+      box.querySelector("button").addEventListener("click", function () {
+        scatole.forEach(function (altra, j) { if (j !== i && altra.querySelector("iframe")) monta(j); });
+      });
+      attivaLettoreVimeo(box, c.id, c.hash, c.titolo);
+    }
+    scatole.forEach(function (box, i) { monta(i); });
   }
 
   costruisciPie(T42.sito);
@@ -2270,6 +2356,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.body.dataset.pagina === "itinerari") costruisciItinerari();
   if (document.body.dataset.pagina === "escape") costruisciEscape();
   if (document.body.dataset.pagina === "escape-elenco") costruisciEscapeElenco();
+  if (document.body.dataset.pagina === "in-movimento") costruisciInMovimento();
   if (document.body.dataset.pagina === "guida") costruisciGuida();
    if (document.body.dataset.pagina === "hotel") costruisciHotel();
   /* chisiamo.html disegna da sé intestazione e testo: qui solo il footer */

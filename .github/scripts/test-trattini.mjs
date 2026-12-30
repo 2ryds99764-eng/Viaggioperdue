@@ -1,6 +1,6 @@
 // Cerca trattini lunghi (U+2014) nel testo reso di tutte le pagine del sito:
 // stesse pagine di test-risposte-errore (ogni storia, categoria, itinerario,
-// escape, guida, hotel, itinerari, escape-elenco, mappa, home e pagine fisse),
+// escape, guida, hotel, itinerari, escape-elenco, in-movimento, mappa, home e pagine fisse),
 // più la home con la data del browser fissata a metà luglio, per vedere anche
 // il banner estivo (visibile solo da giugno a settembre), e la home come prima
 // visita (contesto nuovo, «Rifiuta tutto» sul banner dei cookie, poi l'overlay di
@@ -32,7 +32,7 @@ esegui("storie.js"); esegui("itinerari.js"); esegui("escape.js");
 const LUGLIO = "index.html (data fissata a metà luglio)";
 const PRIMA_VISITA = "index.html (prima visita, overlay di benvenuto)";
 const pagine = [
-  "index.html", LUGLIO, PRIMA_VISITA, "guida.html", "hotel.html", "itinerari.html", "escape-elenco.html", "mappa.html",
+  "index.html", LUGLIO, PRIMA_VISITA, "guida.html", "hotel.html", "itinerari.html", "escape-elenco.html", "in-movimento.html", "mappa.html",
   "racconto.html", "manifesto.html", "chisiamo.html",
   ...(T42.categorie || []).map((c) => "categoria.html?c=" + encodeURIComponent(c.id)),
   ...Object.keys(T42.storie || {}).map((k) => "storia.html?s=" + encodeURIComponent(k)),

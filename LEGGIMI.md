@@ -7,6 +7,7 @@
 - **racconto.html** - la pagina con il racconto "Appunti di viaggio in Italia"
 - **storia.html** - la pagina con la storia lunga di un luogo (es. la Trattoria Campanini)
 - **mappa.html** - la mappa con tutte le località puntate (Leaflet + OpenStreetMap)
+- **in-movimento.html** - «In movimento»: le clip Vimeo già presenti nei racconti, negli Escape e negli itinerari, una sola pagina con un lettore al tocco per ciascuna (vedi sotto)
 - **stile.css** - la grafica (colori, font, impaginazione)
 - **motore.js** - la logica che costruisce le pagine
 - **dati.js** - ★ I CONTENUTI: schede, categorie, racconto e testi del sito ★
@@ -170,6 +171,16 @@ Negli itinerari (`itinerari.js`) il video si indica con `vimeo` ("id" o
 si usa la copertina) e `videoTitolo` (titolo del lettore; se manca si usa il
 titolo dell'itinerario): niente si carica da Vimeo finché non si tocca il poster.
 
+La pagina `in-movimento.html` raccoglie da sola le clip Vimeo di `storie.js`
+(`vimeo`, `videoPoster`), `escape.js` (`video`) e `itinerari.js` (`vimeo`,
+`videoPoster`, `videoTitolo`): non c'è un elenco a parte, una clip aggiunta a
+uno di questi file compare anche lì. Ordine per numero Vimeo decrescente (le
+ultime caricate in alto); i video YouTube restano fuori. Ogni clip porta al suo
+testo e ne suona una sola alla volta. Un video di Escape può avere il campo
+facoltativo `anteprimaClip` (indirizzo di un'immagine): la pagina «In movimento»
+la usa come copertina al posto di `poster`, mentre l'Escape usa sempre `poster`. In home la raggiunge un riquadro
+«In movimento», subito dopo quello della mappa; non è nel menu.
+
 Gli Excel d'archivio sono in ~/Documents/archivio-viaggioperdue, fuori dal
 repository: sono solo materiale d'archivio, fermi all'estate 2026. Una
 rigenerazione da essi cancellerebbe centinaia di schede: a dicembre 2026
@@ -228,7 +239,7 @@ il sito lo controlla solo test-benvenuto, che importa `blocca-statistiche.mjs`
 (blocca le statistiche, lascia passare iubenda).
 
 `node .github/scripts/test-risposte-errore.mjs` apre una per una tutte le
-pagine del sito pubblicato (home, guida, hotel, itinerari, escape, mappa, ogni
+pagine del sito pubblicato (home, guida, hotel, itinerari, escape, in movimento, mappa, ogni
 categoria, ogni storia, ogni itinerario e ogni escape), le scorre fino in fondo
 e segnala ogni risposta con errore (404 e simili) e ogni errore della console,
 con la pagina e l'indirizzo. Esce con errore se trova problemi del sito; quelli

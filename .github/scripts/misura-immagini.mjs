@@ -9,6 +9,7 @@ const BASE = "http://localhost:8098/";
 const PAGINE = [
   "itinerari.html",
   "escape-elenco.html",
+  "in-movimento.html",
   "categoria.html?c=locande",
   "itinerario.html?i=creta",
   "escape.html?e=alghero",

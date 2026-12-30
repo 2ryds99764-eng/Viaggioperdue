@@ -1,6 +1,6 @@
 // Giro di tutte le pagine del sito in cerca di risposte di errore (stato >= 400)
 // e di errori di console: ogni storia, ogni categoria, ogni itinerario, ogni
-// escape, guida, hotel, itinerari, escape-elenco, mappa, home e le pagine fisse.
+// escape, guida, hotel, itinerari, escape-elenco, in-movimento, mappa, home e le pagine fisse.
 // Profilo telefono come misura-mobile.mjs (412×823, dpr 1,75), Accept delle
 // immagini senza image/jxl. Ogni pagina viene scorsa fino in fondo.
 // L'elenco delle pagine viene dai dati locali (dati.js, storie.js, itinerari.js,
@@ -28,7 +28,7 @@ const T42 = esegui("dati.js"); sandbox.T42 = T42;
 esegui("storie.js"); esegui("itinerari.js"); esegui("escape.js");
 
 const pagine = [
-  "index.html", "guida.html", "hotel.html", "itinerari.html", "escape-elenco.html", "mappa.html",
+  "index.html", "guida.html", "hotel.html", "itinerari.html", "escape-elenco.html", "in-movimento.html", "mappa.html",
   "racconto.html", "manifesto.html", "chisiamo.html",
   ...(T42.categorie || []).map((c) => "categoria.html?c=" + encodeURIComponent(c.id)),
   ...Object.keys(T42.storie || {}).map((k) => "storia.html?s=" + encodeURIComponent(k)),

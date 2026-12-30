@@ -546,7 +546,7 @@ T42.escape = Object.assign({}, T42.escape, {
       ]
     },
 
-    video: { vimeo: "1258565792", hash: "f9d721401a", titolo: "Peschici, la rupe e il bosco", poster: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798576740/poster-video_d2r4o5.jpg" },
+    video: { vimeo: "1258565792", hash: "f9d721401a", titolo: "Peschici, la rupe e il bosco", poster: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798576740/poster-video_d2r4o5.jpg", anteprimaClip: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798576722/copertina-escape_ysvwfs.jpg" },
 
     percheCiSiVa: [
       "Per dormire sopra il mare, in un borgo dove la sera si fa silenzio. Poi per cambiare aria senza cambiare letto, dalle isole ai faggi."
