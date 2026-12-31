@@ -171,6 +171,14 @@ Negli itinerari (`itinerari.js`) il video si indica con `vimeo` ("id" o
 si usa la copertina) e `videoTitolo` (titolo del lettore; se manca si usa il
 titolo dell'itinerario): niente si carica da Vimeo finché non si tocca il poster.
 
+Negli Escape (`escape.js`) la `finestra` può avere il campo facoltativo
+`chiusure`: un elenco di intervalli `{dal:"AAAA-MM-GG", al:"AAAA-MM-GG"}`, estremi
+compresi, in date locali. Serve solo al bollino «APERTA/CHIUSA OGGI»: se almeno
+un intervallo tocca l'anno di oggi, il bollino dice «CHIUSA OGGI» dentro un
+intervallo e «APERTA OGGI» fuori; altrimenti vale il mese di `mesi`, come senza il
+campo. Le caselle dei mesi e la legenda non cambiano. Oggi lo usa solo Il Borro
+(chiusura 7 gennaio - 11 febbraio 2027).
+
 La pagina `in-movimento.html` raccoglie da sola le clip Vimeo di `storie.js`
 (`vimeo`, `videoPoster`), `escape.js` (`video`) e `itinerari.js` (`vimeo`,
 `videoPoster`, `videoTitolo`): non c'è un elenco a parte, una clip aggiunta a

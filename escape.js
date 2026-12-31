@@ -694,6 +694,7 @@ T42.escape = Object.assign({}, T42.escape, {
     finestra: {
       tipo: "due-stati",
       mesi: ["chiuso","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto"],
+      chiusure: [{dal:"2027-01-07", al:"2027-02-11"}],
       legenda: [
         {stato:"aperto", label:"Chiedere conferma all'albergo sulle date precise"},
         {stato:"chiuso", label:"Chiusura indicata da Relais & Châteaux: 7 gennaio - 11 febbraio 2027"}

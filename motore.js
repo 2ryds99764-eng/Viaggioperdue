@@ -1352,6 +1352,29 @@ function sostituisciRighe(contenitore, inizio, htmlPrima, htmlDopo) {
 const ESCAPE_MESI_ABBR = ["GEN","FEB","MAR","APR","MAG","GIU","LUG","AGO","SET","OTT","NOV","DIC"];
 const ESCAPE_ETICHETTA_STATO = { aperto: "APERTA OGGI", chiuso: "CHIUSA OGGI", gozzo: "GOZZO IN MARE OGGI" };
 
+/* Stato del solo bollino «… OGGI». finestra.chiusure (facoltativo) è un elenco di
+   intervalli {dal:"AAAA-MM-GG", al:"AAAA-MM-GG"}, estremi compresi, in date locali.
+   Se almeno un intervallo valido tocca l'anno di oggi: dentro un intervallo
+   "chiuso", fuori "aperto". Altrimenti vale il mese di finestra.mesi.
+   Caselle dei mesi e legenda non cambiano. */
+function statoOggiEscape(finestra, oggi) {
+  const giorno = function (s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof s === "string" ? s : "");
+    return m ? { anno: Number(m[1]), n: Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]) } : null;
+  };
+  const anno = oggi.getFullYear();
+  const nOggi = anno * 10000 + (oggi.getMonth() + 1) * 100 + oggi.getDate();
+  const valide = (Array.isArray(finestra.chiusure) ? finestra.chiusure : []).map(function (c) {
+    const dal = giorno(c && c.dal), al = giorno(c && c.al);
+    return dal && al && dal.n <= al.n ? { dal: dal, al: al } : null;
+  }).filter(Boolean);
+  const nellAnno = valide.filter(function (c) { return c.dal.anno <= anno && anno <= c.al.anno; });
+  if (nellAnno.length) {
+    return nellAnno.some(function (c) { return c.dal.n <= nOggi && nOggi <= c.al.n; }) ? "chiuso" : "aperto";
+  }
+  return finestra.mesi[oggi.getMonth()];
+}
+
 function costruisciEscape() {
   const params = new URLSearchParams(window.location.search);
   const chiave = params.get("e") || "";
@@ -1402,7 +1425,7 @@ function costruisciEscape() {
   if (fin && es.finestra && es.finestra.mesi && es.finestra.mesi.length === 12) {
     const oggi = new Date();
     const meseIdx = oggi.getMonth();
-    const statoOggi = es.finestra.mesi[meseIdx];
+    const statoOggi = statoOggiEscape(es.finestra, oggi);
     const etichettaOggi = ESCAPE_ETICHETTA_STATO[statoOggi] || (statoOggi.toUpperCase() + " OGGI");
     fin.innerHTML =
       '<div class="escape-finestra-intestazione">' +
