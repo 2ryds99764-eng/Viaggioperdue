@@ -689,7 +689,7 @@ T42.escape = Object.assign({}, T42.escape, {
     titolo: "Il Borro, il borgo e la cantina",
     regione: "Toscana",
     sottotitolo: "tre notti nel Valdarno",
-    intro: "Nel Valdarno aretino c'è un borgo di pietra al centro di una tenuta di 1.100 ettari. Ferruccio Ferragamo lo ha recuperato a partire dal 1993. Oggi ci si dorme, si mangia e si fa vino.",
+    intro: "Nel Valdarno aretino c'è un borgo di pietra al centro di una tenuta di 1.100 ettari. Ferruccio Ferragamo lo ha recuperato a partire dal 1993. Oggi vi si può soggiornare, pranzare o cenare in più ristoranti, con i vini della tenuta.",
     copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798721554/IMG_0862_s6l9hi.jpg",
     finestra: {
       tipo: "due-stati",
