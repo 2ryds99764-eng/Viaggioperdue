@@ -1167,7 +1167,7 @@ function costruisciInMovimento() {
       '<a class="ritorno" href="index.html">Riprendi il viaggio</a>' +
       '<div class="occhiello anima d1">T42 Movie</div>' +
       '<h1 class="anima d2">In movimento</h1>' +
-      '<p class="anima d3">Brevi riprese dai luoghi raccontati su Viaggioperdue. Ogni clip porta al suo testo.</p>';
+      '<p class="anima d3">Brevi riprese dai luoghi raccontati su Viaggioperdue. Ogni clip porta alla sua storia.</p>';
   }
 
   const elenco = document.getElementById("movimento-elenco");
