@@ -682,6 +682,96 @@ T42.escape = Object.assign({}, T42.escape, {
       { etichetta: "STAGIONE", testo: "Chiedere conferma all'albergo sulle date precise." }
     ],
     notaVerifica: "Informazioni raccolte il 30 dicembre 2026 dai documenti dell'albergo e da hotelleriedemascognaz.com. Orari, aperture e collegamenti vanno controllati prima di partire."
+  },
+
+  "il-borro-borgo-e-cantina": {
+    occhiello: "Escape N.10 · Toscana",
+    titolo: "Il Borro, il borgo e la cantina",
+    regione: "Toscana",
+    sottotitolo: "tre notti nel Valdarno",
+    intro: "Nel Valdarno aretino c'è un borgo di pietra al centro di una tenuta di 1.100 ettari. Ferruccio Ferragamo lo ha recuperato a partire dal 1993. Oggi ci si dorme, si mangia e si fa vino.",
+    copertina: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798721554/IMG_0862_s6l9hi.jpg",
+    finestra: {
+      tipo: "due-stati",
+      mesi: ["chiuso","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto","aperto"],
+      legenda: [
+        {stato:"aperto", label:"Chiedere conferma all'albergo sulle date precise"},
+        {stato:"chiuso", label:"Chiusura indicata da Relais & Châteaux: 7 gennaio - 11 febbraio 2027"}
+      ]
+    },
+
+    video: { vimeo: "1258956814", hash: "7b8ea802b1", titolo: "Il Borro, il borgo e la cantina", poster: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798721446/poster-1_ur6zze.jpg" },
+
+    percheCiSiVa: [
+      "Per stare dentro la natura, in un posto curato fin nei dettagli, e ritrovare a tavola i prodotti della tenuta."
+    ],
+
+    base: [
+      {
+        nome: "Il Borro",
+        luogo: "Località Il Borro 1, San Giustino Valdarno (AR)",
+        dettaglio: "TRE NOTTI",
+        testo: "Si dorme nel borgo e nelle case della tenuta.",
+        tel: "+39 055 977053",
+        mappaIndirizzo: "Località Il Borro 1, San Giustino Valdarno, AR",
+        sitoWeb: "https://www.ilborro.it",
+        lat: 43.5412,
+        lng: 11.7152
+      }
+    ],
+
+    giornate: [
+      {
+        titolo: "L'arrivo", giorno: "VEN",
+        paragrafi: [
+          "Si sale al borgo sul selciato, tra i muri a secco. Posato il bagaglio, un primo giro tra le case, con la valle tutto intorno. La sera Tuscan Bistrot, dove la cucina toscana è ripresa con mano sapiente. Il carpaccio di rape con ricotta del Borro, ravanelli e rucola è un buon inizio."
+        ],
+        foto: [
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798721710/IMG_4959_bhonq8.jpg", alt: "Una camera del Borro" },
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798721630/IMG_0852_m8nbsq.jpg", alt: "Il borgo la sera" }
+        ],
+        note: [],
+        ristoranti: []
+      },
+      {
+        titolo: "La cantina", giorno: "SAB",
+        paragrafi: [
+          "La barricaia segue una lunga curva di mattoni, con la luce che scende dall'alto. Poco oltre ci sono le anfore di terracotta. A cena l'Osteria del Borro di Andrea Campani: piccione in crosta, finferli, ribes e cicoria."
+        ],
+        foto: [
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798722160/poster-3_yzpdpr.jpg", alt: "La barricaia" }
+        ],
+        note: [],
+        ristoranti: ["Osteria del Borro"]
+      },
+      {
+        titolo: "Le botteghe", giorno: "DOM",
+        paragrafi: [
+          "L'Oro del Borro è la bottega dei suoi titolari, gli orafi Massimo Sacchetti e David Lazzerini. Un anello a traforo, con le pietre incastonate una a una, dice bene il loro mestiere. Nei vicoli si trovano altre insegne artigiane."
+        ],
+        foto: [
+          { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798722248/IMG_1416_o5bhvy.jpg", alt: "Un anello dell'Oro del Borro" }
+        ],
+        note: [],
+        ristoranti: []
+      },
+      {
+        titolo: "La partenza", giorno: "LUN",
+        paragrafi: [
+          "Un ultimo sguardo alla valle dal belvedere, prima di scendere."
+        ],
+        foto: [],
+        note: [],
+        ristoranti: []
+      }
+    ],
+
+    primaDiPartire: [
+      { etichetta: "DOVE", testo: "Località Il Borro 1, San Giustino Valdarno (AR)." },
+      { etichetta: "CUCINA", testo: "I piatti cambiano con la stagione." },
+      { etichetta: "STAGIONE", testo: "Chiedere conferma all'albergo sulle date precise." }
+    ],
+    notaVerifica: "Informazioni raccolte il 31 dicembre 2026 da ilborro.it e relaischateaux.com. Orari, aperture e collegamenti vanno controllati prima di partire."
   }
 
 });

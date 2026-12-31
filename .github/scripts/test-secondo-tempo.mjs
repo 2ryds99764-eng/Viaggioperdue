@@ -126,7 +126,7 @@ function cimaSezione(pagina, id) {
   await c0.close();
   const pagine = chiavi.i.map((k) => "itinerario.html?i=" + k).concat(chiavi.e.map((k) => "escape.html?e=" + k));
   console.log("Itinerari: " + chiavi.i.length + ", escape: " + chiavi.e.length);
-  verifica("13 itinerari e 9 escape", chiavi.i.length === 13 && chiavi.e.length === 9, chiavi.i.length + "/" + chiavi.e.length);
+  verifica("13 itinerari e 10 escape", chiavi.i.length === 13 && chiavi.e.length === 10, chiavi.i.length + "/" + chiavi.e.length);
 
   /* 1) HTML finale di <main> identico (senza animazioni), errori, richieste */
   let uguali = 0, ugualiAnim = 0, animUguali = 0;
