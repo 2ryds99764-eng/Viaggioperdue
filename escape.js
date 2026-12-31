@@ -747,7 +747,7 @@ T42.escape = Object.assign({}, T42.escape, {
       {
         titolo: "Le botteghe", giorno: "DOM",
         paragrafi: [
-          "L'Oro del Borro è la bottega degli orafi Massimo Sacchetti e David Lazzerini. Un anello a traforo, con le pietre incastonate una a una, dice bene il loro mestiere. Nei vicoli si trovano altre insegne artigiane."
+          "L'Oro del Borro è la bottega degli orafi Massimo Sacchetti e David Lazzerini. In un anello a traforo la superficie è lavorata con tale abilità da dare l'effetto di pietre preziose che luccicano. Nei vicoli si trovano altre insegne artigiane."
         ],
         foto: [
           { url: "https://res.cloudinary.com/dspgc41gt/image/upload/v1798722248/IMG_1416_o5bhvy.jpg", alt: "Un anello dell'Oro del Borro" }
