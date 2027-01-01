@@ -43,6 +43,9 @@
       autoRaf: false
     });
 
+    /* riferimento per il menu del sito (motore.js), che ferma lo scorrimento a menu aperto */
+    window.vpdLenis = lenis;
+
     lenis.on("scroll", ScrollTrigger.update);
 
     gsap.ticker.add(function (time) {

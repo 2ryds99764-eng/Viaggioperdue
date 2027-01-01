@@ -187,7 +187,29 @@ ultime caricate in alto); i video YouTube restano fuori. Ogni clip porta al suo
 testo e ne suona una sola alla volta. Un video di Escape può avere il campo
 facoltativo `anteprimaClip` (indirizzo di un'immagine): la pagina «In movimento»
 la usa come copertina al posto di `poster`, mentre l'Escape usa sempre `poster`. In home la raggiunge un riquadro
-«In movimento», subito dopo quello della mappa; non è nel menu.
+«In movimento», subito dopo quello della mappa, e la voce «In movimento» del menu.
+
+Il menu del sito (il pulsante a tre barrette in alto a destra) è costruito da
+`motore.js` (`costruisciMenu`, voci in `MENU_VOCI`) con la grafica in
+`stile.css`: compare in ogni pagina che carica `motore.js`, senza markup da
+copiare nelle pagine. Per aggiungere, togliere o spostare una voce basta
+cambiare `MENU_VOCI`; `pagine` dice in quali pagine (valore di `data-pagina`)
+la voce è evidenziata. Voci: Home, Racconti (la sezione delle categorie in
+home), Itinerari, Escape, Alberghi, Ristoranti, Mappa, In movimento, Chi siamo.
+«Home» punta a `./index.html` e non a `index.html`, che `ritorno.js`
+riscriverebbe in «Riprendi il viaggio». Il menu si chiude con la X, con Esc o
+scegliendo una voce; a menu aperto la pagina sotto non scorre (anche con Lenis,
+che `lenis-liscio.js`, `scroll.js` e `scroll-itinerario.js` espongono come
+`window.vpdLenis`) e il banner dei cookie di iubenda resta sopra e utilizzabile.
+I riquadri della home, i link di ritorno e il piè di pagina restano come prima.
+In cima alla pagina il pulsante non ha fondo (linee chiare sulle foto, blu scuro
+sulla carta); dopo lo scorrimento ha un piccolo fondo color carta. Nelle pagine
+di guida e alberghi la barra di ricerca lascia spazio al pulsante solo quando è
+fissata in cima.
+All'apertura la pagina si vela, il pannello entra da destra e poi compaiono le
+voci (meno di un secondo in tutto); alla chiusura velo, pannello e voci sfumano
+insieme. Sopra i 600 px il pannello è largo 440 px e un clic sul velo lo chiude;
+sotto occupa tutto lo schermo. Con «riduci movimento» attivo non c'è animazione.
 
 Gli Excel d'archivio sono in ~/Documents/archivio-viaggioperdue, fuori dal
 repository: sono solo materiale d'archivio, fermi all'estate 2026. Una

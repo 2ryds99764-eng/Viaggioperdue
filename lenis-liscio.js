@@ -8,6 +8,9 @@
 
   const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
 
+  /* riferimento per il menu del sito (motore.js), che ferma lo scorrimento a menu aperto */
+  window.vpdLenis = lenis;
+
   function raf(time) {
     lenis.raf(time);
     requestAnimationFrame(raf);

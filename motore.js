@@ -2368,6 +2368,217 @@ function costruisciGuida() {
 }
 
 /* ----------- AVVIO ----------- */
+/* ----------- MENU DEL SITO (comune a tutte le pagine) -----------
+   Pulsante a tre barrette fisso in alto a destra e pannello a tutto schermo,
+   costruiti qui per ogni pagina che carica motore.js: il markup non è copiato
+   nelle singole pagine. «Home» punta a "./index.html" (e non a "index.html",
+   che ritorno.js riscriverebbe). Il pannello sta sotto il banner dei cookie di
+   iubenda (z-index più basso), che resta cliccabile e raggiungibile da tastiera.
+   A menu aperto la pagina non scorre: overflow nascosto su html e body, Lenis
+   fermato (window.vpdLenis, se la pagina lo usa) e data-lenis-prevent sul
+   pannello. */
+const MENU_VOCI = [
+  { t: "Home", href: "./index.html", pagine: ["home"] },
+  { t: "Racconti", href: "./index.html#categorie", pagine: ["categoria", "racconto", "storia", "manifesto"] },
+  { t: "Itinerari", href: "itinerari.html", pagine: ["itinerari", "itinerario"] },
+  { t: "Escape", href: "escape-elenco.html", pagine: ["escape-elenco", "escape"] },
+  { t: "Alberghi", href: "hotel.html", pagine: ["hotel"] },
+  { t: "Ristoranti", href: "guida.html", pagine: ["guida"] },
+  { t: "Mappa", href: "mappa.html", pagine: ["mappa"] },
+  { t: "In movimento", href: "in-movimento.html", pagine: ["in-movimento"] },
+  { t: "Chi siamo", href: "chisiamo.html", pagine: ["chisiamo"] }
+];
+/* pagine che sono esattamente la voce (aria-current="page"); per le altre
+   della stessa sezione (un racconto, un Escape, un itinerario) la voce è
+   evidenziata come sezione (aria-current="true") */
+const MENU_PAGINE_ESATTE = ["home", "itinerari", "escape-elenco", "hotel", "guida", "mappa", "in-movimento", "chisiamo"];
+
+function costruisciMenu() {
+  if (document.getElementById("menu-bottone")) return;
+  const pagina = (document.body && document.body.dataset.pagina) || "";
+  const barrette = '<span class="menu-barrette" aria-hidden="true"><span></span><span></span><span></span></span>';
+  const voci = MENU_VOCI.map(function (v) {
+    let corrente = "";
+    if (v.pagine.indexOf(pagina) !== -1) {
+      corrente = ' aria-current="' + (MENU_PAGINE_ESATTE.indexOf(pagina) !== -1 ? "page" : "true") + '"';
+    }
+    return '<li><a class="menu-voce" href="' + v.href + '"' + corrente + '>' + esc(v.t) + '</a></li>';
+  }).join("");
+
+  const bottone = document.createElement("button");
+  bottone.id = "menu-bottone";
+  bottone.className = "menu-bottone";
+  bottone.type = "button";
+  bottone.setAttribute("aria-expanded", "false");
+  bottone.setAttribute("aria-controls", "menu-pannello");
+  bottone.setAttribute("aria-label", "Apri il menu");
+  bottone.innerHTML = barrette;
+
+  const pannello = document.createElement("div");
+  pannello.id = "menu-pannello";
+  pannello.className = "menu-pannello";
+  pannello.setAttribute("role", "dialog");
+  pannello.setAttribute("aria-label", "Menu del sito");
+  pannello.setAttribute("data-lenis-prevent", "");
+  pannello.hidden = true;
+  pannello.innerHTML =
+    '<div class="menu-testa">' +
+      '<span class="menu-marchio">Viaggio<em>per</em>due</span>' +
+      '<button class="menu-chiudi" id="menu-chiudi" type="button" aria-label="Chiudi il menu">' +
+        '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>' +
+        '<span class="menu-chiudi-testo" aria-hidden="true">chiudi</span>' +
+      '</button>' +
+    '</div>' +
+    '<nav class="menu-nav" aria-label="Sezioni del sito"><ul class="menu-elenco">' + voci + '</ul></nav>';
+
+  /* velo sulla pagina dietro il pannello: un clic lo chiude (sopra i 600 px,
+     dove il pannello è largo 440 px e il velo resta in vista) */
+  const velo = document.createElement("div");
+  velo.className = "menu-velo";
+  velo.setAttribute("aria-hidden", "true");
+  velo.hidden = true;
+
+  /* primo elemento del body: il pulsante è il primo punto raggiunto col tasto Tab */
+  document.body.insertBefore(pannello, document.body.firstChild);
+  document.body.insertBefore(velo, document.body.firstChild);
+  document.body.insertBefore(bottone, document.body.firstChild);
+
+  const chiudiBtn = pannello.querySelector("#menu-chiudi");
+  let aperto = false;
+
+  function focalizzabili() {
+    return Array.prototype.slice.call(pannello.querySelectorAll("a[href], button"));
+  }
+  /* il banner dei cookie di iubenda resta utilizzabile anche a menu aperto */
+  function dentroIubenda(el) {
+    return !!(el && el.closest && el.closest("#iubenda-cs-banner, [id^='iubenda'], [class*='iubenda']"));
+  }
+
+  /* apertura: velo (0,3 s), pannello da destra (0,4 s, dopo 0,15 s), voci in
+     dissolvenza (0,3 s, dopo 0,55 s): 0,85 s in tutto. Chiusura: velo, pannello e
+     voci sfumano insieme in 0,4 s. Con prefers-reduced-motion niente animazioni
+     (le regole sono in stile.css): il pannello sparisce subito. */
+  const movimentoRidotto = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  let timerChiusura = null;
+  function fineChiusura() {
+    timerChiusura = null;
+    velo.hidden = true;
+    pannello.hidden = true;
+    velo.classList.remove("menu-esce");
+    pannello.classList.remove("menu-esce");
+  }
+
+  function apri() {
+    if (aperto) return;
+    aperto = true;
+    if (timerChiusura) { clearTimeout(timerChiusura); timerChiusura = null; }
+    velo.classList.remove("menu-esce");
+    pannello.classList.remove("menu-esce");
+    velo.hidden = false;
+    pannello.hidden = false;
+    velo.classList.add("menu-entra");
+    pannello.classList.add("menu-entra");
+    document.documentElement.classList.add("menu-aperto");
+    if (window.vpdLenis && typeof window.vpdLenis.stop === "function") window.vpdLenis.stop();
+    bottone.setAttribute("aria-expanded", "true");
+    bottone.setAttribute("aria-label", "Chiudi il menu");
+    const attuale = pannello.querySelector(".menu-voce[aria-current]");
+    (attuale || chiudiBtn).focus({ preventScroll: true });
+  }
+
+  function chiudi(restituisciFocus) {
+    if (!aperto) return;
+    aperto = false;
+    velo.classList.remove("menu-entra");
+    pannello.classList.remove("menu-entra");
+    if (movimentoRidotto.matches) fineChiusura();
+    else {
+      velo.classList.add("menu-esce");
+      pannello.classList.add("menu-esce");
+      timerChiusura = setTimeout(fineChiusura, 400);
+    }
+    document.documentElement.classList.remove("menu-aperto");
+    if (window.vpdLenis && typeof window.vpdLenis.start === "function") window.vpdLenis.start();
+    bottone.setAttribute("aria-expanded", "false");
+    bottone.setAttribute("aria-label", "Apri il menu");
+    if (restituisciFocus !== false) bottone.focus({ preventScroll: true });
+  }
+
+  bottone.addEventListener("click", function () { if (aperto) chiudi(); else apri(); });
+  chiudiBtn.addEventListener("click", function () { chiudi(); });
+  velo.addEventListener("click", function () { chiudi(); });
+  pannello.addEventListener("click", function (e) {
+    const voce = e.target.closest && e.target.closest("a.menu-voce");
+    if (voce) chiudi();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!aperto) return;
+    if (e.key === "Escape" || e.key === "Esc") {
+      if (dentroIubenda(document.activeElement)) return;
+      e.preventDefault();
+      chiudi();
+      return;
+    }
+    if (e.key === "Tab" && pannello.contains(document.activeElement)) {
+      const el = focalizzabili();
+      const primo = el[0], ultimo = el[el.length - 1];
+      if (e.shiftKey && document.activeElement === primo) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primo.focus(); }
+    }
+  });
+  /* se il focus esce dal pannello (clic o Tab da fuori), torna dentro,
+     salvo che vada nel banner dei cookie */
+  document.addEventListener("focusin", function (e) {
+    if (!aperto) return;
+    if (pannello.contains(e.target) || dentroIubenda(e.target)) return;
+    chiudiBtn.focus({ preventScroll: true });
+  });
+  /* ritorno con il tasto Indietro (pagina ripresa dalla cache): menu chiuso */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { chiudi(false); fineChiusura(); } });
+
+  /* aspetto del pulsante: in cima alla pagina fondo trasparente, linee chiare se
+     sotto c'è una foto (immagine, video, fondo con immagine o sfumatura) e blu
+     scuro se c'è un fondo chiaro; dopo lo scorrimento fondo carta. Sulle pagine
+     di guida e alberghi segna anche quando la barra di ricerca è fissata in cima. */
+  const barra = document.querySelector(".guida-ricerca");
+  function sottoEFoto() {
+    const r = bottone.getBoundingClientRect();
+    const punti = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    for (let i = 0; i < punti.length; i++) {
+      const el = punti[i];
+      if (bottone.contains(el)) continue;
+      if (/^(IMG|VIDEO|IFRAME|PICTURE|CANVAS)$/.test(el.tagName)) return true;
+      const st = getComputedStyle(el);
+      if (st.backgroundImage && st.backgroundImage !== "none") return true;
+      const m = /rgba?\(([^)]+)\)/.exec(st.backgroundColor || "");
+      if (m) {
+        const v = m[1].split(",").map(Number);
+        const alfa = v.length > 3 ? v[3] : 1;
+        if (alfa >= 0.5) return (0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]) < 140;
+      }
+    }
+    return false;
+  }
+  let inAttesa = false;
+  function aggiornaAspetto() {
+    inAttesa = false;
+    const scorso = window.scrollY > 4;
+    bottone.classList.toggle("menu-bottone--scorso", scorso);
+    bottone.classList.toggle("menu-bottone--chiaro", !scorso && sottoEFoto());
+    if (barra) barra.classList.toggle("guida-ricerca--fissata", barra.getBoundingClientRect().top <= 0.5 && window.scrollY > 0);
+  }
+  function chiediAggiornamento() {
+    if (inAttesa) return;
+    inAttesa = true;
+    requestAnimationFrame(aggiornaAspetto);
+  }
+  window.addEventListener("scroll", chiediAggiornamento, { passive: true });
+  window.addEventListener("resize", chiediAggiornamento);
+  window.addEventListener("load", chiediAggiornamento);
+  aggiornaAspetto();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   if (document.body.dataset.pagina === "home") costruisciHome();
   if (document.body.dataset.pagina === "categoria") costruisciCategoria();
@@ -2385,6 +2596,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* chisiamo.html disegna da sé intestazione e testo: qui solo il footer */
   if (document.body.dataset.pagina === "chisiamo") costruisciPie(T42.sito);
   costruisciConcierge();
+  costruisciMenu();
   document.body.classList.add("pronto");
 });
 function costruisciHotel() {
