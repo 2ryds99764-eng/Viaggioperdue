@@ -631,6 +631,23 @@ function costruisciPie(s) {
     '<div class="righe">' + ig + 'Viaggio<em>per</em>due<br>' +
     'Destinazioni oltre i luoghi comuni.</div>' +
     '<div class="pie-link">' + linkPie.join(' <span class="pie-sep">·</span> ') + '</div>';
+
+  /* riga dei diritti, in fondo al footer (dopo Privacy e Cookie Policy):
+     «© 2026» nel 2026, poi «© 2026–ANNO» con l'anno corrente e il
+     trattino corto (U+2013); sotto i 720 px va su due righe, così resta
+     stretta al centro e non finisce sotto il pulsante del concierge */
+  const footer = pie.closest("footer");
+  if (footer) {
+    const anno = new Date().getFullYear();
+    const periodo = anno > 2026 ? "2026\u2013" + anno : "2026";
+    let diritti = footer.querySelector(".pie-diritti");
+    if (!diritti) {
+      diritti = document.createElement("p");
+      diritti.className = "pie-diritti";
+      footer.appendChild(diritti);
+    }
+    diritti.innerHTML = '<span>\u00a9 ' + periodo + ' ' + esc(s.nome) + '.</span> <span>Tutti i diritti riservati.</span>';
+  }
 }
 
 /* ----------- COSTRUZIONE DELLA PAGINA RACCONTO ----------- */

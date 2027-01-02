@@ -971,6 +971,10 @@ body:not([data-pagina="home"]):not(.pronto) .pie {
 .pie-link a:hover { opacity: 1; }
 .pie-legal a { color: var(--blu) !important; opacity: 0.5; }
 .pie-sep { color: var(--blu); opacity: 0.3; }
+/* riga dei diritti, piccola e discreta, in fondo al footer */
+.pie-diritti { margin: 14px 0 0; font-family: var(--sans); font-size: 0.66rem;
+  letter-spacing: 0.06em; line-height: 1.7; color: var(--blu); opacity: 0.55; }
+@media (max-width: 720px) { .pie-diritti span { display: block; } }
 
 /* ---------------- ANIMA INGRESSO ---------------- */
 @keyframes sali { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
