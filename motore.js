@@ -633,13 +633,13 @@ function costruisciPie(s) {
     '<div class="pie-link">' + linkPie.join(' <span class="pie-sep">·</span> ') + '</div>';
 
   /* riga dei diritti, in fondo al footer (dopo Privacy e Cookie Policy):
-     «© 2026» nel 2026, poi «© 2026–ANNO» con l'anno corrente e il
-     trattino corto (U+2013); sotto i 720 px va su due righe, così resta
+     «© 2026» nel 2026, poi «© 2026-ANNO» con l'anno corrente e il
+     trattino normale (U+002D); sotto i 720 px va su due righe, così resta
      stretta al centro e non finisce sotto il pulsante del concierge */
   const footer = pie.closest("footer");
   if (footer) {
     const anno = new Date().getFullYear();
-    const periodo = anno > 2026 ? "2026\u2013" + anno : "2026";
+    const periodo = anno > 2026 ? "2026-" + anno : "2026";
     let diritti = footer.querySelector(".pie-diritti");
     if (!diritti) {
       diritti = document.createElement("p");
